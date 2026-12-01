@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.1, 2026-12-01
+
+- Added the spending limit admin operations on `Client` and `ClientWithResponses`: `AdminListSpendingLimits`, `AdminCreateSpendingLimit`, `AdminGetSpendingLimit`, `AdminUpdateSpendingLimit`, `AdminDeleteSpendingLimit`, `AdminGetAppliedSpendingLimits`, `AdminGetSpendingLimitApiKeys` and `AdminGetSpendingLimitUsers`. `AdminCreateSpendingLimit` and `AdminUpdateSpendingLimit` have `WithBody` variants, and every operation has a `WithResponse` variant.
+- Added the limit types `AdminLimitIn`, `AdminLimitUpdateIn`, `AdminLimitOut`, `AdminLimitsOut`, `AppliedLimitsOut`, `AdminLimitErrorOut`, `AdminHeldByOut`, `AdminApiKeyUsageOut`, `AdminApiKeysUsageOut`, `AdminUserUsageOut` and `AdminUsersUsageOut`, with the enums `Currency`, `GroupLimitKind`, `LimitAnchor`, `LimitErrorCode`, `LimitPeriod`, `LimitProduct` and `LimitScope`.
+- Added `PassStatisticSpec` with `FromPassStatisticSpec`, `MergePassStatisticSpec` and `AsPassStatisticSpec` on `EvaluatorV2_Statistics_Item`. Added `ExpectedCount`, `ScorerErrorCount` and `TaskErrorCount` on `CategoricalStatistics`, `NumericStatistics` and `UnsupportedStatistics`, and `StdError` on `NumericStatistics`.
+- Added `DatasetQuery` on `EvaluationRunV2Response` and `EvaluationRunV2WithRefsResponse`, and `Split` and `SplitPath` on `GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetParams`.
+- Added `Coverage` and `MinCoverage` on `GoalResultItem`, `MinCoverage` on `GoalSpec`, `Config` on `Optimization` and `OptimizationDetail`, `Embedding` on `ModelCapabilities`, `WorkerName` on `AudioSessionCreateRequest` and `TokenEndpointAuthMethod` on `OAuth2AuthorizationCodeAuthMethod`.
+- Added enum values: `AuditLogEventTypeApiKeyExpirationUpdate`, the enterprise account and observability destination audit events, `TargetTypeENTERPRISEACCOUNT`, `TargetTypeOBSERVABILITYDESTINATION`, `ConnectorErrorCodeConnectionInAnotherWorkspace`, `ConnectorErrorCodeConnectorInAnotherWorkspace`, `ObservabilityErrorCodeDESTINATIONALREADYEXISTS`, `ObservabilityErrorCodeDESTINATIONNOTFOUND`, `RequestedServiceTierFast`, `RequestedServiceTierPriority`, `TriggerStatusValueSKIPPED` and `WebhookProviderRootly`.
+- `ClientInterface` and `ClientWithResponsesInterface` gain the new methods, so custom implementations of them need to add the methods.
+
 ## v0.5.0, 2026-11-26
 
 - Breaking: the RAG deployment operations are no longer generated. `GetDeploymentSummariesV1RagDeploymentsGet`, `RegisterDeploymentV1RagDeploymentsPut`, `UnregisterDeploymentV1RagDeploymentsDeploymentIdDelete` and `UpdateIndexMetricsV1RagDeploymentsDeploymentIdMetricsPut` are removed from `Client` and `ClientWithResponses`, with their request, response and `RegisterDeploymentRequest*`, `GetDeploymentSummariesResponse*` and `UpdateMetricsRequest*` types.
