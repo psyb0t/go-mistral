@@ -2,6 +2,19 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.0, 2026-12-03
+
+- Breaking: the API key types `APIKeyOUT`, `APIKeyExtendedOUT` and `APIKeysExtendedOUT` are removed, with `APIKeyActions`, `ActionAvailable` and the `ActionUnavailable*`, `DeleteUnavailableReason*` and `RotateUnavailableReason*` types. `APIKeyOUT.Key` was `*string` and `APIKeyExtendedOUT.Key` is now `any`.
+- Breaking: `LagoEventType` and its constants are removed. `BillingEventType` and constants such as `BillingEventTypeApiTokens` replace them.
+- Breaking: `MemberWorkspaceInfo`, `OrganizationInviteOUT`, `WorkspaceEnrichedOUT`, `WorkspaceEnrichedOUT_RawRole` and `WorkspaceEnrichedOUT_RawRoles_Item` are removed. `AdminMemberWorkspaceInfo`, `AdminOrganizationInviteOUT` and `AdminWorkspaceEnrichedOUT` are added.
+- Breaking: `RawRole` is now a pointer on `AdminOrganizationMemberOUT`, `AdminUserOUT`, `MemberWorkspaceInfo` and `OrganizationInviteOUT`. `AdminOrganizationMemberOUT` and `AdminUserOUT` gain `Role` and `Roles`.
+- Breaking: `UsersApiAdminUsersDeleteInviteResponse.JSON200` and `GetJSON200` now use `DeleteInviteOUT` instead of `DeleteOUT`.
+- Added `AudioV1SessionsClose`, `DetectionsV1WatermarkingDetectPost` and `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` on `Client` and `ClientWithResponses`, with `WithBody` and `WithResponse` variants. `ClientInterface` and `ClientWithResponsesInterface` gain these methods, so custom implementations need to add them.
+- Added `Contains`, `ContainsMode` and `Contains_Values_Item`, with `FromContains`, `MergeContains` and `AsContains` on the `And_Matches_Item`, `Or_Matches_Item` and `Not_Match` unions.
+- Added `DetectionResponse`, `ChatCompletionRequest.Watermarking`, `AudioSessionSTTUpdate`, `AudioSessionUpdateRequest.Stt`, `DocumentNotFoundResponse` and `IndexNotFoundResponse`.
+- Added `BuildDirectory`, `DockerfilePath` and `Secrets` on `DeploymentWorkerSpecInput` and `DeploymentWorkerSpecResponse`, `Statuses` and `UpdatedSince` on `EvaluationRunFilterInput`, and `OrganizationId` and `WorkspaceId` on `EvaluationRunV2WithRefsResponse`.
+- Added enum values such as `LimitPeriodMinute`, `AuditLogEventTypeAppDomainRename`, `ConnectorErrorCodeOauthClientRegistrationFailed` and `ObservabilityErrorCodeCOMPARISONRUNSCHANGED`.
+
 ## v0.5.1, 2026-12-01
 
 - Added the spending limit admin operations on `Client` and `ClientWithResponses`: `AdminListSpendingLimits`, `AdminCreateSpendingLimit`, `AdminGetSpendingLimit`, `AdminUpdateSpendingLimit`, `AdminDeleteSpendingLimit`, `AdminGetAppliedSpendingLimits`, `AdminGetSpendingLimitApiKeys` and `AdminGetSpendingLimitUsers`. `AdminCreateSpendingLimit` and `AdminUpdateSpendingLimit` have `WithBody` variants, and every operation has a `WithResponse` variant.

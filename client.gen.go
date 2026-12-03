@@ -88,51 +88,6 @@ func (e AcceptedDocumentResponseStatus) Valid() bool {
 	}
 }
 
-// Defines values for ActionAvailableStatus.
-const (
-	ActionAvailableStatusAvailable ActionAvailableStatus = "available"
-)
-
-// Valid indicates whether the value is a known member of the ActionAvailableStatus enum.
-func (e ActionAvailableStatus) Valid() bool {
-	switch e {
-	case ActionAvailableStatusAvailable:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ActionUnavailableDeleteUnavailableReasonStatus.
-const (
-	ActionUnavailableDeleteUnavailableReasonStatusUnavailable ActionUnavailableDeleteUnavailableReasonStatus = "unavailable"
-)
-
-// Valid indicates whether the value is a known member of the ActionUnavailableDeleteUnavailableReasonStatus enum.
-func (e ActionUnavailableDeleteUnavailableReasonStatus) Valid() bool {
-	switch e {
-	case ActionUnavailableDeleteUnavailableReasonStatusUnavailable:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ActionUnavailableRotateUnavailableReasonStatus.
-const (
-	ActionUnavailableRotateUnavailableReasonStatusUnavailable ActionUnavailableRotateUnavailableReasonStatus = "unavailable"
-)
-
-// Valid indicates whether the value is a known member of the ActionUnavailableRotateUnavailableReasonStatus enum.
-func (e ActionUnavailableRotateUnavailableReasonStatus) Valid() bool {
-	switch e {
-	case ActionUnavailableRotateUnavailableReasonStatusUnavailable:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ActivityTaskCompletedResponseEventType.
 const (
 	ActivityTaskCompletedResponseEventTypeACTIVITYTASKCOMPLETED ActivityTaskCompletedResponseEventType = "ACTIVITY_TASK_COMPLETED"
@@ -1243,6 +1198,7 @@ const (
 	AuditLogEventTypeApiKeyExpirationUpdate                                  AuditLogEventType = "api_key.expiration.update"
 	AuditLogEventTypeApiKeyPolicyUpdate                                      AuditLogEventType = "api_key_policy.update"
 	AuditLogEventTypeApiKeyRotate                                            AuditLogEventType = "api_key.rotate"
+	AuditLogEventTypeAppDomainRename                                         AuditLogEventType = "app.domain.rename"
 	AuditLogEventTypeBatchJobCancel                                          AuditLogEventType = "batch_job.cancel"
 	AuditLogEventTypeBatchJobCreate                                          AuditLogEventType = "batch_job.create"
 	AuditLogEventTypeBatchJobDelete                                          AuditLogEventType = "batch_job.delete"
@@ -1485,6 +1441,8 @@ const (
 	AuditLogEventTypeWebSearchFilterConfigUpdate                             AuditLogEventType = "web_search.filter_config.update"
 	AuditLogEventTypeWebSearchFilterDomainAdd                                AuditLogEventType = "web_search.filter_domain.add"
 	AuditLogEventTypeWebSearchFilterDomainRemove                             AuditLogEventType = "web_search.filter_domain.remove"
+	AuditLogEventTypeWebhookEndpointCreate                                   AuditLogEventType = "webhook_endpoint.create"
+	AuditLogEventTypeWebhookEndpointDelete                                   AuditLogEventType = "webhook_endpoint.delete"
 	AuditLogEventTypeWorkflowArchived                                        AuditLogEventType = "workflow.archived"
 	AuditLogEventTypeWorkflowDeploymentAuthorizedCredentialGranted           AuditLogEventType = "workflow.deployment.authorized_credential.granted"
 	AuditLogEventTypeWorkflowDeploymentAuthorizedCredentialRevoked           AuditLogEventType = "workflow.deployment.authorized_credential.revoked"
@@ -1515,6 +1473,7 @@ const (
 	AuditLogEventTypeWorkflowWorkerRegistered                                AuditLogEventType = "workflow.worker.registered"
 	AuditLogEventTypeWorkloadIdentityCredentialCreate                        AuditLogEventType = "workload_identity.credential.create"
 	AuditLogEventTypeWorkloadIdentityCredentialRegistrationCreate            AuditLogEventType = "workload_identity.credential_registration.create"
+	AuditLogEventTypeWorkloadIdentityCredentialRevoke                        AuditLogEventType = "workload_identity.credential.revoke"
 	AuditLogEventTypeWorkspaceCreate                                         AuditLogEventType = "workspace.create"
 	AuditLogEventTypeWorkspaceDelete                                         AuditLogEventType = "workspace.delete"
 	AuditLogEventTypeWorkspaceMemberAdd                                      AuditLogEventType = "workspace.member.add"
@@ -1546,6 +1505,8 @@ func (e AuditLogEventType) Valid() bool {
 	case AuditLogEventTypeApiKeyPolicyUpdate:
 		return true
 	case AuditLogEventTypeApiKeyRotate:
+		return true
+	case AuditLogEventTypeAppDomainRename:
 		return true
 	case AuditLogEventTypeBatchJobCancel:
 		return true
@@ -2031,6 +1992,10 @@ func (e AuditLogEventType) Valid() bool {
 		return true
 	case AuditLogEventTypeWebSearchFilterDomainRemove:
 		return true
+	case AuditLogEventTypeWebhookEndpointCreate:
+		return true
+	case AuditLogEventTypeWebhookEndpointDelete:
+		return true
 	case AuditLogEventTypeWorkflowArchived:
 		return true
 	case AuditLogEventTypeWorkflowDeploymentAuthorizedCredentialGranted:
@@ -2090,6 +2055,8 @@ func (e AuditLogEventType) Valid() bool {
 	case AuditLogEventTypeWorkloadIdentityCredentialCreate:
 		return true
 	case AuditLogEventTypeWorkloadIdentityCredentialRegistrationCreate:
+		return true
+	case AuditLogEventTypeWorkloadIdentityCredentialRevoke:
 		return true
 	case AuditLogEventTypeWorkspaceCreate:
 		return true
@@ -2266,6 +2233,75 @@ const (
 func (e BearerAuthMethodMethodType) Valid() bool {
 	switch e {
 	case BearerAuthMethodMethodTypeBearer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingEventType.
+const (
+	BillingEventTypeApiAudioCharacters          BillingEventType = "api_audio_characters"
+	BillingEventTypeApiAudioSeconds             BillingEventType = "api_audio_seconds"
+	BillingEventTypeApiConnectors               BillingEventType = "api_connectors"
+	BillingEventTypeApiLibrariesAudio           BillingEventType = "api_libraries_audio"
+	BillingEventTypeApiLibrariesPages           BillingEventType = "api_libraries_pages"
+	BillingEventTypeApiLibrariesTokens          BillingEventType = "api_libraries_tokens"
+	BillingEventTypeApiManagedIndexSearches     BillingEventType = "api_managed_index_searches"
+	BillingEventTypeApiManagedIndexStorageBytes BillingEventType = "api_managed_index_storage_bytes"
+	BillingEventTypeApiManagedIndexWrittenBytes BillingEventType = "api_managed_index_written_bytes"
+	BillingEventTypeApiPages                    BillingEventType = "api_pages"
+	BillingEventTypeApiTokens                   BillingEventType = "api_tokens"
+	BillingEventTypeDeploymentTokens            BillingEventType = "deployment_tokens"
+	BillingEventTypeGpuHour                     BillingEventType = "gpu_hour"
+	BillingEventTypeReservedInstance            BillingEventType = "reserved_instance"
+	BillingEventTypeVibeAudioCharacters         BillingEventType = "vibe_audio_characters"
+	BillingEventTypeVibeAudioSeconds            BillingEventType = "vibe_audio_seconds"
+	BillingEventTypeVibeConnectors              BillingEventType = "vibe_connectors"
+	BillingEventTypeVibePages                   BillingEventType = "vibe_pages"
+	BillingEventTypeVibeTokens                  BillingEventType = "vibe_tokens"
+)
+
+// Valid indicates whether the value is a known member of the BillingEventType enum.
+func (e BillingEventType) Valid() bool {
+	switch e {
+	case BillingEventTypeApiAudioCharacters:
+		return true
+	case BillingEventTypeApiAudioSeconds:
+		return true
+	case BillingEventTypeApiConnectors:
+		return true
+	case BillingEventTypeApiLibrariesAudio:
+		return true
+	case BillingEventTypeApiLibrariesPages:
+		return true
+	case BillingEventTypeApiLibrariesTokens:
+		return true
+	case BillingEventTypeApiManagedIndexSearches:
+		return true
+	case BillingEventTypeApiManagedIndexStorageBytes:
+		return true
+	case BillingEventTypeApiManagedIndexWrittenBytes:
+		return true
+	case BillingEventTypeApiPages:
+		return true
+	case BillingEventTypeApiTokens:
+		return true
+	case BillingEventTypeDeploymentTokens:
+		return true
+	case BillingEventTypeGpuHour:
+		return true
+	case BillingEventTypeReservedInstance:
+		return true
+	case BillingEventTypeVibeAudioCharacters:
+		return true
+	case BillingEventTypeVibeAudioSeconds:
+		return true
+	case BillingEventTypeVibeConnectors:
+		return true
+	case BillingEventTypeVibePages:
+		return true
+	case BillingEventTypeVibeTokens:
 		return true
 	default:
 		return false
@@ -2571,12 +2607,14 @@ func (e CompletionResponseStreamChoiceFinishReason) Valid() bool {
 
 // Defines values for ConnectorErrorCode.
 const (
-	ConnectorErrorCodeConnectionInAnotherWorkspace ConnectorErrorCode = "connection_in_another_workspace"
-	ConnectorErrorCodeConnectorInAnotherWorkspace  ConnectorErrorCode = "connector_in_another_workspace"
-	ConnectorErrorCodeConnectorsCountLimitReached  ConnectorErrorCode = "connectors_count_limit_reached"
-	ConnectorErrorCodeCredentialsRejected          ConnectorErrorCode = "credentials_rejected"
-	ConnectorErrorCodeCustomConnectorsDisabled     ConnectorErrorCode = "custom_connectors_disabled"
-	ConnectorErrorCodeServerUnreachable            ConnectorErrorCode = "server_unreachable"
+	ConnectorErrorCodeConnectionInAnotherWorkspace  ConnectorErrorCode = "connection_in_another_workspace"
+	ConnectorErrorCodeConnectorInAnotherWorkspace   ConnectorErrorCode = "connector_in_another_workspace"
+	ConnectorErrorCodeConnectorsCountLimitReached   ConnectorErrorCode = "connectors_count_limit_reached"
+	ConnectorErrorCodeCredentialsRejected           ConnectorErrorCode = "credentials_rejected"
+	ConnectorErrorCodeCustomConnectorsDisabled      ConnectorErrorCode = "custom_connectors_disabled"
+	ConnectorErrorCodeOauthClientRegistrationFailed ConnectorErrorCode = "oauth_client_registration_failed"
+	ConnectorErrorCodeServerUnreachable             ConnectorErrorCode = "server_unreachable"
+	ConnectorErrorCodeSharedConnectorUrlsLocked     ConnectorErrorCode = "shared_connector_urls_locked"
 )
 
 // Valid indicates whether the value is a known member of the ConnectorErrorCode enum.
@@ -2592,7 +2630,11 @@ func (e ConnectorErrorCode) Valid() bool {
 		return true
 	case ConnectorErrorCodeCustomConnectorsDisabled:
 		return true
+	case ConnectorErrorCodeOauthClientRegistrationFailed:
+		return true
 	case ConnectorErrorCodeServerUnreachable:
+		return true
+	case ConnectorErrorCodeSharedConnectorUrlsLocked:
 		return true
 	default:
 		return false
@@ -2632,6 +2674,39 @@ func (e ConsumerType) Valid() bool {
 	case ConsumerTypeUser:
 		return true
 	case ConsumerTypeWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContainsMode.
+const (
+	ContainsModeAll ContainsMode = "all"
+	ContainsModeAny ContainsMode = "any"
+)
+
+// Valid indicates whether the value is a known member of the ContainsMode enum.
+func (e ContainsMode) Valid() bool {
+	switch e {
+	case ContainsModeAll:
+		return true
+	case ContainsModeAny:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContainsType.
+const (
+	ContainsTypeContains ContainsType = "contains"
+)
+
+// Valid indicates whether the value is a known member of the ContainsType enum.
+func (e ContainsType) Valid() bool {
+	switch e {
+	case ContainsTypeContains:
 		return true
 	default:
 		return false
@@ -3493,21 +3568,6 @@ func (e DeleteBatchJobResponseObject) Valid() bool {
 	}
 }
 
-// Defines values for DeleteUnavailableReason.
-const (
-	DeleteUnavailableReasonNotAllowed DeleteUnavailableReason = "not_allowed"
-)
-
-// Valid indicates whether the value is a known member of the DeleteUnavailableReason enum.
-func (e DeleteUnavailableReason) Valid() bool {
-	switch e {
-	case DeleteUnavailableReasonNotAllowed:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for DenseVectorFieldDefinitionType.
 const (
 	DenseVectorFieldDefinitionTypeDenseVector DenseVectorFieldDefinitionType = "dense_vector"
@@ -3574,6 +3634,42 @@ func (e DeploymentMistralCloudBackendSpecType) Valid() bool {
 	}
 }
 
+// Defines values for DetectionResponseMetadataValid.
+const (
+	DetectionResponseMetadataValidFalse DetectionResponseMetadataValid = "false"
+	DetectionResponseMetadataValidTrue  DetectionResponseMetadataValid = "true"
+)
+
+// Valid indicates whether the value is a known member of the DetectionResponseMetadataValid enum.
+func (e DetectionResponseMetadataValid) Valid() bool {
+	switch e {
+	case DetectionResponseMetadataValidFalse:
+		return true
+	case DetectionResponseMetadataValidTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DetectionResponseWatermarked.
+const (
+	DetectionResponseWatermarkedFalse DetectionResponseWatermarked = "false"
+	DetectionResponseWatermarkedTrue  DetectionResponseWatermarked = "true"
+)
+
+// Valid indicates whether the value is a known member of the DetectionResponseWatermarked enum.
+func (e DetectionResponseWatermarked) Valid() bool {
+	switch e {
+	case DetectionResponseWatermarkedFalse:
+		return true
+	case DetectionResponseWatermarkedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DisplayFormat.
 const (
 	DisplayFormatInteger DisplayFormat = "integer"
@@ -3625,6 +3721,21 @@ const (
 func (e DocumentLibraryToolType) Valid() bool {
 	switch e {
 	case DocumentLibraryToolTypeDocumentLibrary:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DocumentNotFoundResponseType.
+const (
+	DocumentNotFoundResponseTypeDocumentNotFound DocumentNotFoundResponseType = "document_not_found"
+)
+
+// Valid indicates whether the value is a known member of the DocumentNotFoundResponseType enum.
+func (e DocumentNotFoundResponseType) Valid() bool {
+	switch e {
+	case DocumentNotFoundResponseTypeDocumentNotFound:
 		return true
 	default:
 		return false
@@ -3832,6 +3943,33 @@ const (
 func (e EvaluationNumericResultSpecType) Valid() bool {
 	switch e {
 	case EvaluationNumericResultSpecTypeNumeric:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationRunFilterInputStatuses.
+const (
+	EvaluationRunFilterInputStatusesCancelled EvaluationRunFilterInputStatuses = "cancelled"
+	EvaluationRunFilterInputStatusesCompleted EvaluationRunFilterInputStatuses = "completed"
+	EvaluationRunFilterInputStatusesFailed    EvaluationRunFilterInputStatuses = "failed"
+	EvaluationRunFilterInputStatusesPending   EvaluationRunFilterInputStatuses = "pending"
+	EvaluationRunFilterInputStatusesRunning   EvaluationRunFilterInputStatuses = "running"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationRunFilterInputStatuses enum.
+func (e EvaluationRunFilterInputStatuses) Valid() bool {
+	switch e {
+	case EvaluationRunFilterInputStatusesCancelled:
+		return true
+	case EvaluationRunFilterInputStatusesCompleted:
+		return true
+	case EvaluationRunFilterInputStatusesFailed:
+		return true
+	case EvaluationRunFilterInputStatusesPending:
+		return true
+	case EvaluationRunFilterInputStatusesRunning:
 		return true
 	default:
 		return false
@@ -5128,75 +5266,6 @@ func (e KeywordRetrieverType) Valid() bool {
 	}
 }
 
-// Defines values for LagoEventType.
-const (
-	LagoEventTypeApiAudioCharacters          LagoEventType = "api_audio_characters"
-	LagoEventTypeApiAudioSeconds             LagoEventType = "api_audio_seconds"
-	LagoEventTypeApiConnectors               LagoEventType = "api_connectors"
-	LagoEventTypeApiLibrariesAudio           LagoEventType = "api_libraries_audio"
-	LagoEventTypeApiLibrariesPages           LagoEventType = "api_libraries_pages"
-	LagoEventTypeApiLibrariesTokens          LagoEventType = "api_libraries_tokens"
-	LagoEventTypeApiManagedIndexSearches     LagoEventType = "api_managed_index_searches"
-	LagoEventTypeApiManagedIndexStorageBytes LagoEventType = "api_managed_index_storage_bytes"
-	LagoEventTypeApiManagedIndexWrittenBytes LagoEventType = "api_managed_index_written_bytes"
-	LagoEventTypeApiPages                    LagoEventType = "api_pages"
-	LagoEventTypeApiTokens                   LagoEventType = "api_tokens"
-	LagoEventTypeDeploymentTokens            LagoEventType = "deployment_tokens"
-	LagoEventTypeGpuHour                     LagoEventType = "gpu_hour"
-	LagoEventTypeReservedInstance            LagoEventType = "reserved_instance"
-	LagoEventTypeVibeAudioCharacters         LagoEventType = "vibe_audio_characters"
-	LagoEventTypeVibeAudioSeconds            LagoEventType = "vibe_audio_seconds"
-	LagoEventTypeVibeConnectors              LagoEventType = "vibe_connectors"
-	LagoEventTypeVibePages                   LagoEventType = "vibe_pages"
-	LagoEventTypeVibeTokens                  LagoEventType = "vibe_tokens"
-)
-
-// Valid indicates whether the value is a known member of the LagoEventType enum.
-func (e LagoEventType) Valid() bool {
-	switch e {
-	case LagoEventTypeApiAudioCharacters:
-		return true
-	case LagoEventTypeApiAudioSeconds:
-		return true
-	case LagoEventTypeApiConnectors:
-		return true
-	case LagoEventTypeApiLibrariesAudio:
-		return true
-	case LagoEventTypeApiLibrariesPages:
-		return true
-	case LagoEventTypeApiLibrariesTokens:
-		return true
-	case LagoEventTypeApiManagedIndexSearches:
-		return true
-	case LagoEventTypeApiManagedIndexStorageBytes:
-		return true
-	case LagoEventTypeApiManagedIndexWrittenBytes:
-		return true
-	case LagoEventTypeApiPages:
-		return true
-	case LagoEventTypeApiTokens:
-		return true
-	case LagoEventTypeDeploymentTokens:
-		return true
-	case LagoEventTypeGpuHour:
-		return true
-	case LagoEventTypeReservedInstance:
-		return true
-	case LagoEventTypeVibeAudioCharacters:
-		return true
-	case LagoEventTypeVibeAudioSeconds:
-		return true
-	case LagoEventTypeVibeConnectors:
-		return true
-	case LagoEventTypeVibePages:
-		return true
-	case LagoEventTypeVibeTokens:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for LimitAnchor.
 const (
 	LimitAnchorCalendar LimitAnchor = "calendar"
@@ -5280,12 +5349,13 @@ func (e LimitErrorCode) Valid() bool {
 
 // Defines values for LimitPeriod.
 const (
-	LimitPeriodDay   LimitPeriod = "day"
-	LimitPeriodHour  LimitPeriod = "hour"
-	LimitPeriodMonth LimitPeriod = "month"
-	LimitPeriodNone  LimitPeriod = "none"
-	LimitPeriodWeek  LimitPeriod = "week"
-	LimitPeriodYear  LimitPeriod = "year"
+	LimitPeriodDay    LimitPeriod = "day"
+	LimitPeriodHour   LimitPeriod = "hour"
+	LimitPeriodMinute LimitPeriod = "minute"
+	LimitPeriodMonth  LimitPeriod = "month"
+	LimitPeriodNone   LimitPeriod = "none"
+	LimitPeriodWeek   LimitPeriod = "week"
+	LimitPeriodYear   LimitPeriod = "year"
 )
 
 // Valid indicates whether the value is a known member of the LimitPeriod enum.
@@ -5294,6 +5364,8 @@ func (e LimitPeriod) Valid() bool {
 	case LimitPeriodDay:
 		return true
 	case LimitPeriodHour:
+		return true
+	case LimitPeriodMinute:
 		return true
 	case LimitPeriodMonth:
 		return true
@@ -6484,6 +6556,8 @@ const (
 	ObservabilityErrorCodeAUTHFORBIDDENROLENOTFOUND                 ObservabilityErrorCode = "AUTH_FORBIDDEN_ROLE_NOT_FOUND"
 	ObservabilityErrorCodeAUTHFORBIDDENWORKSPACENOTFOUND            ObservabilityErrorCode = "AUTH_FORBIDDEN_WORKSPACE_NOT_FOUND"
 	ObservabilityErrorCodeAUTHUNAUTHORIZED                          ObservabilityErrorCode = "AUTH_UNAUTHORIZED"
+	ObservabilityErrorCodeCOMPARISONRUNSCHANGED                     ObservabilityErrorCode = "COMPARISON_RUNS_CHANGED"
+	ObservabilityErrorCodeCOMPARISONWORKLIMITEXCEEDED               ObservabilityErrorCode = "COMPARISON_WORK_LIMIT_EXCEEDED"
 	ObservabilityErrorCodeDATABASEERROR                             ObservabilityErrorCode = "DATABASE_ERROR"
 	ObservabilityErrorCodeDATABASEQUERYERROR                        ObservabilityErrorCode = "DATABASE_QUERY_ERROR"
 	ObservabilityErrorCodeDATABASETIMEOUT                           ObservabilityErrorCode = "DATABASE_TIMEOUT"
@@ -6501,6 +6575,7 @@ const (
 	ObservabilityErrorCodeEVALUATIONRECORDNOTFOUND                  ObservabilityErrorCode = "EVALUATION_RECORD_NOT_FOUND"
 	ObservabilityErrorCodeEVALUATIONRUNINPUTRECORDCONFLICT          ObservabilityErrorCode = "EVALUATION_RUN_INPUT_RECORD_CONFLICT"
 	ObservabilityErrorCodeEVALUATIONRUNNOTFOUND                     ObservabilityErrorCode = "EVALUATION_RUN_NOT_FOUND"
+	ObservabilityErrorCodeEVALUATIONRUNNOTINEVALUATION              ObservabilityErrorCode = "EVALUATION_RUN_NOT_IN_EVALUATION"
 	ObservabilityErrorCodeEVALUATIONRUNOUTPUTRECORDCONFLICT         ObservabilityErrorCode = "EVALUATION_RUN_OUTPUT_RECORD_CONFLICT"
 	ObservabilityErrorCodeEVALUATIONRUNTRANSITIONERROR              ObservabilityErrorCode = "EVALUATION_RUN_TRANSITION_ERROR"
 	ObservabilityErrorCodeEVALUATIONRUNTRANSITIONISINVALID          ObservabilityErrorCode = "EVALUATION_RUN_TRANSITION_IS_INVALID"
@@ -6555,6 +6630,10 @@ func (e ObservabilityErrorCode) Valid() bool {
 		return true
 	case ObservabilityErrorCodeAUTHUNAUTHORIZED:
 		return true
+	case ObservabilityErrorCodeCOMPARISONRUNSCHANGED:
+		return true
+	case ObservabilityErrorCodeCOMPARISONWORKLIMITEXCEEDED:
+		return true
 	case ObservabilityErrorCodeDATABASEERROR:
 		return true
 	case ObservabilityErrorCodeDATABASEQUERYERROR:
@@ -6588,6 +6667,8 @@ func (e ObservabilityErrorCode) Valid() bool {
 	case ObservabilityErrorCodeEVALUATIONRUNINPUTRECORDCONFLICT:
 		return true
 	case ObservabilityErrorCodeEVALUATIONRUNNOTFOUND:
+		return true
+	case ObservabilityErrorCodeEVALUATIONRUNNOTINEVALUATION:
 		return true
 	case ObservabilityErrorCodeEVALUATIONRUNOUTPUTRECORDCONFLICT:
 		return true
@@ -9058,27 +9139,6 @@ func (e RestartConversationRequestHandoffExecution) Valid() bool {
 	}
 }
 
-// Defines values for RotateUnavailableReason.
-const (
-	RotateUnavailableReasonKeyExpired       RotateUnavailableReason = "key_expired"
-	RotateUnavailableReasonNotAllowed       RotateUnavailableReason = "not_allowed"
-	RotateUnavailableReasonUnsupportedScope RotateUnavailableReason = "unsupported_scope"
-)
-
-// Valid indicates whether the value is a known member of the RotateUnavailableReason enum.
-func (e RotateUnavailableReason) Valid() bool {
-	switch e {
-	case RotateUnavailableReasonKeyExpired:
-		return true
-	case RotateUnavailableReasonNotAllowed:
-		return true
-	case RotateUnavailableReasonUnsupportedScope:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for SSETypes.
 const (
 	SSETypesAgentHandoffDone            SSETypes = "agent.handoff.done"
@@ -9843,6 +9903,7 @@ const (
 	TargetTypeUSERGROUP                TargetType = "USER_GROUP"
 	TargetTypeWALLET                   TargetType = "WALLET"
 	TargetTypeWEBFILTERS               TargetType = "WEB_FILTERS"
+	TargetTypeWEBHOOKENDPOINT          TargetType = "WEBHOOK_ENDPOINT"
 	TargetTypeWEBSEARCHFILTER          TargetType = "WEB_SEARCH_FILTER"
 	TargetTypeWORKFLOW                 TargetType = "WORKFLOW"
 	TargetTypeWORKSPACE                TargetType = "WORKSPACE"
@@ -9959,6 +10020,8 @@ func (e TargetType) Valid() bool {
 	case TargetTypeWALLET:
 		return true
 	case TargetTypeWEBFILTERS:
+		return true
+	case TargetTypeWEBHOOKENDPOINT:
 		return true
 	case TargetTypeWEBSEARCHFILTER:
 		return true
@@ -12163,25 +12226,6 @@ func (e AudioV2VoicesListParamsType) Valid() bool {
 	}
 }
 
-// APIKeyActions Per-action availability for an API key, keyed by action name.
-//
-// This is the generic, reusable shape for surfacing what a viewer may do with a resource on
-// get/list endpoints: each action maps to a value that is either available or unavailable with an
-// optional reason code. Add fields here as more actions are exposed.
-//
-// Every action is opt-in: fields default to “None“ (the action is absent), and an absent action
-// means "unavailable, with no specified reason". An action is only available when a producer
-// explicitly sets it to “ActionAvailable“. This keeps permissions opt-in rather than opt-out, so
-// forgetting to populate an action can never accidentally expose it.
-type APIKeyActions struct {
-	Delete *struct {
-		union json.RawMessage
-	} `json:"delete,omitempty"`
-	Rotate *struct {
-		union json.RawMessage
-	} `json:"rotate,omitempty"`
-}
-
 // APIKeyAuth defines model for APIKeyAuth.
 type APIKeyAuth struct {
 	Type  *APIKeyAuthType `json:"type,omitempty"`
@@ -12191,106 +12235,8 @@ type APIKeyAuth struct {
 // APIKeyAuthType defines model for APIKeyAuth.Type.
 type APIKeyAuthType string
 
-// APIKeyExtendedOUT defines model for APIKeyExtendedOUT.
-type APIKeyExtendedOUT struct {
-	// Actions Per-action availability for this API key (e.g. whether it can be rotated or deleted).
-	Actions APIKeyActions `json:"actions"`
-
-	// CanDelete Whether you can delete this API key.
-	CanDelete *bool `json:"can_delete"`
-
-	// CreatedAt Time when the API key was created.
-	CreatedAt *time.Time `json:"created_at"`
-
-	// CreatedBy User or API key that created this API key.
-	//
-	// Examples: alice.martin@example.com
-	CreatedBy *string `json:"created_by"`
-
-	// ExpirationDate Date when the API key expires.
-	ExpirationDate *openapi_types.Date `json:"expiration_date"`
-
-	// HiddenKey Masked API key value for display.
-	//
-	// Examples: HQSx...Ug6Y
-	HiddenKey string `json:"hidden_key"`
-
-	// Key Plaintext API key value. Only returned at creation time.
-	//
-	// Examples: HQSxfB7IaJRKNHRv0e5OAYJNO1h2Ug6Y
-	Key *string `json:"key"`
-
-	// KeyId API key ID.
-	KeyId openapi_types.UUID `json:"key_id"`
-
-	// LastUsed Date when the API key was last used.
-	LastUsed *openapi_types.Date `json:"last_used"`
-
-	// Name Name of the API key.
-	//
-	// Examples: Production API Key
-	Name *string `json:"name"`
-
-	// Product Product the API key belongs to.
-	Product *APIKeyProduct `json:"product"`
-
-	// ServiceAccountId ID of the service account that owns the API key. Null for keys not owned by a service account.
-	//
-	// Examples: 6d3f9a1c-2b7e-4c8a-9f10-1a2b3c4d5e6f
-	ServiceAccountId *openapi_types.UUID `json:"service_account_id,omitempty"`
-
-	// UserId ID of the user who owns the API key. Null for keys not owned by a user.
-	//
-	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
-	UserId *openapi_types.UUID `json:"user_id,omitempty"`
-
-	// WorkspaceId Workspace ID for the API key.
-	WorkspaceId *openapi_types.UUID `json:"workspace_id"`
-
-	// WorkspaceName Name of the Workspace for the API key.
-	//
-	// Examples: Product Team
-	WorkspaceName *string `json:"workspace_name"`
-}
-
-// APIKeyOUT defines model for APIKeyOUT.
-type APIKeyOUT struct {
-	// Actions Per-action availability for this API key (e.g. whether it can be rotated or deleted).
-	Actions APIKeyActions `json:"actions"`
-
-	// CreatedAt Time when the API key was created.
-	CreatedAt *time.Time `json:"created_at"`
-
-	// ExpirationDate Date when the API key expires.
-	ExpirationDate *openapi_types.Date `json:"expiration_date"`
-
-	// HiddenKey Masked API key value for display.
-	//
-	// Examples: HQSx...Ug6Y
-	HiddenKey string `json:"hidden_key"`
-
-	// Key Plaintext API key value. Only returned at creation time.
-	//
-	// Examples: HQSxfB7IaJRKNHRv0e5OAYJNO1h2Ug6Y
-	Key *string `json:"key"`
-
-	// KeyId API key ID.
-	KeyId openapi_types.UUID `json:"key_id"`
-
-	// Name Name of the API key.
-	//
-	// Examples: Production API Key
-	Name *string `json:"name"`
-}
-
 // APIKeyProduct defines model for APIKeyProduct.
 type APIKeyProduct string
-
-// APIKeysExtendedOUT defines model for APIKeysExtendedOUT.
-type APIKeysExtendedOUT struct {
-	// Keys API keys for the Organization.
-	Keys []APIKeyExtendedOUT `json:"keys"`
-}
 
 // APIPlan defines model for APIPlan.
 type APIPlan string
@@ -12305,32 +12251,6 @@ type AcceptedDocumentResponse struct {
 
 // AcceptedDocumentResponseStatus defines model for AcceptedDocumentResponse.Status.
 type AcceptedDocumentResponseStatus string
-
-// ActionAvailable The viewer may perform the action on the resource.
-type ActionAvailable struct {
-	Status *ActionAvailableStatus `json:"status,omitempty"`
-}
-
-// ActionAvailableStatus defines model for ActionAvailable.Status.
-type ActionAvailableStatus string
-
-// ActionUnavailableDeleteUnavailableReason defines model for ActionUnavailable_DeleteUnavailableReason_.
-type ActionUnavailableDeleteUnavailableReason struct {
-	Reason *DeleteUnavailableReason                        `json:"reason,omitempty"`
-	Status *ActionUnavailableDeleteUnavailableReasonStatus `json:"status,omitempty"`
-}
-
-// ActionUnavailableDeleteUnavailableReasonStatus defines model for ActionUnavailableDeleteUnavailableReason.Status.
-type ActionUnavailableDeleteUnavailableReasonStatus string
-
-// ActionUnavailableRotateUnavailableReason defines model for ActionUnavailable_RotateUnavailableReason_.
-type ActionUnavailableRotateUnavailableReason struct {
-	Reason *RotateUnavailableReason                        `json:"reason,omitempty"`
-	Status *ActionUnavailableRotateUnavailableReasonStatus `json:"status,omitempty"`
-}
-
-// ActionUnavailableRotateUnavailableReasonStatus defines model for ActionUnavailableRotateUnavailableReason.Status.
-type ActionUnavailableRotateUnavailableReasonStatus string
 
 // ActivityTaskCompletedAttributesResponse Attributes for activity task completed events.
 type ActivityTaskCompletedAttributesResponse struct {
@@ -12581,16 +12501,91 @@ type ActorType string
 // AddOrUpdateUsersToWorkspaceOUT defines model for AddOrUpdateUsersToWorkspaceOUT.
 type AddOrUpdateUsersToWorkspaceOUT struct {
 	// AddedMembersCount Number of users added to the Workspace.
+	//
+	// Examples: 1
 	AddedMembersCount int `json:"added_members_count"`
 
 	// UpdatedMembersCount Number of Workspace members updated.
+	//
+	// Examples: 0
 	UpdatedMembersCount int `json:"updated_members_count"`
 }
 
 // AddUsersToWorkspaceOUT defines model for AddUsersToWorkspaceOUT.
 type AddUsersToWorkspaceOUT struct {
 	// AddedMembersCount Number of users added to the Workspace.
+	//
+	// Examples: 1
 	AddedMembersCount int `json:"added_members_count"`
+}
+
+// AdminAPIKeyOut defines model for AdminAPIKeyOut.
+type AdminAPIKeyOut struct {
+	// CreatedAt Time when the API key was created.
+	CreatedAt *time.Time `json:"created_at"`
+
+	// CreatedBy Display name of the user who owns the API key. Null for keys not owned by a user.
+	//
+	// Examples: Alice Martin
+	CreatedBy *string `json:"created_by"`
+
+	// ExpirationDate Date when the API key expires. Null if it never expires.
+	ExpirationDate *openapi_types.Date `json:"expiration_date"`
+
+	// HiddenKey Masked API key value for display.
+	//
+	// Examples: HQSx...Ug6Y
+	HiddenKey string `json:"hidden_key"`
+
+	// Key Deprecated: always null. The plaintext API key value is only returned when the key is created.
+	//
+	// Examples: null
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Key any `json:"key,omitempty"`
+
+	// KeyId API key ID.
+	//
+	// Examples: 9b2d6f4e-1c3a-4e8b-a5f7-2d0c8e6b4a1f
+	KeyId openapi_types.UUID `json:"key_id"`
+
+	// LastUsed Date when the API key was last used. Null if it was never used.
+	LastUsed *openapi_types.Date `json:"last_used"`
+
+	// Name Name of the API key.
+	//
+	// Examples: Production API Key
+	Name *string `json:"name"`
+
+	// Product Product the API key is restricted to. Null for general API keys.
+	//
+	// Examples: Vibe
+	Product *APIKeyProduct `json:"product"`
+
+	// ServiceAccountId ID of the service account that owns the API key. Null for keys not owned by a service account.
+	//
+	// Examples: 6d3f9a1c-2b7e-4c8a-9f10-1a2b3c4d5e6f
+	ServiceAccountId *openapi_types.UUID `json:"service_account_id"`
+
+	// UserId ID of the user who owns the API key. Null for keys not owned by a user.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	UserId *openapi_types.UUID `json:"user_id"`
+
+	// WorkspaceId ID of the Workspace the API key belongs to.
+	//
+	// Examples: 7c1e5a9d-3f2b-4d6e-8a0c-5b9f1e3d7a2c
+	WorkspaceId *openapi_types.UUID `json:"workspace_id"`
+
+	// WorkspaceName Name of the Workspace the API key belongs to.
+	//
+	// Examples: Product Team
+	WorkspaceName *string `json:"workspace_name"`
+}
+
+// AdminAPIKeysOut defines model for AdminAPIKeysOut.
+type AdminAPIKeysOut struct {
+	// Keys API keys for the Organization.
+	Keys []AdminAPIKeyOut `json:"keys"`
 }
 
 // AdminApiKeyUsageOut defines model for AdminApiKeyUsageOut.
@@ -12694,6 +12689,35 @@ type AdminCreateAPIKeyIN struct {
 	WorkspaceUuid openapi_types.UUID `json:"workspace_uuid"`
 }
 
+// AdminCreatedAPIKeyOut defines model for AdminCreatedAPIKeyOut.
+type AdminCreatedAPIKeyOut struct {
+	// CreatedAt Time when the API key was created.
+	CreatedAt *time.Time `json:"created_at"`
+
+	// ExpirationDate Date when the API key expires. Null if it never expires.
+	ExpirationDate *openapi_types.Date `json:"expiration_date"`
+
+	// HiddenKey Masked API key value for display.
+	//
+	// Examples: HQSx...Ug6Y
+	HiddenKey string `json:"hidden_key"`
+
+	// Key Plaintext API key value. It is only returned in this response: store it securely.
+	//
+	// Examples: HQSxfB7IaJRKNHRv0e5OAYJNO1h2Ug6Y
+	Key string `json:"key"`
+
+	// KeyId API key ID.
+	//
+	// Examples: 9b2d6f4e-1c3a-4e8b-a5f7-2d0c8e6b4a1f
+	KeyId openapi_types.UUID `json:"key_id"`
+
+	// Name Name of the API key.
+	//
+	// Examples: Production API Key
+	Name *string `json:"name"`
+}
+
 // AdminHeldByOut defines model for AdminHeldByOut.
 type AdminHeldByOut struct {
 	// Amount `null` for an exemption.
@@ -12738,7 +12762,7 @@ type AdminLimitIn struct {
 	// Examples: 100
 	Amount *int `json:"amount"`
 
-	// Anchor Where windows start: `calendar` (on the hour, at midnight, on Monday, on the 1st, on January 1, in UTC), `start` (from `anchor_at`), or `first_use` (each subject's first spend after its last window ended). Left out: `calendar`.
+	// Anchor Where windows start: `calendar` (on the minute, on the hour, at midnight, on Monday, on the 1st, on January 1, in UTC), `start` (from `anchor_at`), or `first_use` (each subject's first spend after its last window ended). Left out: `calendar`.
 	//
 	// Examples: calendar
 	Anchor *LimitAnchor `json:"anchor,omitempty"`
@@ -12926,6 +12950,62 @@ type AdminLimitsOut struct {
 	Total int `json:"total"`
 }
 
+// AdminMemberWorkspaceInfo defines model for AdminMemberWorkspaceInfo.
+type AdminMemberWorkspaceInfo struct {
+	// IsDefault Whether this is the default Workspace for the Organization.
+	IsDefault bool `json:"is_default"`
+
+	// Name Workspace name.
+	//
+	// Examples: Product Team
+	Name string `json:"name"`
+
+	// RawRole Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	RawRole *StaticWorkspaceRoles `json:"raw_role,omitempty"`
+
+	// RawRoles Workspace roles assigned to the member.
+	RawRoles []StaticWorkspaceRoles `json:"raw_roles"`
+
+	// Role Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Role *string `json:"role,omitempty"`
+
+	// Uuid Workspace ID.
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
+// AdminOrganizationInviteOUT defines model for AdminOrganizationInviteOUT.
+type AdminOrganizationInviteOUT struct {
+	// CreatedAt Time when the invitation was created.
+	CreatedAt time.Time `json:"created_at"`
+
+	// Email Email address invited to the Organization.
+	//
+	// Examples: alice.martin@example.com
+	Email string `json:"email"`
+
+	// Expired Whether the invitation has expired.
+	Expired bool `json:"expired"`
+
+	// RawRole Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	RawRole *StaticOrganizationRoles `json:"raw_role,omitempty"`
+
+	// RawRoles Organization roles assigned by the invite.
+	RawRoles []StaticOrganizationRoles `json:"raw_roles"`
+
+	// Role Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Role *string `json:"role,omitempty"`
+
+	// Uuid Organization invitation ID.
+	Uuid openapi_types.UUID `json:"uuid"`
+
+	// WorkspaceUuids Workspace IDs the invited user will join.
+	WorkspaceUuids *[]openapi_types.UUID `json:"workspace_uuids,omitempty"`
+}
+
 // AdminOrganizationMemberOUT defines model for AdminOrganizationMemberOUT.
 type AdminOrganizationMemberOUT struct {
 	// CreatedAt Date the member was added to the Organization.
@@ -12952,12 +13032,19 @@ type AdminOrganizationMemberOUT struct {
 	// OidId Identity provider ID for the member.
 	OidId *openapi_types.UUID `json:"oid_id"`
 
-	// RawRole Deprecated single organization role. Use 'raw_roles' instead.
+	// RawRole Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	RawRole StaticOrganizationRoles `json:"raw_role"`
+	RawRole *StaticOrganizationRoles `json:"raw_role,omitempty"`
 
 	// RawRoles Organization roles assigned to the member.
 	RawRoles []StaticOrganizationRoles `json:"raw_roles"`
+
+	// Role Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Role *string `json:"role,omitempty"`
+
+	// Roles Names of the Organization roles assigned to the member.
+	Roles *[]string `json:"roles,omitempty"`
 
 	// Status Account status of the member. Deactivated and blocked members cannot access the Organization.
 	//
@@ -12975,7 +13062,7 @@ type AdminOrganizationMemberOUT struct {
 
 	// Workspaces Deprecated: limited to the first 100 Workspaces the member belongs to, ordered by name. Use GET /users/{user_id}/workspaces instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	Workspaces *[]MemberWorkspaceInfo `json:"workspaces,omitempty"`
+	Workspaces *[]AdminMemberWorkspaceInfo `json:"workspaces,omitempty"`
 
 	// WorkspacesTotal Total number of Workspaces the member belongs to, including those not returned in 'workspaces'.
 	//
@@ -13306,12 +13393,18 @@ type AdminUserGroupMembersOut struct {
 	Members []AdminUserGroupMemberOut `json:"members"`
 
 	// Page Page number returned.
+	//
+	// Examples: 1
 	Page int `json:"page"`
 
 	// PageSize Maximum number of results per page.
+	//
+	// Examples: 25
 	PageSize int `json:"page_size"`
 
 	// Total Total number of group members that match the request.
+	//
+	// Examples: 12
 	Total int `json:"total"`
 }
 
@@ -13343,12 +13436,18 @@ type AdminUserGroupsOut struct {
 	Items []AdminUserGroupOut `json:"items"`
 
 	// Page Page number returned.
+	//
+	// Examples: 1
 	Page int `json:"page"`
 
 	// PageSize Maximum number of results per page.
+	//
+	// Examples: 25
 	PageSize int `json:"page_size"`
 
 	// Total Total number of user groups that match the request.
+	//
+	// Examples: 4
 	Total int `json:"total"`
 }
 
@@ -13388,12 +13487,19 @@ type AdminUserOUT struct {
 	// OidId Identity provider ID for the member.
 	OidId *openapi_types.UUID `json:"oid_id"`
 
-	// RawRole Deprecated single organization role. Use 'raw_roles' instead.
+	// RawRole Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	RawRole StaticOrganizationRoles `json:"raw_role"`
+	RawRole *StaticOrganizationRoles `json:"raw_role,omitempty"`
 
 	// RawRoles Organization roles assigned to the member.
 	RawRoles []StaticOrganizationRoles `json:"raw_roles"`
+
+	// Role Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Role *string `json:"role,omitempty"`
+
+	// Roles Names of the Organization roles assigned to the member.
+	Roles *[]string `json:"roles,omitempty"`
 
 	// Status Account status of the member. Deactivated and blocked members cannot access the Organization.
 	//
@@ -13411,7 +13517,7 @@ type AdminUserOUT struct {
 
 	// Workspaces Deprecated: limited to the first 100 Workspaces the member belongs to, ordered by name. Use GET /users/{user_id}/workspaces instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	Workspaces *[]MemberWorkspaceInfo `json:"workspaces,omitempty"`
+	Workspaces *[]AdminMemberWorkspaceInfo `json:"workspaces,omitempty"`
 
 	// WorkspacesTotal Total number of Workspaces the member belongs to, including those not returned in 'workspaces'.
 	//
@@ -13453,7 +13559,7 @@ type AdminUserUsageOut struct {
 // AdminUserWorkspacesOUT defines model for AdminUserWorkspacesOUT.
 type AdminUserWorkspacesOUT struct {
 	// Items Workspaces the member belongs to on this page, ordered by name.
-	Items []MemberWorkspaceInfo `json:"items"`
+	Items []AdminMemberWorkspaceInfo `json:"items"`
 
 	// Page Page number returned.
 	//
@@ -13490,6 +13596,64 @@ type AdminUsersUsageOut struct {
 
 	// Users This page, largest spend first.
 	Users []AdminUserUsageOut `json:"users"`
+}
+
+// AdminWorkspaceEnrichedOUT defines model for AdminWorkspaceEnrichedOUT.
+type AdminWorkspaceEnrichedOUT struct {
+	// Description Workspace description.
+	//
+	// Examples: Workspace for product and design teams
+	Description *string `json:"description"`
+
+	// GroupsCount Number of groups assigned to the Workspace.
+	//
+	// Examples: 3
+	GroupsCount *int `json:"groups_count,omitempty"`
+
+	// Icon Workspace icon.
+	//
+	// Examples: ★
+	Icon *string `json:"icon"`
+
+	// IsDefault Whether this is the default Workspace for the Organization.
+	IsDefault bool `json:"is_default"`
+
+	// MembersCount Number of members in the Workspace.
+	MembersCount *int `json:"members_count,omitempty"`
+
+	// Name Workspace name.
+	//
+	// Examples: Product Team
+	Name string `json:"name"`
+
+	// RawRole Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	RawRole *AdminWorkspaceEnrichedOUT_RawRole `json:"raw_role,omitempty"`
+
+	// RawRoles Roles granted for the Workspace.
+	RawRoles []AdminWorkspaceEnrichedOUT_RawRoles_Item `json:"raw_roles"`
+
+	// Role Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Role *string `json:"role,omitempty"`
+
+	// SpendLimit Workspace spending limit.
+	SpendLimit *WorkspaceSpendLimitOUT `json:"spend_limit,omitempty"`
+
+	// Uuid Workspace ID.
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
+// AdminWorkspaceEnrichedOUT_RawRole Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type AdminWorkspaceEnrichedOUT_RawRole struct {
+	union json.RawMessage
+}
+
+// AdminWorkspaceEnrichedOUT_RawRoles_Item defines model for AdminWorkspaceEnrichedOUT.raw_roles.Item.
+type AdminWorkspaceEnrichedOUT_RawRoles_Item struct {
+	union json.RawMessage
 }
 
 // AdminWorkspaceGroupGrantOUT defines model for AdminWorkspaceGroupGrantOUT.
@@ -14366,6 +14530,11 @@ type AudioSessionResponse_Transcripts_Item struct {
 	union json.RawMessage
 }
 
+// AudioSessionSTTUpdate defines model for AudioSessionSTTUpdate.
+type AudioSessionSTTUpdate struct {
+	TurnDetection *AudioTurnDetectionConfig `json:"turn_detection,omitempty"`
+}
+
 // AudioSessionTurnUpdate defines model for AudioSessionTurnUpdate.
 type AudioSessionTurnUpdate struct {
 	AllowInterruptions *bool `json:"allow_interruptions,omitempty"`
@@ -14374,6 +14543,7 @@ type AudioSessionTurnUpdate struct {
 // AudioSessionUpdateRequest defines model for AudioSessionUpdateRequest.
 type AudioSessionUpdateRequest struct {
 	Instructions *string                                 `json:"instructions,omitempty"`
+	Stt          *AudioSessionSTTUpdate                  `json:"stt,omitempty"`
 	Tools        *[]AudioSessionUpdateRequest_Tools_Item `json:"tools,omitempty"`
 	Turn         *AudioSessionTurnUpdate                 `json:"turn,omitempty"`
 }
@@ -14746,6 +14916,9 @@ type BearerAuthMethod struct {
 // BearerAuthMethodMethodType defines model for BearerAuthMethod.MethodType.
 type BearerAuthMethodMethodType string
 
+// BillingEventType defines model for BillingEventType.
+type BillingEventType string
+
 // BlobResourceContents Binary contents of a resource.
 type BlobResourceContents struct {
 	UnderscoreMeta *map[string]interface{} `json:"_meta,omitempty"`
@@ -14930,6 +15103,9 @@ type ChatCompletionRequest struct {
 	// TopP Nucleus sampling, where the model considers the results of the tokens with `top_p` probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered. We generally recommend altering this or `temperature` but not both.
 	TopP              *float32 `json:"top_p,omitempty"`
 	TopPromptLogprobs *int     `json:"top_prompt_logprobs,omitempty"`
+
+	// Watermarking Set to true to watermark the generated text.
+	Watermarking *bool `json:"watermarking,omitempty"`
 }
 
 // ChatCompletionRequest_Messages_Item defines model for ChatCompletionRequest.messages.Item.
@@ -15426,6 +15602,37 @@ type ConnectorsQueryFilters struct {
 
 // ConsumerType defines model for ConsumerType.
 type ConsumerType string
+
+// Contains The array field contains any or all of the supplied values.
+type Contains struct {
+	Field  string                 `json:"field"`
+	Mode   ContainsMode           `json:"mode"`
+	Type   *ContainsType          `json:"type,omitempty"`
+	Values []Contains_Values_Item `json:"values"`
+}
+
+// ContainsMode defines model for Contains.Mode.
+type ContainsMode string
+
+// ContainsType defines model for Contains.Type.
+type ContainsType string
+
+// ContainsValues0 defines model for Contains.Values.0.
+type ContainsValues0 = int
+
+// ContainsValues1 defines model for Contains.Values.1.
+type ContainsValues1 = float32
+
+// ContainsValues2 defines model for Contains.Values.2.
+type ContainsValues2 = time.Time
+
+// ContainsValues3 defines model for Contains.Values.3.
+type ContainsValues3 = string
+
+// Contains_Values_Item defines model for Contains.values.Item.
+type Contains_Values_Item struct {
+	union json.RawMessage
+}
 
 // ContentChunk defines model for ContentChunk.
 type ContentChunk struct {
@@ -17000,6 +17207,14 @@ type DeleteFileResponse struct {
 	Object string `json:"object"`
 }
 
+// DeleteInviteOUT defines model for DeleteInviteOUT.
+type DeleteInviteOUT struct {
+	// Message Deletion result message.
+	//
+	// Examples: User invite deleted successfully
+	Message string `json:"message"`
+}
+
 // DeleteManagedIndexResponse Wire representation returned when an index is deleted (id, name, status).
 type DeleteManagedIndexResponse struct {
 	Id   openapi_types.UUID `json:"id"`
@@ -17038,14 +17253,6 @@ type DeletePromptResponse = map[string]interface{}
 
 // DeleteSkillResponse defines model for DeleteSkillResponse.
 type DeleteSkillResponse = map[string]interface{}
-
-// DeleteUnavailableReason Machine-readable reason why an API key cannot be deleted.
-//
-// Deletion eligibility currently turns on a single request-scoped permission: whether the acting
-// user may delete (archive) the key. The reason is therefore determined where the acting user is
-// known (e.g. the dashboard), not from the key's scope or state. Consumers should treat unknown
-// values as "delete unavailable".
-type DeleteUnavailableReason string
 
 // DeltaMessage defines model for DeltaMessage.
 type DeltaMessage struct {
@@ -17160,7 +17367,9 @@ type DeploymentDetailResponse struct {
 	Workers []DeploymentWorkerResponse `json:"workers"`
 }
 
-// DeploymentK8sBackendSpec Worker configuration for the Kubernetes backend.
+// DeploymentK8sBackendSpec Deprecated: no managed deployment runs on Kubernetes any more, and abraxas never returns this arm.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DeploymentK8sBackendSpec struct {
 	// Entrypoint Either a 'module:function' reference (e.g. 'worker:main') or a '.py' script path relative to 'working_dir'.
 	Entrypoint *string                       `json:"entrypoint,omitempty"`
@@ -17219,7 +17428,9 @@ type DeploymentLogSearchResponse struct {
 // deployments: it is the image build pipeline's output, which no worker reports.
 type DeploymentLogType string
 
-// DeploymentMistralCloudBackendSpec Worker configuration for the Mistral Cloud backend.
+// DeploymentMistralCloudBackendSpec Deprecated nested form of the spec's 'build_directory', 'dockerfile_path' and 'secrets'.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DeploymentMistralCloudBackendSpec struct {
 	// BuildDirectory Docker build context, as a path in the repo. Defaults to the repo root.
 	BuildDirectory *string `json:"build_directory,omitempty"`
@@ -17348,10 +17559,18 @@ type DeploymentWorkerSpecInput struct {
 	// ArchiveId Mistral Cloud archive to build the worker from instead of a repository. The archive is the whole build context: 'dockerfile_path' is relative to its root, and 'build_directory' must be unset.
 	ArchiveId *openapi_types.UUID `json:"archive_id,omitempty"`
 
-	// BackendSpec Backend-specific configuration for the Mistral Cloud backend.
+	// BackendSpec Deprecated: set 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Each field set here must match the field of the same name on the spec when both are set.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	BackendSpec *DeploymentMistralCloudBackendSpec `json:"backend_spec,omitempty"`
 
+	// BuildDirectory Docker build context, as a path in the repo. Defaults to the repo root.
+	BuildDirectory *string `json:"build_directory,omitempty"`
+
+	// DockerfilePath Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
+	DockerfilePath *string `json:"dockerfile_path,omitempty"`
+
 	// GithubUrl Deprecated alias of 'repository_url' for a GitHub repository. Set only 'repository_url'.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GithubUrl *string `json:"github_url,omitempty"`
 
 	// RepositoryUrl Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/&lt;owner&gt;/&lt;repo&gt;`) or a repository on the Mistral git server (`https://api.globalaegis.net/v1/git/&lt;workspace&gt;/&lt;repo&gt;.git`). On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'.
@@ -17360,6 +17579,9 @@ type DeploymentWorkerSpecInput struct {
 	// RequestedRoles Workspace roles, by name, that the deployment's service account holds beyond `workflow_executor`. Granted only if the deploying user holds them.
 	RequestedRoles *[]string `json:"requested_roles,omitempty"`
 	Revision       *string   `json:"revision,omitempty"`
+
+	// Secrets Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+	Secrets *[]DeploymentSecretBinding `json:"secrets,omitempty"`
 }
 
 // DeploymentWorkerSpecResponse defines model for DeploymentWorkerSpecResponse.
@@ -17367,11 +17589,19 @@ type DeploymentWorkerSpecResponse struct {
 	// ArchiveId Archive the worker builds from, if any.
 	ArchiveId *openapi_types.UUID `json:"archive_id,omitempty"`
 
-	// BackendSpec Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes.
+	// BackendSpec Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	BackendSpec DeploymentWorkerSpecResponse_BackendSpec `json:"backend_spec"`
-	Commit      *GitCommitMetadata                       `json:"commit,omitempty"`
 
-	// GithubUrl GitHub repository the worker builds from. Empty for a worker built from an archive.
+	// BuildDirectory Docker build context, as a path in the repo. Defaults to the repo root.
+	BuildDirectory *string            `json:"build_directory,omitempty"`
+	Commit         *GitCommitMetadata `json:"commit,omitempty"`
+
+	// DockerfilePath Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
+	DockerfilePath *string `json:"dockerfile_path,omitempty"`
+
+	// GithubUrl Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GithubUrl string `json:"github_url"`
 
 	// RepositoryUrl Repository the worker builds from, on GitHub or the git server, if any.
@@ -17379,10 +17609,15 @@ type DeploymentWorkerSpecResponse struct {
 	RequestedRoles *[]string `json:"requested_roles,omitempty"`
 	RestartedAt    *string   `json:"restarted_at,omitempty"`
 	Revision       *string   `json:"revision,omitempty"`
-	Type           *string   `json:"type,omitempty"`
+
+	// Secrets Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+	Secrets *[]DeploymentSecretBinding `json:"secrets,omitempty"`
+	Type    *string                    `json:"type,omitempty"`
 }
 
-// DeploymentWorkerSpecResponse_BackendSpec Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes.
+// DeploymentWorkerSpecResponse_BackendSpec Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DeploymentWorkerSpecResponse_BackendSpec struct {
 	union json.RawMessage
 }
@@ -17400,6 +17635,27 @@ type DetectionPattern struct {
 	Name       string `json:"name"`
 	Regex      string `json:"regex"`
 }
+
+// DetectionResponse Detect response: the watermark-detector verdict and the content-metadata verdict, separately.
+type DetectionResponse struct {
+	// MetadataReason The metadata verdict in plain words. With "true", whether the file declares AI generation ("Signed by Mistral AI and declared as AI-generated") or was signed by Mistral with a certificate that has since expired; with null, why there is no verdict (e.g. "No metadata attached to file" for a media upload, "Not file, text watermark detection" for a text body).
+	MetadataReason *string `json:"metadata_reason,omitempty"`
+
+	// MetadataValid Content-metadata verdict (C2PA Content Credentials): "true" when the file carries valid credentials signed by Mistral AI, "false" when its credentials are invalid or signed by someone else; null when the file carries no metadata (see `metadata_reason`).
+	MetadataValid *DetectionResponseMetadataValid `json:"metadata_valid,omitempty"`
+
+	// Watermarked Watermark-detector verdict: "true"/"false"; null when the watermark detector did not run or could not decide (see `watermarked_reason`).
+	Watermarked *DetectionResponseWatermarked `json:"watermarked,omitempty"`
+
+	// WatermarkedReason Why the watermark detector produced no verdict (e.g. "Text too short to detect watermarking"); set when `watermarked` is null.
+	WatermarkedReason *string `json:"watermarked_reason,omitempty"`
+}
+
+// DetectionResponseMetadataValid defines model for DetectionResponse.MetadataValid.
+type DetectionResponseMetadataValid string
+
+// DetectionResponseWatermarked defines model for DetectionResponse.Watermarked.
+type DetectionResponseWatermarked string
 
 // DisplayFormat How an evaluator's numeric values render: “percent“, “integer“ or “number“.
 type DisplayFormat string
@@ -17484,6 +17740,15 @@ type DocumentLibraryTool struct {
 
 // DocumentLibraryToolType defines model for DocumentLibraryTool.Type.
 type DocumentLibraryToolType string
+
+// DocumentNotFoundResponse The index holds no document with this id.
+type DocumentNotFoundResponse struct {
+	DocumentId string                        `json:"document_id"`
+	Type       *DocumentNotFoundResponseType `json:"type,omitempty"`
+}
+
+// DocumentNotFoundResponseType defines model for DocumentNotFoundResponse.Type.
+type DocumentNotFoundResponseType string
 
 // DocumentTextContent defines model for DocumentTextContent.
 type DocumentTextContent struct {
@@ -17702,9 +17967,18 @@ type EvaluationRunFilterInput struct {
 	ProjectIds    *[]openapi_types.UUID  `json:"project_ids,omitempty"`
 	RunIds        *[]openapi_types.UUID  `json:"run_ids,omitempty"`
 	ScoreFilters  *ScoreFilterGroup      `json:"score_filters,omitempty"`
-	System        *SystemFilter          `json:"system,omitempty"`
-	Tags          *TagFilter             `json:"tags,omitempty"`
+
+	// Statuses Keep runs whose lifecycle status is one of these values.
+	Statuses *[]EvaluationRunFilterInputStatuses `json:"statuses,omitempty"`
+	System   *SystemFilter                       `json:"system,omitempty"`
+	Tags     *TagFilter                          `json:"tags,omitempty"`
+
+	// UpdatedSince Keep runs updated at or after this time (inclusive). A run's `updated_at` moves on a status change, a record upload, an edit or a rescore, not on heartbeats, so combined with `statuses=['completed', 'failed']` it finds the runs that ended since then. A time without a timezone is read as UTC.
+	UpdatedSince *time.Time `json:"updated_since,omitempty"`
 }
+
+// EvaluationRunFilterInputStatuses defines model for EvaluationRunFilterInput.Statuses.
+type EvaluationRunFilterInputStatuses string
 
 // EvaluationRunGenerationV2 defines model for EvaluationRunGenerationV2.
 type EvaluationRunGenerationV2 struct {
@@ -17838,6 +18112,7 @@ type EvaluationRunV2WithRefsResponse struct {
 	Name              string                 `json:"name"`
 	NumGenerations    int                    `json:"num_generations"`
 	Optimization      *RunOptimizationRef    `json:"optimization,omitempty"`
+	OrganizationId    *string                `json:"organization_id,omitempty"`
 	Passed            *bool                  `json:"passed,omitempty"`
 	Project           *RunProjectSummary     `json:"project,omitempty"`
 
@@ -17851,6 +18126,7 @@ type EvaluationRunV2WithRefsResponse struct {
 	System        *SystemV2                           `json:"system,omitempty"`
 	Tags          []string                            `json:"tags"`
 	UpdatedAt     time.Time                           `json:"updated_at"`
+	WorkspaceId   *string                             `json:"workspace_id,omitempty"`
 }
 
 // EvaluationV2 defines model for EvaluationV2.
@@ -18826,12 +19102,18 @@ type GroupWorkspaceAssignmentsOut struct {
 	Items []GroupWorkspaceAssignmentOut `json:"items"`
 
 	// Page Page number returned.
+	//
+	// Examples: 1
 	Page int `json:"page"`
 
 	// PageSize Maximum number of results per page.
+	//
+	// Examples: 25
 	PageSize int `json:"page_size"`
 
 	// Total Total number of Workspace assignments that match the request.
+	//
+	// Examples: 2
 	Total int `json:"total"`
 }
 
@@ -19026,6 +19308,11 @@ type IncorrectFieldTypeResponse struct {
 
 // IncorrectFieldTypeResponseType defines model for IncorrectFieldTypeResponse.Type.
 type IncorrectFieldTypeResponseType string
+
+// IndexNotFoundResponse The index does not exist, or the caller may not see it.
+type IndexNotFoundResponse struct {
+	Detail string `json:"detail"`
+}
 
 // IngestDocumentsRequest defines model for IngestDocumentsRequest.
 type IngestDocumentsRequest struct {
@@ -19302,9 +19589,6 @@ type KeywordRetrieverOperator string
 
 // KeywordRetrieverType defines model for KeywordRetriever.Type.
 type KeywordRetrieverType string
-
-// LagoEventType defines model for LagoEventType.
-type LagoEventType string
 
 // LibrariesAPIUsageDataJSON defines model for LibrariesAPIUsageDataJSON.
 type LibrariesAPIUsageDataJSON struct {
@@ -19957,27 +20241,6 @@ type MemberSubscriptionOUT struct {
 // MemberSubscriptionOUT_Plan Plan assigned to the member.
 type MemberSubscriptionOUT_Plan struct {
 	union json.RawMessage
-}
-
-// MemberWorkspaceInfo defines model for MemberWorkspaceInfo.
-type MemberWorkspaceInfo struct {
-	// IsDefault Whether this is the default Workspace for the Organization.
-	IsDefault bool `json:"is_default"`
-
-	// Name Workspace name.
-	//
-	// Examples: Product Team
-	Name string `json:"name"`
-
-	// RawRole Deprecated single workspace role. Use 'raw_roles' instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	RawRole StaticWorkspaceRoles `json:"raw_role"`
-
-	// RawRoles Workspace roles assigned to the member.
-	RawRoles []StaticWorkspaceRoles `json:"raw_roles"`
-
-	// Uuid Workspace ID.
-	Uuid openapi_types.UUID `json:"uuid"`
 }
 
 // MessageEntries defines model for MessageEntries.
@@ -21202,7 +21465,7 @@ type OrderByClauseDirection string
 // OrganizationAdminUsersOUT defines model for OrganizationAdminUsersOUT.
 type OrganizationAdminUsersOUT struct {
 	// Invites Pending Organization invitations on this page.
-	Invites []OrganizationInviteOUT `json:"invites"`
+	Invites []AdminOrganizationInviteOUT `json:"invites"`
 
 	// Members Organization members on this page.
 	Members []AdminOrganizationMemberOUT `json:"members"`
@@ -21213,7 +21476,7 @@ type OrganizationAdminUsersOUT struct {
 	// PageSize Maximum number of results per page.
 	PageSize *int `json:"page_size"`
 
-	// Total Total number of users and invitations that match the request.
+	// Total Total number of Organization members that match the request. Pending invitations are not counted.
 	Total *int `json:"total"`
 }
 
@@ -21279,33 +21542,6 @@ type OrganizationInviteINRoles1 = []StaticOrganizationRoles
 // OrganizationInviteIN_Roles Role values to assign. Mutually exclusive with 'role_names'.
 type OrganizationInviteIN_Roles struct {
 	union json.RawMessage
-}
-
-// OrganizationInviteOUT defines model for OrganizationInviteOUT.
-type OrganizationInviteOUT struct {
-	// CreatedAt Time when the invitation was created.
-	CreatedAt time.Time `json:"created_at"`
-
-	// Email Email address invited to the Organization.
-	//
-	// Examples: alice.martin@example.com
-	Email string `json:"email"`
-
-	// Expired Whether the invitation has expired.
-	Expired bool `json:"expired"`
-
-	// RawRole Deprecated single invite role. Use 'raw_roles' instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	RawRole StaticOrganizationRoles `json:"raw_role"`
-
-	// RawRoles Organization roles assigned by the invite.
-	RawRoles []StaticOrganizationRoles `json:"raw_roles"`
-
-	// Uuid Organization invitation ID.
-	Uuid openapi_types.UUID `json:"uuid"`
-
-	// WorkspaceUuids Workspace IDs the invited user will join.
-	WorkspaceUuids *[]openapi_types.UUID `json:"workspace_uuids,omitempty"`
 }
 
 // OrganizationInvitesCreateOUT defines model for OrganizationInvitesCreateOUT.
@@ -21805,7 +22041,7 @@ type PriceData struct {
 	BillingMetric string `json:"billing_metric"`
 
 	// EventType Billing event type for the price.
-	EventType *LagoEventType `json:"event_type"`
+	EventType *BillingEventType `json:"event_type"`
 
 	// Price Unit price for the billing metric.
 	Price PriceData_Price `json:"price"`
@@ -22214,6 +22450,8 @@ type RemoveWorkspaceMembersIN struct {
 // RemoveWorkspaceMembersOUT defines model for RemoveWorkspaceMembersOUT.
 type RemoveWorkspaceMembersOUT struct {
 	// DeletedMembersCount Number of Workspace members removed.
+	//
+	// Examples: 1
 	DeletedMembersCount int `json:"deleted_members_count"`
 
 	// NotDeletedMembers Users that could not be removed.
@@ -23361,19 +23599,6 @@ type RootsCapability struct {
 	ListChanged *bool `json:"listChanged,omitempty"`
 }
 
-// RotateUnavailableReason Machine-readable reason why an API key cannot be rotated.
-//
-// This is the single field shared across services to describe rotation eligibility. An absent
-// reason (None) means the key can be rotated; any value means it cannot, and identifies why so
-// consumers (e.g. the dashboard rotate button) can show an appropriate message without hardcoding
-// the rules. Consumers should treat unknown values as "rotation unavailable".
-//
-// Key-state reasons depend on the key's own state (e.g. expiry) and are determined where the key
-// lives, e.g. Albe. Permission-based reasons are request-scoped (they depend on who is asking) and can
-// only be determined where the acting user is known, e.g. the dashboard. When both apply, the
-// key-state reason wins.
-type RotateUnavailableReason string
-
 // RunEvaluationSummary defines model for RunEvaluationSummary.
 type RunEvaluationSummary struct {
 	Id   openapi_types.UUID `json:"id"`
@@ -24208,7 +24433,10 @@ type SpeechRequest struct {
 	Stream         *bool               `json:"stream,omitempty"`
 
 	// VoiceId The preset or custom voice to use for generating the speech.
-	VoiceId              *string                `json:"voice_id,omitempty"`
+	VoiceId *string `json:"voice_id,omitempty"`
+
+	// Watermarking Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+	Watermarking         *bool                  `json:"watermarking,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
@@ -24288,12 +24516,13 @@ type StreamEventSseErrorData struct {
 
 // StreamEventSsePayload defines model for StreamEventSsePayload.
 type StreamEventSsePayload struct {
-	BrokerSequence  int                        `json:"broker_sequence"`
-	Data            StreamEventSsePayload_Data `json:"data"`
-	Metadata        *map[string]interface{}    `json:"metadata,omitempty"`
-	Stream          string                     `json:"stream"`
-	Timestamp       *time.Time                 `json:"timestamp,omitempty"`
-	WorkflowContext StreamEventWorkflowContext `json:"workflow_context"`
+	BrokerSequence    int                        `json:"broker_sequence"`
+	Data              StreamEventSsePayload_Data `json:"data"`
+	Metadata          *map[string]interface{}    `json:"metadata,omitempty"`
+	Stream            string                     `json:"stream"`
+	Timestamp         *time.Time                 `json:"timestamp,omitempty"`
+	TimestampUnixNano *int                       `json:"timestamp_unix_nano,omitempty"`
+	WorkflowContext   StreamEventWorkflowContext `json:"workflow_context"`
 }
 
 // StreamEventSsePayload_Data defines model for StreamEventSsePayload.Data.
@@ -25379,6 +25608,12 @@ type UpdateDocumentRequest_Attributes_AdditionalProperties struct {
 	union json.RawMessage
 }
 
+// UpdateDocumentResponse defines model for UpdateDocumentResponse.
+type UpdateDocumentResponse struct {
+	ChunkCount int    `json:"chunk_count"`
+	DocumentId string `json:"document_id"`
+}
+
 // UpdateHTTPConnectorRequest defines model for UpdateHTTPConnectorRequest.
 type UpdateHTTPConnectorRequest struct {
 	// AuthMethods Authentication methods supported by the connector.
@@ -26029,11 +26264,7 @@ type UsageQueryRowOUT struct {
 	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
 
-// UsageType The UsageType maps a recorded usage to a billable metric in Lago.
-//
-// For example `UsageType.COMPLETION` maps to `api_tokens` in Lago. A new UsageType is billed only once it is added to
-// `USAGE_TYPE_TO_LAGO_EVENT_TYPE_MAP` in kazekit.usage, which the job reporting the usage relies on. Types left out of
-// it, such as `WORKFLOW_EXECUTIONS`, are recorded but not reported to Lago.
+// UsageType Type of usage recorded for the Organization.
 type UsageType string
 
 // UserIdentity defines model for UserIdentity.
@@ -26098,7 +26329,9 @@ type UserOrganization struct {
 	Name string `json:"name"`
 }
 
-// UserRole defines model for UserRole.
+// UserRole Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type UserRole string
 
 // UserWorkspace defines model for UserWorkspace.
@@ -28085,10 +28318,18 @@ type WorkflowsWorkerSpecUpdate struct {
 	// ArchiveId Rebuild the worker from this archive, dropping 'repository_url' and 'revision'. Sending 'repository_url' instead moves it back to a repository.
 	ArchiveId *openapi_types.UUID `json:"archive_id,omitempty"`
 
-	// BackendSpec Backend-specific configuration for the Mistral Cloud backend.
+	// BackendSpec Deprecated: set 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Each field set here must match the field of the same name on the spec when both are set.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	BackendSpec *DeploymentMistralCloudBackendSpec `json:"backend_spec,omitempty"`
 
+	// BuildDirectory Docker build context, as a path in the repo. Defaults to the repo root.
+	BuildDirectory *string `json:"build_directory,omitempty"`
+
+	// DockerfilePath Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
+	DockerfilePath *string `json:"dockerfile_path,omitempty"`
+
 	// GithubUrl Deprecated alias of 'repository_url' for a GitHub repository. Set only 'repository_url'.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GithubUrl *string `json:"github_url,omitempty"`
 
 	// RepositoryUrl Rebuild the worker from this repository, on GitHub or the git server, dropping 'archive_id'.
@@ -28097,60 +28338,9 @@ type WorkflowsWorkerSpecUpdate struct {
 	// RequestedRoles The complete workspace-role set after the update, beyond `workflow_executor`. Replaces the current roles; omit it to leave them unchanged, send an empty list to drop all extras. Granted only if the deploying user holds them.
 	RequestedRoles *[]string `json:"requested_roles,omitempty"`
 	Revision       *string   `json:"revision,omitempty"`
-}
 
-// WorkspaceEnrichedOUT defines model for WorkspaceEnrichedOUT.
-type WorkspaceEnrichedOUT struct {
-	// Description Workspace description.
-	//
-	// Examples: Workspace for product and design teams
-	Description *string `json:"description"`
-
-	// GroupsCount Number of groups assigned to the Workspace.
-	//
-	// Examples: 3
-	GroupsCount *int `json:"groups_count,omitempty"`
-
-	// Icon Workspace icon.
-	//
-	// Examples: ★
-	Icon *string `json:"icon"`
-
-	// IsDefault Whether this is the default Workspace for the Organization.
-	IsDefault bool `json:"is_default"`
-
-	// MembersCount Number of members in the Workspace.
-	MembersCount *int `json:"members_count,omitempty"`
-
-	// Name Workspace name.
-	//
-	// Examples: Product Team
-	Name string `json:"name"`
-
-	// RawRole Deprecated single role for the Workspace. Use 'raw_roles' instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	RawRole WorkspaceEnrichedOUT_RawRole `json:"raw_role"`
-
-	// RawRoles Roles granted for the Workspace.
-	RawRoles []WorkspaceEnrichedOUT_RawRoles_Item `json:"raw_roles"`
-
-	// SpendLimit Workspace spending limit.
-	SpendLimit *WorkspaceSpendLimitOUT `json:"spend_limit,omitempty"`
-
-	// Uuid Workspace ID.
-	Uuid openapi_types.UUID `json:"uuid"`
-}
-
-// WorkspaceEnrichedOUT_RawRole Deprecated single role for the Workspace. Use 'raw_roles' instead.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-type WorkspaceEnrichedOUT_RawRole struct {
-	union json.RawMessage
-}
-
-// WorkspaceEnrichedOUT_RawRoles_Item defines model for WorkspaceEnrichedOUT.raw_roles.Item.
-type WorkspaceEnrichedOUT_RawRoles_Item struct {
-	union json.RawMessage
+	// Secrets Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+	Secrets *[]DeploymentSecretBinding `json:"secrets,omitempty"`
 }
 
 // WorkspaceOUT defines model for WorkspaceOUT.
@@ -28188,7 +28378,9 @@ type WorkspaceOUT struct {
 	Uuid openapi_types.UUID `json:"uuid"`
 }
 
-// WorkspaceRole defines model for WorkspaceRole.
+// WorkspaceRole Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type WorkspaceRole string
 
 // WorkspaceRoleRef defines model for WorkspaceRoleRef.
@@ -28220,12 +28412,18 @@ type WorkspacesOut struct {
 	Object *ApiObjectType `json:"object,omitempty"`
 
 	// Page Page number returned.
+	//
+	// Examples: 1
 	Page int `json:"page"`
 
 	// PageSize Maximum number of results per page.
+	//
+	// Examples: 25
 	PageSize int `json:"page_size"`
 
 	// Total Total number of Workspaces that match the request.
+	//
+	// Examples: 3
 	Total int `json:"total"`
 }
 
@@ -28308,6 +28506,12 @@ type UsersApiAdminAuditLogsGetAuditLogsParams struct {
 
 	// ActorUserUuid Filter logs by the UUID of the user who performed the action.
 	ActorUserUuid *string `form:"actor_user_uuid,omitempty" json:"actor_user_uuid,omitempty"`
+
+	// ActorServiceAccountId Filter logs by the service account recorded in actor_metadata.service_account_id. Logs from services that do not record it are not matched.
+	ActorServiceAccountId *string `form:"actor_service_account_id,omitempty" json:"actor_service_account_id,omitempty"`
+
+	// ActorApiKeyId Filter logs by the ID of the API key that performed the action, whether a user or a service account used it.
+	ActorApiKeyId *string `form:"actor_api_key_id,omitempty" json:"actor_api_key_id,omitempty"`
 
 	// Sort Sort order for audit log entries.
 	Sort *UsersApiAdminAuditLogsGetAuditLogsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -28816,6 +29020,14 @@ type ListIndexesV1ContextSearchIndexesGetParams struct {
 	CreatorId *string `form:"creator_id,omitempty" json:"creator_id,omitempty"`
 }
 
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONBody defines parameters for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch.
+type UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONBody map[string]interface{}
+
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody defines parameters for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch.
+type UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item defines parameters for SearchIndexV1ContextSearchIndexesIndexNameSearchPost.
 type SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item struct {
 	union json.RawMessage
@@ -29234,6 +29446,25 @@ type UsersApiListWorkspacesParams struct {
 
 	// Limit Maximum number of workspaces to return.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// DetectionsV1WatermarkingDetectPostJSONBody defines parameters for DetectionsV1WatermarkingDetectPost.
+type DetectionsV1WatermarkingDetectPostJSONBody struct {
+	Text string `json:"text"`
+}
+
+// DetectionsV1WatermarkingDetectPostMultipartBody defines parameters for DetectionsV1WatermarkingDetectPost.
+type DetectionsV1WatermarkingDetectPostMultipartBody struct {
+	// File The File object (not file name) to be uploaded.
+	//  To upload a file and specify a custom file name you should format your request as such:
+	//  ```bash
+	//  file=@path/to/your/file.jsonl;filename=custom_name.jsonl
+	//  ```
+	//  Otherwise, you can just keep the original file name:
+	//  ```bash
+	//  file=@path/to/your/file.jsonl
+	//  ```
+	File File `json:"file"`
 }
 
 // GetWorkflowsV1WorkflowsGetParams defines parameters for GetWorkflowsV1WorkflowsGet.
@@ -30007,6 +30238,9 @@ type DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteJSONRequestBod
 // IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody defines body for IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost for application/json ContentType.
 type IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody = IngestDocumentsRequest
 
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody defines body for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch for application/json ContentType.
+type UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONBody
+
 // GrepIndexV1ContextSearchIndexesIndexNameGrepPostJSONRequestBody defines body for GrepIndexV1ContextSearchIndexesIndexNameGrepPost for application/json ContentType.
 type GrepIndexV1ContextSearchIndexesIndexNameGrepPostJSONRequestBody = GrepRequest
 
@@ -30190,6 +30424,12 @@ type SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutJSONRequestB
 
 // CreateTriggerV1TriggersPostJSONRequestBody defines body for CreateTriggerV1TriggersPost for application/json ContentType.
 type CreateTriggerV1TriggersPostJSONRequestBody = CreateTrigger
+
+// DetectionsV1WatermarkingDetectPostJSONRequestBody defines body for DetectionsV1WatermarkingDetectPost for application/json ContentType.
+type DetectionsV1WatermarkingDetectPostJSONRequestBody DetectionsV1WatermarkingDetectPostJSONBody
+
+// DetectionsV1WatermarkingDetectPostMultipartRequestBody defines body for DetectionsV1WatermarkingDetectPost for multipart/form-data ContentType.
+type DetectionsV1WatermarkingDetectPostMultipartRequestBody DetectionsV1WatermarkingDetectPostMultipartBody
 
 // CreateWebhookV1WebhooksPostJSONRequestBody defines body for CreateWebhookV1WebhooksPost for application/json ContentType.
 type CreateWebhookV1WebhooksPostJSONRequestBody = CreateWebhook
@@ -40539,6 +40779,14 @@ func (a *SpeechRequest) UnmarshalJSON(b []byte) error {
 		delete(object, "voice_id")
 	}
 
+	if raw, found := object["watermarking"]; found {
+		err = json.Unmarshal(raw, &a.Watermarking)
+		if err != nil {
+			return fmt.Errorf("error reading 'watermarking': %w", err)
+		}
+		delete(object, "watermarking")
+	}
+
 	if len(object) != 0 {
 		a.AdditionalProperties = make(map[string]interface{})
 		for fieldName, fieldBuf := range object {
@@ -40630,6 +40878,13 @@ func (a SpeechRequest) MarshalJSON() ([]byte, error) {
 		object["voice_id"], err = json.Marshal(a.VoiceId)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'voice_id': %w", err)
+		}
+	}
+
+	if a.Watermarking != nil {
+		object["watermarking"], err = json.Marshal(a.Watermarking)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'watermarking': %w", err)
 		}
 	}
 
@@ -41177,6 +41432,130 @@ func (t AdminUpdateUserGroupOrganizationRoleIn_OrganizationRole) MarshalJSON() (
 }
 
 func (t *AdminUpdateUserGroupOrganizationRoleIn_OrganizationRole) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsStaticWorkspaceRoles returns the union data inside the AdminWorkspaceEnrichedOUT_RawRole as a StaticWorkspaceRoles
+func (t AdminWorkspaceEnrichedOUT_RawRole) AsStaticWorkspaceRoles() (StaticWorkspaceRoles, error) {
+	var body StaticWorkspaceRoles
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStaticWorkspaceRoles overwrites any union data inside the AdminWorkspaceEnrichedOUT_RawRole as the provided StaticWorkspaceRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRole) FromStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStaticWorkspaceRoles performs a merge with any union data inside the AdminWorkspaceEnrichedOUT_RawRole, using the provided StaticWorkspaceRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRole) MergeStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStaticOrganizationRoles returns the union data inside the AdminWorkspaceEnrichedOUT_RawRole as a StaticOrganizationRoles
+func (t AdminWorkspaceEnrichedOUT_RawRole) AsStaticOrganizationRoles() (StaticOrganizationRoles, error) {
+	var body StaticOrganizationRoles
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStaticOrganizationRoles overwrites any union data inside the AdminWorkspaceEnrichedOUT_RawRole as the provided StaticOrganizationRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRole) FromStaticOrganizationRoles(v StaticOrganizationRoles) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStaticOrganizationRoles performs a merge with any union data inside the AdminWorkspaceEnrichedOUT_RawRole, using the provided StaticOrganizationRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRole) MergeStaticOrganizationRoles(v StaticOrganizationRoles) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AdminWorkspaceEnrichedOUT_RawRole) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AdminWorkspaceEnrichedOUT_RawRole) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsStaticWorkspaceRoles returns the union data inside the AdminWorkspaceEnrichedOUT_RawRoles_Item as a StaticWorkspaceRoles
+func (t AdminWorkspaceEnrichedOUT_RawRoles_Item) AsStaticWorkspaceRoles() (StaticWorkspaceRoles, error) {
+	var body StaticWorkspaceRoles
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStaticWorkspaceRoles overwrites any union data inside the AdminWorkspaceEnrichedOUT_RawRoles_Item as the provided StaticWorkspaceRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRoles_Item) FromStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStaticWorkspaceRoles performs a merge with any union data inside the AdminWorkspaceEnrichedOUT_RawRoles_Item, using the provided StaticWorkspaceRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRoles_Item) MergeStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStaticOrganizationRoles returns the union data inside the AdminWorkspaceEnrichedOUT_RawRoles_Item as a StaticOrganizationRoles
+func (t AdminWorkspaceEnrichedOUT_RawRoles_Item) AsStaticOrganizationRoles() (StaticOrganizationRoles, error) {
+	var body StaticOrganizationRoles
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStaticOrganizationRoles overwrites any union data inside the AdminWorkspaceEnrichedOUT_RawRoles_Item as the provided StaticOrganizationRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRoles_Item) FromStaticOrganizationRoles(v StaticOrganizationRoles) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStaticOrganizationRoles performs a merge with any union data inside the AdminWorkspaceEnrichedOUT_RawRoles_Item, using the provided StaticOrganizationRoles
+func (t *AdminWorkspaceEnrichedOUT_RawRoles_Item) MergeStaticOrganizationRoles(v StaticOrganizationRoles) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AdminWorkspaceEnrichedOUT_RawRoles_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AdminWorkspaceEnrichedOUT_RawRoles_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -42432,6 +42811,40 @@ func (t *And_Matches_Item) MergeNot(v Not) error {
 	return err
 }
 
+// AsContains returns the union data inside the And_Matches_Item as a Contains
+func (t And_Matches_Item) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the And_Matches_Item as the provided Contains
+func (t *And_Matches_Item) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the And_Matches_Item, using the provided Contains
+func (t *And_Matches_Item) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEqual returns the union data inside the And_Matches_Item as a Equal
 func (t And_Matches_Item) AsEqual() (Equal, error) {
 	var body Equal
@@ -42550,6 +42963,8 @@ func (t And_Matches_Item) ValueByDiscriminator() (interface{}, error) {
 	switch discriminator {
 	case "and":
 		return t.AsAnd()
+	case "contains":
+		return t.AsContains()
 	case "equal":
 		return t.AsEqual()
 	case "in":
@@ -45385,6 +45800,120 @@ func (t ConnectorToolCallResponse_Content_Item) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ConnectorToolCallResponse_Content_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsContainsValues0 returns the union data inside the Contains_Values_Item as a ContainsValues0
+func (t Contains_Values_Item) AsContainsValues0() (ContainsValues0, error) {
+	var body ContainsValues0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContainsValues0 overwrites any union data inside the Contains_Values_Item as the provided ContainsValues0
+func (t *Contains_Values_Item) FromContainsValues0(v ContainsValues0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContainsValues0 performs a merge with any union data inside the Contains_Values_Item, using the provided ContainsValues0
+func (t *Contains_Values_Item) MergeContainsValues0(v ContainsValues0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContainsValues1 returns the union data inside the Contains_Values_Item as a ContainsValues1
+func (t Contains_Values_Item) AsContainsValues1() (ContainsValues1, error) {
+	var body ContainsValues1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContainsValues1 overwrites any union data inside the Contains_Values_Item as the provided ContainsValues1
+func (t *Contains_Values_Item) FromContainsValues1(v ContainsValues1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContainsValues1 performs a merge with any union data inside the Contains_Values_Item, using the provided ContainsValues1
+func (t *Contains_Values_Item) MergeContainsValues1(v ContainsValues1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContainsValues2 returns the union data inside the Contains_Values_Item as a ContainsValues2
+func (t Contains_Values_Item) AsContainsValues2() (ContainsValues2, error) {
+	var body ContainsValues2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContainsValues2 overwrites any union data inside the Contains_Values_Item as the provided ContainsValues2
+func (t *Contains_Values_Item) FromContainsValues2(v ContainsValues2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContainsValues2 performs a merge with any union data inside the Contains_Values_Item, using the provided ContainsValues2
+func (t *Contains_Values_Item) MergeContainsValues2(v ContainsValues2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContainsValues3 returns the union data inside the Contains_Values_Item as a ContainsValues3
+func (t Contains_Values_Item) AsContainsValues3() (ContainsValues3, error) {
+	var body ContainsValues3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContainsValues3 overwrites any union data inside the Contains_Values_Item as the provided ContainsValues3
+func (t *Contains_Values_Item) FromContainsValues3(v ContainsValues3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContainsValues3 performs a merge with any union data inside the Contains_Values_Item, using the provided ContainsValues3
+func (t *Contains_Values_Item) MergeContainsValues3(v ContainsValues3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Contains_Values_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Contains_Values_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -54708,6 +55237,40 @@ func (t *Not_Match) MergeNot(v Not) error {
 	return err
 }
 
+// AsContains returns the union data inside the Not_Match as a Contains
+func (t Not_Match) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the Not_Match as the provided Contains
+func (t *Not_Match) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the Not_Match, using the provided Contains
+func (t *Not_Match) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEqual returns the union data inside the Not_Match as a Equal
 func (t Not_Match) AsEqual() (Equal, error) {
 	var body Equal
@@ -54826,6 +55389,8 @@ func (t Not_Match) ValueByDiscriminator() (interface{}, error) {
 	switch discriminator {
 	case "and":
 		return t.AsAnd()
+	case "contains":
+		return t.AsContains()
 	case "equal":
 		return t.AsEqual()
 	case "in":
@@ -55802,6 +56367,40 @@ func (t *Or_Matches_Item) MergeNot(v Not) error {
 	return err
 }
 
+// AsContains returns the union data inside the Or_Matches_Item as a Contains
+func (t Or_Matches_Item) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the Or_Matches_Item as the provided Contains
+func (t *Or_Matches_Item) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the Or_Matches_Item, using the provided Contains
+func (t *Or_Matches_Item) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEqual returns the union data inside the Or_Matches_Item as a Equal
 func (t Or_Matches_Item) AsEqual() (Equal, error) {
 	var body Equal
@@ -55920,6 +56519,8 @@ func (t Or_Matches_Item) ValueByDiscriminator() (interface{}, error) {
 	switch discriminator {
 	case "and":
 		return t.AsAnd()
+	case "contains":
+		return t.AsContains()
 	case "equal":
 		return t.AsEqual()
 	case "in":
@@ -63769,130 +64370,6 @@ func (t *WorkflowExecutionTraceSummaryAttributesValues) UnmarshalJSON(b []byte) 
 	return err
 }
 
-// AsStaticWorkspaceRoles returns the union data inside the WorkspaceEnrichedOUT_RawRole as a StaticWorkspaceRoles
-func (t WorkspaceEnrichedOUT_RawRole) AsStaticWorkspaceRoles() (StaticWorkspaceRoles, error) {
-	var body StaticWorkspaceRoles
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStaticWorkspaceRoles overwrites any union data inside the WorkspaceEnrichedOUT_RawRole as the provided StaticWorkspaceRoles
-func (t *WorkspaceEnrichedOUT_RawRole) FromStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStaticWorkspaceRoles performs a merge with any union data inside the WorkspaceEnrichedOUT_RawRole, using the provided StaticWorkspaceRoles
-func (t *WorkspaceEnrichedOUT_RawRole) MergeStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsStaticOrganizationRoles returns the union data inside the WorkspaceEnrichedOUT_RawRole as a StaticOrganizationRoles
-func (t WorkspaceEnrichedOUT_RawRole) AsStaticOrganizationRoles() (StaticOrganizationRoles, error) {
-	var body StaticOrganizationRoles
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStaticOrganizationRoles overwrites any union data inside the WorkspaceEnrichedOUT_RawRole as the provided StaticOrganizationRoles
-func (t *WorkspaceEnrichedOUT_RawRole) FromStaticOrganizationRoles(v StaticOrganizationRoles) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStaticOrganizationRoles performs a merge with any union data inside the WorkspaceEnrichedOUT_RawRole, using the provided StaticOrganizationRoles
-func (t *WorkspaceEnrichedOUT_RawRole) MergeStaticOrganizationRoles(v StaticOrganizationRoles) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t WorkspaceEnrichedOUT_RawRole) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *WorkspaceEnrichedOUT_RawRole) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsStaticWorkspaceRoles returns the union data inside the WorkspaceEnrichedOUT_RawRoles_Item as a StaticWorkspaceRoles
-func (t WorkspaceEnrichedOUT_RawRoles_Item) AsStaticWorkspaceRoles() (StaticWorkspaceRoles, error) {
-	var body StaticWorkspaceRoles
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStaticWorkspaceRoles overwrites any union data inside the WorkspaceEnrichedOUT_RawRoles_Item as the provided StaticWorkspaceRoles
-func (t *WorkspaceEnrichedOUT_RawRoles_Item) FromStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStaticWorkspaceRoles performs a merge with any union data inside the WorkspaceEnrichedOUT_RawRoles_Item, using the provided StaticWorkspaceRoles
-func (t *WorkspaceEnrichedOUT_RawRoles_Item) MergeStaticWorkspaceRoles(v StaticWorkspaceRoles) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsStaticOrganizationRoles returns the union data inside the WorkspaceEnrichedOUT_RawRoles_Item as a StaticOrganizationRoles
-func (t WorkspaceEnrichedOUT_RawRoles_Item) AsStaticOrganizationRoles() (StaticOrganizationRoles, error) {
-	var body StaticOrganizationRoles
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStaticOrganizationRoles overwrites any union data inside the WorkspaceEnrichedOUT_RawRoles_Item as the provided StaticOrganizationRoles
-func (t *WorkspaceEnrichedOUT_RawRoles_Item) FromStaticOrganizationRoles(v StaticOrganizationRoles) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStaticOrganizationRoles performs a merge with any union data inside the WorkspaceEnrichedOUT_RawRoles_Item, using the provided StaticOrganizationRoles
-func (t *WorkspaceEnrichedOUT_RawRoles_Item) MergeStaticOrganizationRoles(v StaticOrganizationRoles) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t WorkspaceEnrichedOUT_RawRoles_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *WorkspaceEnrichedOUT_RawRoles_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsCreateRealtimeSessionRequest returns the union data inside the CreateClientSessionV1ClientSessionsPostJSONBody as a CreateRealtimeSessionRequest
 func (t CreateClientSessionV1ClientSessionsPostJSONBody) AsCreateRealtimeSessionRequest() (CreateRealtimeSessionRequest, error) {
 	var body CreateRealtimeSessionRequest
@@ -64218,6 +64695,68 @@ func (t ConnectorUpdateV1JSONBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ConnectorUpdateV1JSONBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsDocumentNotFoundResponse returns the union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody as a DocumentNotFoundResponse
+func (t UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) AsDocumentNotFoundResponse() (DocumentNotFoundResponse, error) {
+	var body DocumentNotFoundResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDocumentNotFoundResponse overwrites any union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody as the provided DocumentNotFoundResponse
+func (t *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) FromDocumentNotFoundResponse(v DocumentNotFoundResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDocumentNotFoundResponse performs a merge with any union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody, using the provided DocumentNotFoundResponse
+func (t *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) MergeDocumentNotFoundResponse(v DocumentNotFoundResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIndexNotFoundResponse returns the union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody as a IndexNotFoundResponse
+func (t UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) AsIndexNotFoundResponse() (IndexNotFoundResponse, error) {
+	var body IndexNotFoundResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIndexNotFoundResponse overwrites any union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody as the provided IndexNotFoundResponse
+func (t *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) FromIndexNotFoundResponse(v IndexNotFoundResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIndexNotFoundResponse performs a merge with any union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody, using the provided IndexNotFoundResponse
+func (t *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) MergeIndexNotFoundResponse(v IndexNotFoundResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -65597,7 +66136,7 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/admin/users (the `UsersApiAdminUsersCreateUsers` operationId).
 	UsersApiAdminUsersCreateUsers(ctx context.Context, body UsersApiAdminUsersCreateUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UsersApiAdminUsersGetInvite Get Invite
+	// UsersApiAdminUsersGetInvite List Invites
 	//
 	// List pending Organization invitations.
 	//
@@ -65623,6 +66162,8 @@ type ClientInterface interface {
 	UsersApiAdminUsersInviteUsers(ctx context.Context, body UsersApiAdminUsersInviteUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsersApiAdminUsersDeleteInvite Delete Invite
+	//
+	// Delete a pending Organization invitation.
 	//
 	// Corresponds with DELETE /v1/admin/users-invite/{invite_uuid} (the `UsersApiAdminUsersDeleteInvite` operationId).
 	UsersApiAdminUsersDeleteInvite(ctx context.Context, inviteUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -65710,14 +66251,14 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/admin/workspaces (the `UsersApiAdminWorkspacesCreateWorkspace` operationId).
 	UsersApiAdminWorkspacesCreateWorkspace(ctx context.Context, body UsersApiAdminWorkspacesCreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UsersApiAdminWorkspacesDeleteWorkspaces Delete Workspaces
+	// UsersApiAdminWorkspacesDeleteWorkspaces Delete Workspace
 	//
 	// Archive a Workspace.
 	//
 	// Corresponds with DELETE /v1/admin/workspaces/{workspace_uuid} (the `UsersApiAdminWorkspacesDeleteWorkspaces` operationId).
 	UsersApiAdminWorkspacesDeleteWorkspaces(ctx context.Context, workspaceUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UsersApiAdminWorkspacesUpdateWorkspacesWithBody Update Workspaces
+	// UsersApiAdminWorkspacesUpdateWorkspacesWithBody Update Workspace
 	//
 	// Update a Workspace.
 	//
@@ -65726,7 +66267,7 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/admin/workspaces/{workspace_uuid} (the `UsersApiAdminWorkspacesUpdateWorkspaces` operationId).
 	UsersApiAdminWorkspacesUpdateWorkspacesWithBody(ctx context.Context, workspaceUuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UsersApiAdminWorkspacesUpdateWorkspaces Update Workspaces
+	// UsersApiAdminWorkspacesUpdateWorkspaces Update Workspace
 	//
 	// Update a Workspace.
 	//
@@ -65997,9 +66538,11 @@ type ClientInterface interface {
 
 	// DeleteSessionV1AudioSessionsSessionIdDelete Stop an agent session
 	//
-	// Stop an audio agent session and release its resources.
+	// Use POST /v1/audio/sessions/{session_id}/close instead.
 	//
 	// Corresponds with DELETE /v1/audio/sessions/{session_id} (the `DeleteSessionV1AudioSessionsSessionIdDelete` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeleteSessionV1AudioSessionsSessionIdDelete(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSessionV1AudioSessionsSessionIdGet Get session status
@@ -66036,6 +66579,15 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/audio/sessions/{session_id} (the `UpdateSessionV1AudioSessionsSessionIdPatch` operationId).
 	UpdateSessionV1AudioSessionsSessionIdPatch(ctx context.Context, sessionId openapi_types.UUID, body UpdateSessionV1AudioSessionsSessionIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AudioV1SessionsClose Close an agent session
+	//
+	// Close an audio agent session: the agent leaves and a phone call hangs up.
+	//
+	// The session stays readable. Closing a closed session succeeds.
+	//
+	// Corresponds with POST /v1/audio/sessions/{session_id}/close (the `AudioV1SessionsClose` operationId).
+	AudioV1SessionsClose(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SpeechV1AudioSpeechPostWithBody Speech
 	//
@@ -66610,6 +67162,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents (the `IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost` operationId).
 	IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost(ctx context.Context, indexName string, body IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBody Update a document's fields in a managed index
+	//
+	// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+	UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBody(ctx context.Context, indexName string, documentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch Update a document's fields in a managed index
+	//
+	// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+	UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch(ctx context.Context, indexName string, documentId string, body UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GrepIndexV1ContextSearchIndexesIndexNameGrepPostWithBody Grep for a pattern within a source
 	//
@@ -68091,6 +68661,34 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/users/me/workspaces (the `UsersApiListWorkspaces` operationId).
 	UsersApiListWorkspaces(ctx context.Context, params *UsersApiListWorkspacesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DetectionsV1WatermarkingDetectPostWithBody Detections
+	//
+	// Detect whether content was produced with a Mistral watermark.
+	//
+	// Accepts exactly one input: a JSON body (``{"text": ...}``) for text, or a multipart ``file`` upload.
+	// Returns the watermark-detector verdict (``watermarked`` + ``watermarked_reason``) and the
+	// content-metadata verdict (``metadata_valid`` + ``metadata_reason``) separately; each flag is ``"true"`` /
+	// ``"false"`` / ``null`` (null = not tested, see the matching ``*_reason``).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+	DetectionsV1WatermarkingDetectPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DetectionsV1WatermarkingDetectPost Detections
+	//
+	// Detect whether content was produced with a Mistral watermark.
+	//
+	// Accepts exactly one input: a JSON body (``{"text": ...}``) for text, or a multipart ``file`` upload.
+	// Returns the watermark-detector verdict (``watermarked`` + ``watermarked_reason``) and the
+	// content-metadata verdict (``metadata_valid`` + ``metadata_reason``) separately; each flag is ``"true"`` /
+	// ``"false"`` / ``null`` (null = not tested, see the matching ``*_reason``).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+	DetectionsV1WatermarkingDetectPost(ctx context.Context, body DetectionsV1WatermarkingDetectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListWebhooksV1WebhooksGet List Webhooks
 	//
@@ -69897,7 +70495,7 @@ func (c *Client) UsersApiAdminUsersCreateUsers(ctx context.Context, body UsersAp
 	return c.Client.Do(req)
 }
 
-// UsersApiAdminUsersGetInvite Get Invite
+// UsersApiAdminUsersGetInvite List Invites
 //
 // List pending Organization invitations.
 //
@@ -69953,6 +70551,8 @@ func (c *Client) UsersApiAdminUsersInviteUsers(ctx context.Context, body UsersAp
 }
 
 // UsersApiAdminUsersDeleteInvite Delete Invite
+//
+// Delete a pending Organization invitation.
 //
 // Corresponds with DELETE /v1/admin/users-invite/{invite_uuid} (the `UsersApiAdminUsersDeleteInvite` operationId).
 func (c *Client) UsersApiAdminUsersDeleteInvite(ctx context.Context, inviteUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -70150,7 +70750,7 @@ func (c *Client) UsersApiAdminWorkspacesCreateWorkspace(ctx context.Context, bod
 	return c.Client.Do(req)
 }
 
-// UsersApiAdminWorkspacesDeleteWorkspaces Delete Workspaces
+// UsersApiAdminWorkspacesDeleteWorkspaces Delete Workspace
 //
 // Archive a Workspace.
 //
@@ -70167,7 +70767,7 @@ func (c *Client) UsersApiAdminWorkspacesDeleteWorkspaces(ctx context.Context, wo
 	return c.Client.Do(req)
 }
 
-// UsersApiAdminWorkspacesUpdateWorkspacesWithBody Update Workspaces
+// UsersApiAdminWorkspacesUpdateWorkspacesWithBody Update Workspace
 //
 // Update a Workspace.
 //
@@ -70186,7 +70786,7 @@ func (c *Client) UsersApiAdminWorkspacesUpdateWorkspacesWithBody(ctx context.Con
 	return c.Client.Do(req)
 }
 
-// UsersApiAdminWorkspacesUpdateWorkspaces Update Workspaces
+// UsersApiAdminWorkspacesUpdateWorkspaces Update Workspace
 //
 // Update a Workspace.
 //
@@ -70806,9 +71406,10 @@ func (c *Client) CreateSessionV1AudioSessionsPost(ctx context.Context, body Crea
 
 // DeleteSessionV1AudioSessionsSessionIdDelete Stop an agent session
 //
-// Stop an audio agent session and release its resources.
+// Use POST /v1/audio/sessions/{session_id}/close instead.
 //
 // Corresponds with DELETE /v1/audio/sessions/{session_id} (the `DeleteSessionV1AudioSessionsSessionIdDelete` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) DeleteSessionV1AudioSessionsSessionIdDelete(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteSessionV1AudioSessionsSessionIdDeleteRequest(c.Server, sessionId)
 	if err != nil {
@@ -70876,6 +71477,25 @@ func (c *Client) UpdateSessionV1AudioSessionsSessionIdPatchWithBody(ctx context.
 // Corresponds with PATCH /v1/audio/sessions/{session_id} (the `UpdateSessionV1AudioSessionsSessionIdPatch` operationId).
 func (c *Client) UpdateSessionV1AudioSessionsSessionIdPatch(ctx context.Context, sessionId openapi_types.UUID, body UpdateSessionV1AudioSessionsSessionIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateSessionV1AudioSessionsSessionIdPatchRequest(c.Server, sessionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AudioV1SessionsClose Close an agent session
+//
+// Close an audio agent session: the agent leaves and a phone call hangs up.
+//
+// The session stays readable. Closing a closed session succeeds.
+//
+// Corresponds with POST /v1/audio/sessions/{session_id}/close (the `AudioV1SessionsClose` operationId).
+func (c *Client) AudioV1SessionsClose(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAudioV1SessionsCloseRequest(c.Server, sessionId)
 	if err != nil {
 		return nil, err
 	}
@@ -72138,6 +72758,44 @@ func (c *Client) IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostWith
 // Corresponds with POST /v1/context/search-indexes/{index_name}/documents (the `IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost` operationId).
 func (c *Client) IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost(ctx context.Context, indexName string, body IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostRequest(c.Server, indexName, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBody Update a document's fields in a managed index
+//
+// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+func (c *Client) UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBody(ctx context.Context, indexName string, documentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequestWithBody(c.Server, indexName, documentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch Update a document's fields in a managed index
+//
+// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+func (c *Client) UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch(ctx context.Context, indexName string, documentId string, body UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest(c.Server, indexName, documentId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -75585,6 +76243,54 @@ func (c *Client) UsersApiListWorkspaces(ctx context.Context, params *UsersApiLis
 	return c.Client.Do(req)
 }
 
+// DetectionsV1WatermarkingDetectPostWithBody Detections
+//
+// Detect whether content was produced with a Mistral watermark.
+//
+// Accepts exactly one input: a JSON body (“{"text": ...}“) for text, or a multipart “file“ upload.
+// Returns the watermark-detector verdict (“watermarked“ + “watermarked_reason“) and the
+// content-metadata verdict (“metadata_valid“ + “metadata_reason“) separately; each flag is “"true"“ /
+// “"false"“ / “null“ (null = not tested, see the matching “*_reason“).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+func (c *Client) DetectionsV1WatermarkingDetectPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDetectionsV1WatermarkingDetectPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DetectionsV1WatermarkingDetectPost Detections
+//
+// Detect whether content was produced with a Mistral watermark.
+//
+// Accepts exactly one input: a JSON body (“{"text": ...}“) for text, or a multipart “file“ upload.
+// Returns the watermark-detector verdict (“watermarked“ + “watermarked_reason“) and the
+// content-metadata verdict (“metadata_valid“ + “metadata_reason“) separately; each flag is “"true"“ /
+// “"false"“ / “null“ (null = not tested, see the matching “*_reason“).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+func (c *Client) DetectionsV1WatermarkingDetectPost(ctx context.Context, body DetectionsV1WatermarkingDetectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDetectionsV1WatermarkingDetectPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListWebhooksV1WebhooksGet List Webhooks
 //
 // Corresponds with GET /v1/webhooks (the `ListWebhooksV1WebhooksGet` operationId).
@@ -77969,6 +78675,30 @@ func NewUsersApiAdminAuditLogsGetAuditLogsRequest(server string, params *UsersAp
 		if params.ActorUserUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_user_uuid", *params.ActorUserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ActorServiceAccountId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_service_account_id", *params.ActorServiceAccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ActorApiKeyId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_api_key_id", *params.ActorApiKeyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -81862,6 +82592,40 @@ func NewUpdateSessionV1AudioSessionsSessionIdPatchRequestWithBody(server string,
 	return req, nil
 }
 
+// NewAudioV1SessionsCloseRequest constructs an http.Request for the AudioV1SessionsClose method
+func NewAudioV1SessionsCloseRequest(server string, sessionId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "session_id", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/audio/sessions/%s/close", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSpeechV1AudioSpeechPostRequest calls the generic SpeechV1AudioSpeechPost builder with application/json body
 func NewSpeechV1AudioSpeechPostRequest(server string, body SpeechV1AudioSpeechPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -84421,6 +85185,60 @@ func NewIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostRequestWithBo
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest calls the generic UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch builder with application/json body
+func NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest(server string, indexName string, documentId string, body UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequestWithBody(server, indexName, documentId, "application/json", bodyReader)
+}
+
+// NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequestWithBody constructs an http.Request for the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch method, with any body, and a specified content type
+func NewUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequestWithBody(server string, indexName string, documentId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "index_name", indexName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "document_id", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/context/search-indexes/%s/documents/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -91793,6 +92611,46 @@ func NewUsersApiListWorkspacesRequest(server string, params *UsersApiListWorkspa
 	return req, nil
 }
 
+// NewDetectionsV1WatermarkingDetectPostRequest calls the generic DetectionsV1WatermarkingDetectPost builder with application/json body
+func NewDetectionsV1WatermarkingDetectPostRequest(server string, body DetectionsV1WatermarkingDetectPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDetectionsV1WatermarkingDetectPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDetectionsV1WatermarkingDetectPostRequestWithBody constructs an http.Request for the DetectionsV1WatermarkingDetectPost method, with any body, and a specified content type
+func NewDetectionsV1WatermarkingDetectPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/watermarking/detect")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListWebhooksV1WebhooksGetRequest constructs an http.Request for the ListWebhooksV1WebhooksGet method
 func NewListWebhooksV1WebhooksGetRequest(server string) (*http.Request, error) {
 	var err error
@@ -97699,7 +98557,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/admin/users (the `UsersApiAdminUsersCreateUsers` operationId).
 	UsersApiAdminUsersCreateUsersWithResponse(ctx context.Context, body UsersApiAdminUsersCreateUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersCreateUsersResponse, error)
 
-	// UsersApiAdminUsersGetInviteWithResponse Get Invite
+	// UsersApiAdminUsersGetInviteWithResponse List Invites
 	//
 	// List pending Organization invitations.
 	//
@@ -97727,6 +98585,8 @@ type ClientWithResponsesInterface interface {
 	UsersApiAdminUsersInviteUsersWithResponse(ctx context.Context, body UsersApiAdminUsersInviteUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersInviteUsersResponse, error)
 
 	// UsersApiAdminUsersDeleteInviteWithResponse Delete Invite
+	//
+	// Delete a pending Organization invitation.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -97828,7 +98688,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/admin/workspaces (the `UsersApiAdminWorkspacesCreateWorkspace` operationId).
 	UsersApiAdminWorkspacesCreateWorkspaceWithResponse(ctx context.Context, body UsersApiAdminWorkspacesCreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminWorkspacesCreateWorkspaceResponse, error)
 
-	// UsersApiAdminWorkspacesDeleteWorkspacesWithResponse Delete Workspaces
+	// UsersApiAdminWorkspacesDeleteWorkspacesWithResponse Delete Workspace
 	//
 	// Archive a Workspace.
 	//
@@ -97837,7 +98697,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v1/admin/workspaces/{workspace_uuid} (the `UsersApiAdminWorkspacesDeleteWorkspaces` operationId).
 	UsersApiAdminWorkspacesDeleteWorkspacesWithResponse(ctx context.Context, workspaceUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*UsersApiAdminWorkspacesDeleteWorkspacesResponse, error)
 
-	// UsersApiAdminWorkspacesUpdateWorkspacesWithBodyWithResponse Update Workspaces
+	// UsersApiAdminWorkspacesUpdateWorkspacesWithBodyWithResponse Update Workspace
 	//
 	// Update a Workspace.
 	//
@@ -97846,7 +98706,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/admin/workspaces/{workspace_uuid} (the `UsersApiAdminWorkspacesUpdateWorkspaces` operationId).
 	UsersApiAdminWorkspacesUpdateWorkspacesWithBodyWithResponse(ctx context.Context, workspaceUuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersApiAdminWorkspacesUpdateWorkspacesResponse, error)
 
-	// UsersApiAdminWorkspacesUpdateWorkspacesWithResponse Update Workspaces
+	// UsersApiAdminWorkspacesUpdateWorkspacesWithResponse Update Workspace
 	//
 	// Update a Workspace.
 	//
@@ -98149,11 +99009,13 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSessionV1AudioSessionsSessionIdDeleteWithResponse Stop an agent session
 	//
-	// Stop an audio agent session and release its resources.
+	// Use POST /v1/audio/sessions/{session_id}/close instead.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/audio/sessions/{session_id} (the `DeleteSessionV1AudioSessionsSessionIdDelete` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeleteSessionV1AudioSessionsSessionIdDeleteWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteSessionV1AudioSessionsSessionIdDeleteResponse, error)
 
 	// GetSessionV1AudioSessionsSessionIdGetWithResponse Get session status
@@ -98192,6 +99054,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/audio/sessions/{session_id} (the `UpdateSessionV1AudioSessionsSessionIdPatch` operationId).
 	UpdateSessionV1AudioSessionsSessionIdPatchWithResponse(ctx context.Context, sessionId openapi_types.UUID, body UpdateSessionV1AudioSessionsSessionIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSessionV1AudioSessionsSessionIdPatchResponse, error)
+
+	// AudioV1SessionsCloseWithResponse Close an agent session
+	//
+	// Close an audio agent session: the agent leaves and a phone call hangs up.
+	//
+	// The session stays readable. Closing a closed session succeeds.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/audio/sessions/{session_id}/close (the `AudioV1SessionsClose` operationId).
+	AudioV1SessionsCloseWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*AudioV1SessionsCloseResponse, error)
 
 	// SpeechV1AudioSpeechPostWithBodyWithResponse Speech
 	//
@@ -98828,6 +99701,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents (the `IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost` operationId).
 	IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostWithResponse(ctx context.Context, indexName string, body IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse, error)
+
+	// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBodyWithResponse Update a document's fields in a managed index
+	//
+	// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+	UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBodyWithResponse(ctx context.Context, indexName string, documentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse, error)
+
+	// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithResponse Update a document's fields in a managed index
+	//
+	// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+	UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithResponse(ctx context.Context, indexName string, documentId string, body UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse, error)
 
 	// GrepIndexV1ContextSearchIndexesIndexNameGrepPostWithBodyWithResponse Grep for a pattern within a source
 	//
@@ -100466,6 +101357,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/users/me/workspaces (the `UsersApiListWorkspaces` operationId).
 	UsersApiListWorkspacesWithResponse(ctx context.Context, params *UsersApiListWorkspacesParams, reqEditors ...RequestEditorFn) (*UsersApiListWorkspacesResponse, error)
 
+	// DetectionsV1WatermarkingDetectPostWithBodyWithResponse Detections
+	//
+	// Detect whether content was produced with a Mistral watermark.
+	//
+	// Accepts exactly one input: a JSON body (``{"text": ...}``) for text, or a multipart ``file`` upload.
+	// Returns the watermark-detector verdict (``watermarked`` + ``watermarked_reason``) and the
+	// content-metadata verdict (``metadata_valid`` + ``metadata_reason``) separately; each flag is ``"true"`` /
+	// ``"false"`` / ``null`` (null = not tested, see the matching ``*_reason``).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+	DetectionsV1WatermarkingDetectPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DetectionsV1WatermarkingDetectPostResponse, error)
+
+	// DetectionsV1WatermarkingDetectPostWithResponse Detections
+	//
+	// Detect whether content was produced with a Mistral watermark.
+	//
+	// Accepts exactly one input: a JSON body (``{"text": ...}``) for text, or a multipart ``file`` upload.
+	// Returns the watermark-detector verdict (``watermarked`` + ``watermarked_reason``) and the
+	// content-metadata verdict (``metadata_valid`` + ``metadata_reason``) separately; each flag is ``"true"`` /
+	// ``"false"`` / ``null`` (null = not tested, see the matching ``*_reason``).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+	DetectionsV1WatermarkingDetectPostWithResponse(ctx context.Context, body DetectionsV1WatermarkingDetectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DetectionsV1WatermarkingDetectPostResponse, error)
+
 	// ListWebhooksV1WebhooksGetWithResponse List Webhooks
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -101557,11 +102476,11 @@ type UsersApiAdminApiKeysGetApiKeysResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *APIKeysExtendedOUT
+	JSON200 *AdminAPIKeysOut
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UsersApiAdminApiKeysGetApiKeysResponse) GetJSON200() *APIKeysExtendedOUT {
+func (r UsersApiAdminApiKeysGetApiKeysResponse) GetJSON200() *AdminAPIKeysOut {
 	return r.JSON200
 }
 
@@ -101598,11 +102517,11 @@ type UsersApiAdminApiKeysCreateApiKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *APIKeyOUT
+	JSON200 *AdminCreatedAPIKeyOut
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UsersApiAdminApiKeysCreateApiKeyResponse) GetJSON200() *APIKeyOUT {
+func (r UsersApiAdminApiKeysCreateApiKeyResponse) GetJSON200() *AdminCreatedAPIKeyOut {
 	return r.JSON200
 }
 
@@ -103241,11 +104160,11 @@ type UsersApiAdminUsersDeleteInviteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *DeleteOUT
+	JSON200 *DeleteInviteOUT
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UsersApiAdminUsersDeleteInviteResponse) GetJSON200() *DeleteOUT {
+func (r UsersApiAdminUsersDeleteInviteResponse) GetJSON200() *DeleteInviteOUT {
 	return r.JSON200
 }
 
@@ -103569,11 +104488,11 @@ type UsersApiAdminWorkspacesCreateWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *WorkspaceEnrichedOUT
+	JSON200 *AdminWorkspaceEnrichedOUT
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UsersApiAdminWorkspacesCreateWorkspaceResponse) GetJSON200() *WorkspaceEnrichedOUT {
+func (r UsersApiAdminWorkspacesCreateWorkspaceResponse) GetJSON200() *AdminWorkspaceEnrichedOUT {
 	return r.JSON200
 }
 
@@ -104963,6 +105882,47 @@ func (r UpdateSessionV1AudioSessionsSessionIdPatchResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateSessionV1AudioSessionsSessionIdPatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AudioV1SessionsCloseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AudioV1SessionsCloseResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AudioV1SessionsCloseResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AudioV1SessionsCloseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AudioV1SessionsCloseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AudioV1SessionsCloseResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -107368,6 +108328,61 @@ func (r IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse) Sta
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UpdateDocumentResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) GetJSON200() *UpdateDocumentResponse {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) GetJSON404() *UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -115559,6 +116574,47 @@ func (r UsersApiListWorkspacesResponse) ContentType() string {
 	return ""
 }
 
+type DetectionsV1WatermarkingDetectPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DetectionResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DetectionsV1WatermarkingDetectPostResponse) GetJSON200() *DetectionResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DetectionsV1WatermarkingDetectPostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DetectionsV1WatermarkingDetectPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DetectionsV1WatermarkingDetectPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DetectionsV1WatermarkingDetectPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListWebhooksV1WebhooksGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -120143,7 +121199,7 @@ func (c *ClientWithResponses) UsersApiAdminUsersCreateUsersWithResponse(ctx cont
 	return ParseUsersApiAdminUsersCreateUsersResponse(rsp)
 }
 
-// UsersApiAdminUsersGetInviteWithResponse Get Invite
+// UsersApiAdminUsersGetInviteWithResponse List Invites
 //
 // List pending Organization invitations.
 //
@@ -120189,6 +121245,8 @@ func (c *ClientWithResponses) UsersApiAdminUsersInviteUsersWithResponse(ctx cont
 }
 
 // UsersApiAdminUsersDeleteInviteWithResponse Delete Invite
+//
+// Delete a pending Organization invitation.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -120356,7 +121414,7 @@ func (c *ClientWithResponses) UsersApiAdminWorkspacesCreateWorkspaceWithResponse
 	return ParseUsersApiAdminWorkspacesCreateWorkspaceResponse(rsp)
 }
 
-// UsersApiAdminWorkspacesDeleteWorkspacesWithResponse Delete Workspaces
+// UsersApiAdminWorkspacesDeleteWorkspacesWithResponse Delete Workspace
 //
 // Archive a Workspace.
 //
@@ -120371,7 +121429,7 @@ func (c *ClientWithResponses) UsersApiAdminWorkspacesDeleteWorkspacesWithRespons
 	return ParseUsersApiAdminWorkspacesDeleteWorkspacesResponse(rsp)
 }
 
-// UsersApiAdminWorkspacesUpdateWorkspacesWithBodyWithResponse Update Workspaces
+// UsersApiAdminWorkspacesUpdateWorkspacesWithBodyWithResponse Update Workspace
 //
 // Update a Workspace.
 //
@@ -120386,7 +121444,7 @@ func (c *ClientWithResponses) UsersApiAdminWorkspacesUpdateWorkspacesWithBodyWit
 	return ParseUsersApiAdminWorkspacesUpdateWorkspacesResponse(rsp)
 }
 
-// UsersApiAdminWorkspacesUpdateWorkspacesWithResponse Update Workspaces
+// UsersApiAdminWorkspacesUpdateWorkspacesWithResponse Update Workspace
 //
 // Update a Workspace.
 //
@@ -120899,11 +121957,13 @@ func (c *ClientWithResponses) CreateSessionV1AudioSessionsPostWithResponse(ctx c
 
 // DeleteSessionV1AudioSessionsSessionIdDeleteWithResponse Stop an agent session
 //
-// Stop an audio agent session and release its resources.
+// Use POST /v1/audio/sessions/{session_id}/close instead.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/audio/sessions/{session_id} (the `DeleteSessionV1AudioSessionsSessionIdDelete` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) DeleteSessionV1AudioSessionsSessionIdDeleteWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteSessionV1AudioSessionsSessionIdDeleteResponse, error) {
 	rsp, err := c.DeleteSessionV1AudioSessionsSessionIdDelete(ctx, sessionId, reqEditors...)
 	if err != nil {
@@ -120965,6 +122025,23 @@ func (c *ClientWithResponses) UpdateSessionV1AudioSessionsSessionIdPatchWithResp
 		return nil, err
 	}
 	return ParseUpdateSessionV1AudioSessionsSessionIdPatchResponse(rsp)
+}
+
+// AudioV1SessionsCloseWithResponse Close an agent session
+//
+// Close an audio agent session: the agent leaves and a phone call hangs up.
+//
+// The session stays readable. Closing a closed session succeeds.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/audio/sessions/{session_id}/close (the `AudioV1SessionsClose` operationId).
+func (c *ClientWithResponses) AudioV1SessionsCloseWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*AudioV1SessionsCloseResponse, error) {
+	rsp, err := c.AudioV1SessionsClose(ctx, sessionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAudioV1SessionsCloseResponse(rsp)
 }
 
 // SpeechV1AudioSpeechPostWithBodyWithResponse Speech
@@ -122015,6 +123092,36 @@ func (c *ClientWithResponses) IngestDocumentsV1ContextSearchIndexesIndexNameDocu
 		return nil, err
 	}
 	return ParseIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse(rsp)
+}
+
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBodyWithResponse Update a document's fields in a managed index
+//
+// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+func (c *ClientWithResponses) UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBodyWithResponse(ctx context.Context, indexName string, documentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse, error) {
+	rsp, err := c.UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBody(ctx, indexName, documentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse(rsp)
+}
+
+// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithResponse Update a document's fields in a managed index
+//
+// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/context/search-indexes/{index_name}/documents/{document_id} (the `UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch` operationId).
+func (c *ClientWithResponses) UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithResponse(ctx context.Context, indexName string, documentId string, body UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse, error) {
+	rsp, err := c.UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch(ctx, indexName, documentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse(rsp)
 }
 
 // GrepIndexV1ContextSearchIndexesIndexNameGrepPostWithBodyWithResponse Grep for a pattern within a source
@@ -124828,6 +125935,46 @@ func (c *ClientWithResponses) UsersApiListWorkspacesWithResponse(ctx context.Con
 	return ParseUsersApiListWorkspacesResponse(rsp)
 }
 
+// DetectionsV1WatermarkingDetectPostWithBodyWithResponse Detections
+//
+// Detect whether content was produced with a Mistral watermark.
+//
+// Accepts exactly one input: a JSON body (“{"text": ...}“) for text, or a multipart “file“ upload.
+// Returns the watermark-detector verdict (“watermarked“ + “watermarked_reason“) and the
+// content-metadata verdict (“metadata_valid“ + “metadata_reason“) separately; each flag is “"true"“ /
+// “"false"“ / “null“ (null = not tested, see the matching “*_reason“).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+func (c *ClientWithResponses) DetectionsV1WatermarkingDetectPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DetectionsV1WatermarkingDetectPostResponse, error) {
+	rsp, err := c.DetectionsV1WatermarkingDetectPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetectionsV1WatermarkingDetectPostResponse(rsp)
+}
+
+// DetectionsV1WatermarkingDetectPostWithResponse Detections
+//
+// Detect whether content was produced with a Mistral watermark.
+//
+// Accepts exactly one input: a JSON body (“{"text": ...}“) for text, or a multipart “file“ upload.
+// Returns the watermark-detector verdict (“watermarked“ + “watermarked_reason“) and the
+// content-metadata verdict (“metadata_valid“ + “metadata_reason“) separately; each flag is “"true"“ /
+// “"false"“ / “null“ (null = not tested, see the matching “*_reason“).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/watermarking/detect (the `DetectionsV1WatermarkingDetectPost` operationId).
+func (c *ClientWithResponses) DetectionsV1WatermarkingDetectPostWithResponse(ctx context.Context, body DetectionsV1WatermarkingDetectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DetectionsV1WatermarkingDetectPostResponse, error) {
+	rsp, err := c.DetectionsV1WatermarkingDetectPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetectionsV1WatermarkingDetectPostResponse(rsp)
+}
+
 // ListWebhooksV1WebhooksGetWithResponse List Webhooks
 //
 // Returns a wrapper object for the known response body format(s).
@@ -126522,7 +127669,7 @@ func ParseUsersApiAdminApiKeysGetApiKeysResponse(rsp *http.Response) (*UsersApiA
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest APIKeysExtendedOUT
+		var dest AdminAPIKeysOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -126548,7 +127695,7 @@ func ParseUsersApiAdminApiKeysCreateApiKeyResponse(rsp *http.Response) (*UsersAp
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest APIKeyOUT
+		var dest AdminCreatedAPIKeyOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -127615,7 +128762,7 @@ func ParseUsersApiAdminUsersDeleteInviteResponse(rsp *http.Response) (*UsersApiA
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest DeleteOUT
+		var dest DeleteInviteOUT
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -127823,7 +128970,7 @@ func ParseUsersApiAdminWorkspacesCreateWorkspaceResponse(rsp *http.Response) (*U
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest WorkspaceEnrichedOUT
+		var dest AdminWorkspaceEnrichedOUT
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -128743,6 +129890,35 @@ func ParseUpdateSessionV1AudioSessionsSessionIdPatchResponse(rsp *http.Response)
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAudioV1SessionsCloseResponse parses an HTTP response from a AudioV1SessionsCloseWithResponse call
+func ParseAudioV1SessionsCloseResponse(rsp *http.Response) (*AudioV1SessionsCloseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AudioV1SessionsCloseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -130473,6 +131649,55 @@ func ParseIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse(rs
 
 	case rsp.StatusCode == 404:
 		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse parses an HTTP response from a UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithResponse call
+func ParseUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse(rsp *http.Response) (*UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UpdateDocumentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case rsp.StatusCode == 409:
 		break // No content-type
@@ -136750,6 +137975,32 @@ func ParseUsersApiListWorkspacesResponse(rsp *http.Response) (*UsersApiListWorks
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ListWorkspacesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDetectionsV1WatermarkingDetectPostResponse parses an HTTP response from a DetectionsV1WatermarkingDetectPostWithResponse call
+func ParseDetectionsV1WatermarkingDetectPostResponse(rsp *http.Response) (*DetectionsV1WatermarkingDetectPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DetectionsV1WatermarkingDetectPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DetectionResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
