@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.1, 2026-12-11
+
+- No exported API changes. The generated client is unchanged.
+- The `go` directive in `go.mod` is now 1.26.12, up from 1.26.11. This fixes three Go standard library vulnerabilities reported by govulncheck, including GO-2026-7049 in `net/http`.
+- `Dockerfile.dev` now uses the `golang:1.26.12-trixie` base image, pinned to its digest.
+- The Go version in the `go-mistral` skill setup reference is now 1.26.12.
+
 ## v0.6.0, 2026-12-03
 
 - Breaking: the API key types `APIKeyOUT`, `APIKeyExtendedOUT` and `APIKeysExtendedOUT` are removed, with `APIKeyActions`, `ActionAvailable` and the `ActionUnavailable*`, `DeleteUnavailableReason*` and `RotateUnavailableReason*` types. `APIKeyOUT.Key` was `*string` and `APIKeyExtendedOUT.Key` is now `any`.
