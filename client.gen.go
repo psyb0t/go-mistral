@@ -433,6 +433,7 @@ const (
 	AdminUsageQueryFilterFieldBillingMetric      AdminUsageQueryFilterField = "billing_metric"
 	AdminUsageQueryFilterFieldCallSource         AdminUsageQueryFilterField = "call_source"
 	AdminUsageQueryFilterFieldCallType           AdminUsageQueryFilterField = "call_type"
+	AdminUsageQueryFilterFieldFeature            AdminUsageQueryFilterField = "feature"
 	AdminUsageQueryFilterFieldOrganizationId     AdminUsageQueryFilterField = "organization_id"
 	AdminUsageQueryFilterFieldResourceId         AdminUsageQueryFilterField = "resource_id"
 	AdminUsageQueryFilterFieldResourceVersion    AdminUsageQueryFilterField = "resource_version"
@@ -460,6 +461,8 @@ func (e AdminUsageQueryFilterField) Valid() bool {
 	case AdminUsageQueryFilterFieldCallSource:
 		return true
 	case AdminUsageQueryFilterFieldCallType:
+		return true
+	case AdminUsageQueryFilterFieldFeature:
 		return true
 	case AdminUsageQueryFilterFieldOrganizationId:
 		return true
@@ -496,6 +499,66 @@ func (e AdminUsageQueryFilterOperator) Valid() bool {
 	case AdminUsageQueryFilterOperatorIs:
 		return true
 	case AdminUsageQueryFilterOperatorIsNot:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminUserCreateINRoleName.
+const (
+	AdminUserCreateINRoleNameBillingManager    AdminUserCreateINRoleName = "billing_manager"
+	AdminUserCreateINRoleNameMember            AdminUserCreateINRoleName = "member"
+	AdminUserCreateINRoleNameOrganizationAdmin AdminUserCreateINRoleName = "organization_admin"
+)
+
+// Valid indicates whether the value is a known member of the AdminUserCreateINRoleName enum.
+func (e AdminUserCreateINRoleName) Valid() bool {
+	switch e {
+	case AdminUserCreateINRoleNameBillingManager:
+		return true
+	case AdminUserCreateINRoleNameMember:
+		return true
+	case AdminUserCreateINRoleNameOrganizationAdmin:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminUserCreateINRoleNames.
+const (
+	AdminUserCreateINRoleNamesBillingManager    AdminUserCreateINRoleNames = "billing_manager"
+	AdminUserCreateINRoleNamesMember            AdminUserCreateINRoleNames = "member"
+	AdminUserCreateINRoleNamesOrganizationAdmin AdminUserCreateINRoleNames = "organization_admin"
+)
+
+// Valid indicates whether the value is a known member of the AdminUserCreateINRoleNames enum.
+func (e AdminUserCreateINRoleNames) Valid() bool {
+	switch e {
+	case AdminUserCreateINRoleNamesBillingManager:
+		return true
+	case AdminUserCreateINRoleNamesMember:
+		return true
+	case AdminUserCreateINRoleNamesOrganizationAdmin:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminUserCreateINSubscriptionTypes.
+const (
+	AdminUserCreateINSubscriptionTypesCHAT        AdminUserCreateINSubscriptionTypes = "CHAT"
+	AdminUserCreateINSubscriptionTypesMISTRALCODE AdminUserCreateINSubscriptionTypes = "MISTRAL_CODE"
+)
+
+// Valid indicates whether the value is a known member of the AdminUserCreateINSubscriptionTypes enum.
+func (e AdminUserCreateINSubscriptionTypes) Valid() bool {
+	switch e {
+	case AdminUserCreateINSubscriptionTypesCHAT:
+		return true
+	case AdminUserCreateINSubscriptionTypesMISTRALCODE:
 		return true
 	default:
 		return false
@@ -874,6 +937,21 @@ const (
 func (e AmazonConnectContactType) Valid() bool {
 	switch e {
 	case AmazonConnectContactTypeAmazonConnect:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AmazonConnectDestinationType.
+const (
+	AmazonConnectDestinationTypeAmazonConnect AmazonConnectDestinationType = "amazon_connect"
+)
+
+// Valid indicates whether the value is a known member of the AmazonConnectDestinationType enum.
+func (e AmazonConnectDestinationType) Valid() bool {
+	switch e {
+	case AmazonConnectDestinationTypeAmazonConnect:
 		return true
 	default:
 		return false
@@ -1362,6 +1440,7 @@ const (
 	AuditLogEventTypeOrganizationInviteSend                                  AuditLogEventType = "organization.invite.send"
 	AuditLogEventTypeOrganizationJoinByEmailDomain                           AuditLogEventType = "organization.join_by_email_domain"
 	AuditLogEventTypeOrganizationKindUpdate                                  AuditLogEventType = "organization.kind.update"
+	AuditLogEventTypeOrganizationMemberRoleSelfGrant                         AuditLogEventType = "organization.member.role.self_grant"
 	AuditLogEventTypeOrganizationMembersExport                               AuditLogEventType = "organization.members.export"
 	AuditLogEventTypeOrganizationSamlAuthenticationDisable                   AuditLogEventType = "organization.saml_authentication.disable"
 	AuditLogEventTypeOrganizationSamlAuthenticationEnable                    AuditLogEventType = "organization.saml_authentication.enable"
@@ -1400,7 +1479,9 @@ const (
 	AuditLogEventTypeServiceAccountClientSecretDelete                        AuditLogEventType = "service_account.client_secret.delete"
 	AuditLogEventTypeServiceAccountCreate                                    AuditLogEventType = "service_account.create"
 	AuditLogEventTypeServiceAccountDelete                                    AuditLogEventType = "service_account.delete"
+	AuditLogEventTypeServiceAccountResume                                    AuditLogEventType = "service_account.resume"
 	AuditLogEventTypeServiceAccountRolesSet                                  AuditLogEventType = "service_account.roles.set"
+	AuditLogEventTypeServiceAccountSuspend                                   AuditLogEventType = "service_account.suspend"
 	AuditLogEventTypeServiceAccountUpdate                                    AuditLogEventType = "service_account.update"
 	AuditLogEventTypeSkillCreate                                             AuditLogEventType = "skill.create"
 	AuditLogEventTypeSkillDelete                                             AuditLogEventType = "skill.delete"
@@ -1478,6 +1559,7 @@ const (
 	AuditLogEventTypeWorkspaceDelete                                         AuditLogEventType = "workspace.delete"
 	AuditLogEventTypeWorkspaceMemberAdd                                      AuditLogEventType = "workspace.member.add"
 	AuditLogEventTypeWorkspaceMemberRemove                                   AuditLogEventType = "workspace.member.remove"
+	AuditLogEventTypeWorkspaceMemberRoleSelfGrant                            AuditLogEventType = "workspace.member.role.self_grant"
 	AuditLogEventTypeWorkspaceMemberRoleUpdate                               AuditLogEventType = "workspace.member.role.update"
 	AuditLogEventTypeWorkspaceMembersExport                                  AuditLogEventType = "workspace.members.export"
 	AuditLogEventTypeWorkspaceUpdate                                         AuditLogEventType = "workspace.update"
@@ -1834,6 +1916,8 @@ func (e AuditLogEventType) Valid() bool {
 		return true
 	case AuditLogEventTypeOrganizationKindUpdate:
 		return true
+	case AuditLogEventTypeOrganizationMemberRoleSelfGrant:
+		return true
 	case AuditLogEventTypeOrganizationMembersExport:
 		return true
 	case AuditLogEventTypeOrganizationSamlAuthenticationDisable:
@@ -1910,7 +1994,11 @@ func (e AuditLogEventType) Valid() bool {
 		return true
 	case AuditLogEventTypeServiceAccountDelete:
 		return true
+	case AuditLogEventTypeServiceAccountResume:
+		return true
 	case AuditLogEventTypeServiceAccountRolesSet:
+		return true
+	case AuditLogEventTypeServiceAccountSuspend:
 		return true
 	case AuditLogEventTypeServiceAccountUpdate:
 		return true
@@ -2065,6 +2153,8 @@ func (e AuditLogEventType) Valid() bool {
 	case AuditLogEventTypeWorkspaceMemberAdd:
 		return true
 	case AuditLogEventTypeWorkspaceMemberRemove:
+		return true
+	case AuditLogEventTypeWorkspaceMemberRoleSelfGrant:
 		return true
 	case AuditLogEventTypeWorkspaceMemberRoleUpdate:
 		return true
@@ -2252,6 +2342,7 @@ const (
 	BillingEventTypeApiManagedIndexWrittenBytes BillingEventType = "api_managed_index_written_bytes"
 	BillingEventTypeApiPages                    BillingEventType = "api_pages"
 	BillingEventTypeApiTokens                   BillingEventType = "api_tokens"
+	BillingEventTypeApiWorkflowExecutions       BillingEventType = "api_workflow_executions"
 	BillingEventTypeDeploymentTokens            BillingEventType = "deployment_tokens"
 	BillingEventTypeGpuHour                     BillingEventType = "gpu_hour"
 	BillingEventTypeReservedInstance            BillingEventType = "reserved_instance"
@@ -2286,6 +2377,8 @@ func (e BillingEventType) Valid() bool {
 	case BillingEventTypeApiPages:
 		return true
 	case BillingEventTypeApiTokens:
+		return true
+	case BillingEventTypeApiWorkflowExecutions:
 		return true
 	case BillingEventTypeDeploymentTokens:
 		return true
@@ -2414,6 +2507,7 @@ func (e ChatCompletionChoiceFinishReason) Valid() bool {
 const (
 	ChatPlanEDU        ChatPlan = "EDU"
 	ChatPlanINDIVIDUAL ChatPlan = "INDIVIDUAL"
+	ChatPlanMAX        ChatPlan = "MAX"
 	ChatPlanTEAM       ChatPlan = "TEAM"
 )
 
@@ -2423,6 +2517,8 @@ func (e ChatPlan) Valid() bool {
 	case ChatPlanEDU:
 		return true
 	case ChatPlanINDIVIDUAL:
+		return true
+	case ChatPlanMAX:
 		return true
 	case ChatPlanTEAM:
 		return true
@@ -3814,6 +3910,21 @@ func (e EmbeddingMismatchResponseType) Valid() bool {
 	}
 }
 
+// Defines values for EmptyFilterGroupResponseType.
+const (
+	EmptyFilterGroupResponseTypeEmptyFilterGroup EmptyFilterGroupResponseType = "empty_filter_group"
+)
+
+// Valid indicates whether the value is a known member of the EmptyFilterGroupResponseType enum.
+func (e EmptyFilterGroupResponseType) Valid() bool {
+	switch e {
+	case EmptyFilterGroupResponseTypeEmptyFilterGroup:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EncodedPayloadOptions.
 const (
 	EncodedPayloadOptionsCompressed       EncodedPayloadOptions = "compressed"
@@ -3873,6 +3984,7 @@ func (e EncryptedPatchValueType) Valid() bool {
 
 // Defines values for EntityType.
 const (
+	EntityTypeGroup     EntityType = "Group"
 	EntityTypeUser      EntityType = "User"
 	EntityTypeWorkspace EntityType = "Workspace"
 )
@@ -3880,6 +3992,8 @@ const (
 // Valid indicates whether the value is a known member of the EntityType enum.
 func (e EntityType) Valid() bool {
 	switch e {
+	case EntityTypeGroup:
+		return true
 	case EntityTypeUser:
 		return true
 	case EntityTypeWorkspace:
@@ -4048,6 +4162,27 @@ func (e EventType) Valid() bool {
 	case EventTypeEVENT:
 		return true
 	case EventTypeEVENTPROGRESS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExemptionTargetType.
+const (
+	ExemptionTargetTypeApiKey    ExemptionTargetType = "api_key"
+	ExemptionTargetTypeUser      ExemptionTargetType = "user"
+	ExemptionTargetTypeUserGroup ExemptionTargetType = "user_group"
+)
+
+// Valid indicates whether the value is a known member of the ExemptionTargetType enum.
+func (e ExemptionTargetType) Valid() bool {
+	switch e {
+	case ExemptionTargetTypeApiKey:
+		return true
+	case ExemptionTargetTypeUser:
+		return true
+	case ExemptionTargetTypeUserGroup:
 		return true
 	default:
 		return false
@@ -5301,10 +5436,12 @@ const (
 	LimitErrorCodeN40010 LimitErrorCode = 40010
 	LimitErrorCodeN40011 LimitErrorCode = 40011
 	LimitErrorCodeN40012 LimitErrorCode = 40012
+	LimitErrorCodeN40013 LimitErrorCode = 40013
 	LimitErrorCodeN40020 LimitErrorCode = 40020
 	LimitErrorCodeN40021 LimitErrorCode = 40021
 	LimitErrorCodeN40030 LimitErrorCode = 40030
 	LimitErrorCodeN40031 LimitErrorCode = 40031
+	LimitErrorCodeN40040 LimitErrorCode = 40040
 )
 
 // Valid indicates whether the value is a known member of the LimitErrorCode enum.
@@ -5334,6 +5471,8 @@ func (e LimitErrorCode) Valid() bool {
 		return true
 	case LimitErrorCodeN40012:
 		return true
+	case LimitErrorCodeN40013:
+		return true
 	case LimitErrorCodeN40020:
 		return true
 	case LimitErrorCodeN40021:
@@ -5341,6 +5480,8 @@ func (e LimitErrorCode) Valid() bool {
 	case LimitErrorCodeN40030:
 		return true
 	case LimitErrorCodeN40031:
+		return true
+	case LimitErrorCodeN40040:
 		return true
 	default:
 		return false
@@ -5382,19 +5523,37 @@ func (e LimitPeriod) Valid() bool {
 
 // Defines values for LimitProduct.
 const (
-	LimitProductAll      LimitProduct = "all"
-	LimitProductApi      LimitProduct = "api"
-	LimitProductVibeCode LimitProduct = "vibe_code"
+	LimitProductAgents          LimitProduct = "agents"
+	LimitProductAiStudio        LimitProduct = "ai_studio"
+	LimitProductAll             LimitProduct = "all"
+	LimitProductApi             LimitProduct = "api"
+	LimitProductDocumentLibrary LimitProduct = "document_library"
+	LimitProductVibeAndStudio   LimitProduct = "vibe_and_studio"
+	LimitProductVibeCode        LimitProduct = "vibe_code"
+	LimitProductVibeWork        LimitProduct = "vibe_work"
+	LimitProductWorkflows       LimitProduct = "workflows"
 )
 
 // Valid indicates whether the value is a known member of the LimitProduct enum.
 func (e LimitProduct) Valid() bool {
 	switch e {
+	case LimitProductAgents:
+		return true
+	case LimitProductAiStudio:
+		return true
 	case LimitProductAll:
 		return true
 	case LimitProductApi:
 		return true
+	case LimitProductDocumentLibrary:
+		return true
+	case LimitProductVibeAndStudio:
+		return true
 	case LimitProductVibeCode:
+		return true
+	case LimitProductVibeWork:
+		return true
+	case LimitProductWorkflows:
 		return true
 	default:
 		return false
@@ -5422,6 +5581,27 @@ func (e LimitScope) Valid() bool {
 	case LimitScopeUserGroup:
 		return true
 	case LimitScopeWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LimitSource.
+const (
+	LimitSourceDefault  LimitSource = "default"
+	LimitSourceGroup    LimitSource = "group"
+	LimitSourceOverride LimitSource = "override"
+)
+
+// Valid indicates whether the value is a known member of the LimitSource enum.
+func (e LimitSource) Valid() bool {
+	switch e {
+	case LimitSourceDefault:
+		return true
+	case LimitSourceGroup:
+		return true
+	case LimitSourceOverride:
 		return true
 	default:
 		return false
@@ -6091,30 +6271,6 @@ func (e NotType) Valid() bool {
 	}
 }
 
-// Defines values for NumericScoreMetric.
-const (
-	NumericScoreMetricAvg NumericScoreMetric = "avg"
-	NumericScoreMetricMax NumericScoreMetric = "max"
-	NumericScoreMetricMin NumericScoreMetric = "min"
-	NumericScoreMetricStd NumericScoreMetric = "std"
-)
-
-// Valid indicates whether the value is a known member of the NumericScoreMetric enum.
-func (e NumericScoreMetric) Valid() bool {
-	switch e {
-	case NumericScoreMetricAvg:
-		return true
-	case NumericScoreMetricMax:
-		return true
-	case NumericScoreMetricMin:
-		return true
-	case NumericScoreMetricStd:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for NumericStatisticsType.
 const (
 	NumericStatisticsTypeNumeric NumericStatisticsType = "numeric"
@@ -6601,7 +6757,9 @@ const (
 	ObservabilityErrorCodePROJECTNOTFOUND                           ObservabilityErrorCode = "PROJECT_NOT_FOUND"
 	ObservabilityErrorCodeSCORERALREADYEXISTS                       ObservabilityErrorCode = "SCORER_ALREADY_EXISTS"
 	ObservabilityErrorCodeSCORERCONFIGKINDMISMATCH                  ObservabilityErrorCode = "SCORER_CONFIG_KIND_MISMATCH"
+	ObservabilityErrorCodeSCORERINUSE                               ObservabilityErrorCode = "SCORER_IN_USE"
 	ObservabilityErrorCodeSCORERNOTFOUND                            ObservabilityErrorCode = "SCORER_NOT_FOUND"
+	ObservabilityErrorCodeSCORERTEMPLATENOTFOUND                    ObservabilityErrorCode = "SCORER_TEMPLATE_NOT_FOUND"
 	ObservabilityErrorCodeSEARCHBADREQUEST                          ObservabilityErrorCode = "SEARCH_BAD_REQUEST"
 	ObservabilityErrorCodeSEARCHFILTERTOSQLCONVERSIONERROR          ObservabilityErrorCode = "SEARCH_FILTER_TO_SQL_CONVERSION_ERROR"
 	ObservabilityErrorCodeSPANNOTFOUND                              ObservabilityErrorCode = "SPAN_NOT_FOUND"
@@ -6611,6 +6769,7 @@ const (
 	ObservabilityErrorCodeTRACESFILTERQUERYPARSEERROR               ObservabilityErrorCode = "TRACES_FILTER_QUERY_PARSE_ERROR"
 	ObservabilityErrorCodeUNKNOWNERROR                              ObservabilityErrorCode = "UNKNOWN_ERROR"
 	ObservabilityErrorCodeVALIDATIONERROR                           ObservabilityErrorCode = "VALIDATION_ERROR"
+	ObservabilityErrorCodeWORKSPACENOTFOUND                         ObservabilityErrorCode = "WORKSPACE_NOT_FOUND"
 )
 
 // Valid indicates whether the value is a known member of the ObservabilityErrorCode enum.
@@ -6720,7 +6879,11 @@ func (e ObservabilityErrorCode) Valid() bool {
 		return true
 	case ObservabilityErrorCodeSCORERCONFIGKINDMISMATCH:
 		return true
+	case ObservabilityErrorCodeSCORERINUSE:
+		return true
 	case ObservabilityErrorCodeSCORERNOTFOUND:
+		return true
+	case ObservabilityErrorCodeSCORERTEMPLATENOTFOUND:
 		return true
 	case ObservabilityErrorCodeSEARCHBADREQUEST:
 		return true
@@ -6739,6 +6902,8 @@ func (e ObservabilityErrorCode) Valid() bool {
 	case ObservabilityErrorCodeUNKNOWNERROR:
 		return true
 	case ObservabilityErrorCodeVALIDATIONERROR:
+		return true
+	case ObservabilityErrorCodeWORKSPACENOTFOUND:
 		return true
 	default:
 		return false
@@ -7501,6 +7666,24 @@ const (
 func (e RangeType) Valid() bool {
 	switch e {
 	case RangeTypeRange:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RateLimitExceededOUTErrorCode.
+const (
+	RateLimitExceededOUTErrorCodeN16001 RateLimitExceededOUTErrorCode = 16001
+	RateLimitExceededOUTErrorCodeN16002 RateLimitExceededOUTErrorCode = 16002
+)
+
+// Valid indicates whether the value is a known member of the RateLimitExceededOUTErrorCode enum.
+func (e RateLimitExceededOUTErrorCode) Valid() bool {
+	switch e {
+	case RateLimitExceededOUTErrorCodeN16001:
+		return true
+	case RateLimitExceededOUTErrorCodeN16002:
 		return true
 	default:
 		return false
@@ -9285,6 +9468,7 @@ const (
 	ScoreOperatorEq  ScoreOperator = "eq"
 	ScoreOperatorGt  ScoreOperator = "gt"
 	ScoreOperatorGte ScoreOperator = "gte"
+	ScoreOperatorIn  ScoreOperator = "in"
 	ScoreOperatorLt  ScoreOperator = "lt"
 	ScoreOperatorLte ScoreOperator = "lte"
 )
@@ -9297,6 +9481,8 @@ func (e ScoreOperator) Valid() bool {
 	case ScoreOperatorGt:
 		return true
 	case ScoreOperatorGte:
+		return true
+	case ScoreOperatorIn:
 		return true
 	case ScoreOperatorLt:
 		return true
@@ -9331,6 +9517,24 @@ const (
 func (e ScorerKind) Valid() bool {
 	switch e {
 	case ScorerKindLlmJudge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceAccountKind.
+const (
+	ServiceAccountKindAgent   ServiceAccountKind = "agent"
+	ServiceAccountKindService ServiceAccountKind = "service"
+)
+
+// Valid indicates whether the value is a known member of the ServiceAccountKind enum.
+func (e ServiceAccountKind) Valid() bool {
+	switch e {
+	case ServiceAccountKindAgent:
+		return true
+	case ServiceAccountKindService:
 		return true
 	default:
 		return false
@@ -9823,6 +10027,7 @@ const (
 	SystemParamOperatorEq       SystemParamOperator = "eq"
 	SystemParamOperatorGt       SystemParamOperator = "gt"
 	SystemParamOperatorGte      SystemParamOperator = "gte"
+	SystemParamOperatorIn       SystemParamOperator = "in"
 	SystemParamOperatorLt       SystemParamOperator = "lt"
 	SystemParamOperatorLte      SystemParamOperator = "lte"
 )
@@ -9837,6 +10042,8 @@ func (e SystemParamOperator) Valid() bool {
 	case SystemParamOperatorGt:
 		return true
 	case SystemParamOperatorGte:
+		return true
+	case SystemParamOperatorIn:
 		return true
 	case SystemParamOperatorLt:
 		return true
@@ -9855,6 +10062,7 @@ const (
 	TargetTypeAPIKEYPOLICY             TargetType = "API_KEY_POLICY"
 	TargetTypeAPP                      TargetType = "APP"
 	TargetTypeAUTORECHARGE             TargetType = "AUTO_RECHARGE"
+	TargetTypeApiKey                   TargetType = "api_key"
 	TargetTypeBATCHJOB                 TargetType = "BATCH_JOB"
 	TargetTypeBILLINGINFO              TargetType = "BILLING_INFO"
 	TargetTypeCAPABILITY               TargetType = "CAPABILITY"
@@ -9868,6 +10076,8 @@ const (
 	TargetTypeDEPLOYMENT               TargetType = "DEPLOYMENT"
 	TargetTypeDOMAIN                   TargetType = "DOMAIN"
 	TargetTypeENTERPRISEACCOUNT        TargetType = "ENTERPRISE_ACCOUNT"
+	TargetTypeEveryApiKey              TargetType = "every_api_key"
+	TargetTypeEveryUser                TargetType = "every_user"
 	TargetTypeFEATUREPERMISSION        TargetType = "FEATURE_PERMISSION"
 	TargetTypeFINETUNINGJOB            TargetType = "FINE_TUNING_JOB"
 	TargetTypeINTEGRATION              TargetType = "INTEGRATION"
@@ -9883,6 +10093,7 @@ const (
 	TargetTypeMONTHLYLIMIT             TargetType = "MONTHLY_LIMIT"
 	TargetTypeOBSERVABILITYDESTINATION TargetType = "OBSERVABILITY_DESTINATION"
 	TargetTypeORGANIZATION             TargetType = "ORGANIZATION"
+	TargetTypeOrganization             TargetType = "organization"
 	TargetTypePAYMENTMETHOD            TargetType = "PAYMENT_METHOD"
 	TargetTypePERSISTENTVOLUME         TargetType = "PERSISTENT_VOLUME"
 	TargetTypePLUGIN                   TargetType = "PLUGIN"
@@ -9901,6 +10112,8 @@ const (
 	TargetTypeTRUSTEDISSUER            TargetType = "TRUSTED_ISSUER"
 	TargetTypeUSER                     TargetType = "USER"
 	TargetTypeUSERGROUP                TargetType = "USER_GROUP"
+	TargetTypeUser                     TargetType = "user"
+	TargetTypeUserGroup                TargetType = "user_group"
 	TargetTypeWALLET                   TargetType = "WALLET"
 	TargetTypeWEBFILTERS               TargetType = "WEB_FILTERS"
 	TargetTypeWEBHOOKENDPOINT          TargetType = "WEBHOOK_ENDPOINT"
@@ -9908,6 +10121,7 @@ const (
 	TargetTypeWORKFLOW                 TargetType = "WORKFLOW"
 	TargetTypeWORKSPACE                TargetType = "WORKSPACE"
 	TargetTypeWORKSPACEMONTHLYLIMIT    TargetType = "WORKSPACE_MONTHLY_LIMIT"
+	TargetTypeWorkspace                TargetType = "workspace"
 )
 
 // Valid indicates whether the value is a known member of the TargetType enum.
@@ -9924,6 +10138,8 @@ func (e TargetType) Valid() bool {
 	case TargetTypeAPP:
 		return true
 	case TargetTypeAUTORECHARGE:
+		return true
+	case TargetTypeApiKey:
 		return true
 	case TargetTypeBATCHJOB:
 		return true
@@ -9950,6 +10166,10 @@ func (e TargetType) Valid() bool {
 	case TargetTypeDOMAIN:
 		return true
 	case TargetTypeENTERPRISEACCOUNT:
+		return true
+	case TargetTypeEveryApiKey:
+		return true
+	case TargetTypeEveryUser:
 		return true
 	case TargetTypeFEATUREPERMISSION:
 		return true
@@ -9980,6 +10200,8 @@ func (e TargetType) Valid() bool {
 	case TargetTypeOBSERVABILITYDESTINATION:
 		return true
 	case TargetTypeORGANIZATION:
+		return true
+	case TargetTypeOrganization:
 		return true
 	case TargetTypePAYMENTMETHOD:
 		return true
@@ -10017,6 +10239,10 @@ func (e TargetType) Valid() bool {
 		return true
 	case TargetTypeUSERGROUP:
 		return true
+	case TargetTypeUser:
+		return true
+	case TargetTypeUserGroup:
+		return true
 	case TargetTypeWALLET:
 		return true
 	case TargetTypeWEBFILTERS:
@@ -10030,6 +10256,8 @@ func (e TargetType) Valid() bool {
 	case TargetTypeWORKSPACE:
 		return true
 	case TargetTypeWORKSPACEMONTHLYLIMIT:
+		return true
+	case TargetTypeWorkspace:
 		return true
 	default:
 		return false
@@ -10450,6 +10678,7 @@ func (e TranscriptionStreamDoneType) Valid() bool {
 // Defines values for TranscriptionStreamEventTypes.
 const (
 	TranscriptionStreamEventTypesTranscriptionDone      TranscriptionStreamEventTypes = "transcription.done"
+	TranscriptionStreamEventTypesTranscriptionFlushDone TranscriptionStreamEventTypes = "transcription.flush_done"
 	TranscriptionStreamEventTypesTranscriptionLanguage  TranscriptionStreamEventTypes = "transcription.language"
 	TranscriptionStreamEventTypesTranscriptionSegment   TranscriptionStreamEventTypes = "transcription.segment"
 	TranscriptionStreamEventTypesTranscriptionTextDelta TranscriptionStreamEventTypes = "transcription.text.delta"
@@ -10464,6 +10693,8 @@ func (e TranscriptionStreamEventTypes) Valid() bool {
 	switch e {
 	case TranscriptionStreamEventTypesTranscriptionDone:
 		return true
+	case TranscriptionStreamEventTypesTranscriptionFlushDone:
+		return true
 	case TranscriptionStreamEventTypesTranscriptionLanguage:
 		return true
 	case TranscriptionStreamEventTypesTranscriptionSegment:
@@ -10477,6 +10708,21 @@ func (e TranscriptionStreamEventTypes) Valid() bool {
 	case TranscriptionStreamEventTypesTurnResume:
 		return true
 	case TranscriptionStreamEventTypesTurnStart:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TranscriptionStreamFlushDoneType.
+const (
+	TranscriptionStreamFlushDoneTypeTranscriptionFlushDone TranscriptionStreamFlushDoneType = "transcription.flush_done"
+)
+
+// Valid indicates whether the value is a known member of the TranscriptionStreamFlushDoneType enum.
+func (e TranscriptionStreamFlushDoneType) Valid() bool {
+	switch e {
+	case TranscriptionStreamFlushDoneTypeTranscriptionFlushDone:
 		return true
 	default:
 		return false
@@ -10582,6 +10828,27 @@ func (e TriggerHandler) Valid() bool {
 	case TriggerHandlerSpaces:
 		return true
 	case TriggerHandlerWorkflows:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TriggerState.
+const (
+	TriggerStateActive                           TriggerState = "active"
+	TriggerStateDeactivatedAfterRepeatedFailures TriggerState = "deactivated_after_repeated_failures"
+	TriggerStateDeactivatedByUser                TriggerState = "deactivated_by_user"
+)
+
+// Valid indicates whether the value is a known member of the TriggerState enum.
+func (e TriggerState) Valid() bool {
+	switch e {
+	case TriggerStateActive:
+		return true
+	case TriggerStateDeactivatedAfterRepeatedFailures:
+		return true
+	case TriggerStateDeactivatedByUser:
 		return true
 	default:
 		return false
@@ -10785,6 +11052,7 @@ const (
 	UsageQueryINGroupByCallType           UsageQueryINGroupBy = "call_type"
 	UsageQueryINGroupByCustomerId         UsageQueryINGroupBy = "customer_id"
 	UsageQueryINGroupByCustomerTier       UsageQueryINGroupBy = "customer_tier"
+	UsageQueryINGroupByFeature            UsageQueryINGroupBy = "feature"
 	UsageQueryINGroupByOrganizationId     UsageQueryINGroupBy = "organization_id"
 	UsageQueryINGroupByResourceId         UsageQueryINGroupBy = "resource_id"
 	UsageQueryINGroupByResourceVersion    UsageQueryINGroupBy = "resource_version"
@@ -10817,6 +11085,8 @@ func (e UsageQueryINGroupBy) Valid() bool {
 	case UsageQueryINGroupByCustomerId:
 		return true
 	case UsageQueryINGroupByCustomerTier:
+		return true
+	case UsageQueryINGroupByFeature:
 		return true
 	case UsageQueryINGroupByOrganizationId:
 		return true
@@ -10896,6 +11166,7 @@ const (
 	UsageQueryParamsOUTGroupByCallType           UsageQueryParamsOUTGroupBy = "call_type"
 	UsageQueryParamsOUTGroupByCustomerId         UsageQueryParamsOUTGroupBy = "customer_id"
 	UsageQueryParamsOUTGroupByCustomerTier       UsageQueryParamsOUTGroupBy = "customer_tier"
+	UsageQueryParamsOUTGroupByFeature            UsageQueryParamsOUTGroupBy = "feature"
 	UsageQueryParamsOUTGroupByOrganizationId     UsageQueryParamsOUTGroupBy = "organization_id"
 	UsageQueryParamsOUTGroupByResourceId         UsageQueryParamsOUTGroupBy = "resource_id"
 	UsageQueryParamsOUTGroupByResourceVersion    UsageQueryParamsOUTGroupBy = "resource_version"
@@ -10928,6 +11199,8 @@ func (e UsageQueryParamsOUTGroupBy) Valid() bool {
 	case UsageQueryParamsOUTGroupByCustomerId:
 		return true
 	case UsageQueryParamsOUTGroupByCustomerTier:
+		return true
+	case UsageQueryParamsOUTGroupByFeature:
 		return true
 	case UsageQueryParamsOUTGroupByOrganizationId:
 		return true
@@ -11003,6 +11276,7 @@ const (
 	UsageTypeAudioSeconds             UsageType = "audio_seconds"
 	UsageTypeChat                     UsageType = "chat"
 	UsageTypeCodestral                UsageType = "codestral"
+	UsageTypeConnectorGatewayRelay    UsageType = "connector_gateway_relay"
 	UsageTypeConnectors               UsageType = "connectors"
 	UsageTypeDocumentLibrary          UsageType = "document_library"
 	UsageTypeDocumentLibraryApi       UsageType = "document_library_api"
@@ -11036,6 +11310,8 @@ func (e UsageType) Valid() bool {
 	case UsageTypeChat:
 		return true
 	case UsageTypeCodestral:
+		return true
+	case UsageTypeConnectorGatewayRelay:
 		return true
 	case UsageTypeConnectors:
 		return true
@@ -11110,6 +11386,21 @@ func (e UserRole) Valid() bool {
 	case UserRoleB:
 		return true
 	case UserRoleM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ValueOutOfRangeResponseType.
+const (
+	ValueOutOfRangeResponseTypeValueOutOfRange ValueOutOfRangeResponseType = "value_out_of_range"
+)
+
+// Valid indicates whether the value is a known member of the ValueOutOfRangeResponseType enum.
+func (e ValueOutOfRangeResponseType) Valid() bool {
+	switch e {
+	case ValueOutOfRangeResponseTypeValueOutOfRange:
 		return true
 	default:
 		return false
@@ -11298,16 +11589,18 @@ func (e WebSearchToolType) Valid() bool {
 
 // Defines values for WebhookProvider.
 const (
-	WebhookProviderAshby     WebhookProvider = "ashby"
-	WebhookProviderCustom    WebhookProvider = "custom"
-	WebhookProviderGithub    WebhookProvider = "github"
-	WebhookProviderLinear    WebhookProvider = "linear"
-	WebhookProviderLucca     WebhookProvider = "lucca"
-	WebhookProviderMicrosoft WebhookProvider = "microsoft"
-	WebhookProviderNotion    WebhookProvider = "notion"
-	WebhookProviderRootly    WebhookProvider = "rootly"
-	WebhookProviderSlack     WebhookProvider = "slack"
-	WebhookProviderWhatsapp  WebhookProvider = "whatsapp"
+	WebhookProviderAshby        WebhookProvider = "ashby"
+	WebhookProviderCustom       WebhookProvider = "custom"
+	WebhookProviderGithub       WebhookProvider = "github"
+	WebhookProviderGitlab       WebhookProvider = "gitlab"
+	WebhookProviderGooglePubsub WebhookProvider = "google_pubsub"
+	WebhookProviderLinear       WebhookProvider = "linear"
+	WebhookProviderLucca        WebhookProvider = "lucca"
+	WebhookProviderMicrosoft    WebhookProvider = "microsoft"
+	WebhookProviderNotion       WebhookProvider = "notion"
+	WebhookProviderRootly       WebhookProvider = "rootly"
+	WebhookProviderSlack        WebhookProvider = "slack"
+	WebhookProviderWhatsapp     WebhookProvider = "whatsapp"
 )
 
 // Valid indicates whether the value is a known member of the WebhookProvider enum.
@@ -11318,6 +11611,10 @@ func (e WebhookProvider) Valid() bool {
 	case WebhookProviderCustom:
 		return true
 	case WebhookProviderGithub:
+		return true
+	case WebhookProviderGitlab:
+		return true
+	case WebhookProviderGooglePubsub:
 		return true
 	case WebhookProviderLinear:
 		return true
@@ -11635,6 +11932,21 @@ func (e WorkspaceRole) Valid() bool {
 	case WorkspaceRoleA:
 		return true
 	case WorkspaceRoleM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ZeroEmbeddingResponseType.
+const (
+	ZeroEmbeddingResponseTypeZeroEmbedding ZeroEmbeddingResponseType = "zero_embedding"
+)
+
+// Valid indicates whether the value is a known member of the ZeroEmbeddingResponseType enum.
+func (e ZeroEmbeddingResponseType) Valid() bool {
+	switch e {
+	case ZeroEmbeddingResponseTypeZeroEmbedding:
 		return true
 	default:
 		return false
@@ -12602,7 +12914,7 @@ type AdminApiKeyUsageOut struct {
 
 	// Products The products `used` counts.
 	//
-	// Examples: ["api","vibe_code"]
+	// Examples: ["api","vibe_and_studio"]
 	Products []string `json:"products"`
 
 	// ResetsAt When this window ends, for windows from first use.
@@ -12635,6 +12947,117 @@ type AdminApiKeysUsageOut struct {
 	//
 	// Examples: 1
 	Total int `json:"total"`
+}
+
+// AdminAppliedLimitOut defines model for AdminAppliedLimitOut.
+type AdminAppliedLimitOut struct {
+	// Amount The limit, in `currency`. `null` for an exemption.
+	//
+	// Examples: 100
+	Amount *int `json:"amount"`
+
+	// Anchor Where windows start.
+	//
+	// Examples: calendar
+	Anchor LimitAnchor `json:"anchor"`
+
+	// AnchorAt With anchor `start`: when windows start.
+	//
+	// Examples: null
+	AnchorAt *time.Time `json:"anchor_at"`
+
+	// Currency The limit's currency.
+	//
+	// Examples: EUR
+	Currency Currency `json:"currency"`
+
+	// EmailAdmins Whether the admins get the limit's emails.
+	//
+	// Examples: true
+	EmailAdmins bool `json:"email_admins"`
+
+	// EmailUser Whether the user gets the limit's emails.
+	//
+	// Examples: false
+	EmailUser bool `json:"email_user"`
+
+	// GroupKind Deprecated: read `target`. User group limits only.
+	//
+	// Examples: null
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	GroupKind *GroupLimitKind `json:"group_kind"`
+
+	// Id The limit's ID.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	Id string `json:"id"`
+
+	// Locked Whether Mistral set the limit: it can't be changed or deleted through this API.
+	//
+	// Examples: false
+	Locked bool `json:"locked"`
+
+	// Period The unit of the limit's window.
+	//
+	// Examples: month
+	Period LimitPeriod `json:"period"`
+
+	// PeriodCount How many periods a window lasts.
+	//
+	// Examples: 1
+	PeriodCount int `json:"period_count"`
+
+	// Product The usage the limit counts.
+	//
+	// Examples: api
+	Product LimitProduct `json:"product"`
+
+	// ResetsAt When the current window ends. `null` for a fixed amount, which never resets, and for windows from first use that aren't one subject's.
+	//
+	// Examples: 2026-12-01T00:00:00Z
+	ResetsAt *time.Time `json:"resets_at"`
+
+	// Scope Deprecated: read `target`. What the limit applies to: the organization, a workspace, a user group, a user or an API key.
+	//
+	// Examples: workspace
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Scope LimitScope `json:"scope"`
+
+	// SetByActorMetadata Who last saved the limit: their IDs.
+	//
+	// Examples: {"user_uuid":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}
+	SetByActorMetadata map[string]string `json:"set_by_actor_metadata"`
+
+	// SetByActorType Who last saved the limit.
+	//
+	// Examples: HUMAN
+	SetByActorType ActorType `json:"set_by_actor_type"`
+
+	// StartsAt When the limit was saved: spend from before may not count toward it.
+	//
+	// Examples: 2026-11-19T10:00:00Z
+	StartsAt time.Time `json:"starts_at"`
+
+	// SubjectId Deprecated: read `target`. The workspace, user group, user or API key the limit applies to. Left out for the organization, and for the default every user (scope `user`), or every API key (scope `api_key`), without a limit of their own gets.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	SubjectId *string `json:"subject_id"`
+
+	// Target What the limit applies to.
+	//
+	// Examples: {"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","type":"workspace"}
+	Target LimitTarget `json:"target"`
+
+	// UpdatedAt When the limit was last saved.
+	//
+	// Examples: 2026-11-19T10:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Used Spent in the current window, in `currency`. `null` when each user or key is counted on their own (the defaults, a group's allowance for each member) and for an exemption.
+	//
+	// Examples: 42.17
+	Used *float32 `json:"used"`
 }
 
 // AdminAssignGroupToWorkspaceIn defines model for AdminAssignGroupToWorkspaceIn.
@@ -12672,9 +13095,17 @@ type AdminAssignUsersToGroupIn struct {
 	UserUuids []openapi_types.UUID `json:"user_uuids"`
 }
 
+// AdminBudgetErrorOut defines model for AdminBudgetErrorOut.
+type AdminBudgetErrorOut struct {
+	// Detail What went wrong.
+	Detail string `json:"detail"`
+}
+
 // AdminCreateAPIKeyIN defines model for AdminCreateAPIKeyIN.
 type AdminCreateAPIKeyIN struct {
 	// Expiration Date when the API key should expire.
+	//
+	// Examples: 2027-12-31
 	Expiration *openapi_types.Date `json:"expiration,omitempty"`
 
 	// Name Optional name for the API key.
@@ -12686,6 +13117,8 @@ type AdminCreateAPIKeyIN struct {
 	UserId openapi_types.UUID `json:"user_id"`
 
 	// WorkspaceUuid Workspace ID for the API key.
+	//
+	// Examples: 3f8a2c1e-5b7d-4e9f-a1c3-6d2b8e4f0a7c
 	WorkspaceUuid openapi_types.UUID `json:"workspace_uuid"`
 }
 
@@ -12718,6 +13151,86 @@ type AdminCreatedAPIKeyOut struct {
 	Name *string `json:"name"`
 }
 
+// AdminErrorOUT defines model for AdminErrorOUT.
+type AdminErrorOUT struct {
+	// Detail Human-readable explanation of the error.
+	//
+	// Examples: The audit log query took too long to complete. Narrow the filters and try again.
+	Detail string `json:"detail"`
+
+	// ErrorCode Stable numeric code identifying the error.
+	//
+	// Examples: 16003
+	ErrorCode int `json:"error_code"`
+}
+
+// AdminExemptionIn defines model for AdminExemptionIn.
+type AdminExemptionIn struct {
+	// Target Who is exempt: a user, from the default every user gets and their groups' limits for each member; an API key, from the default every API key gets; or each member of a user group, from the default every user gets.
+	//
+	// Examples: {"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","type":"user"}
+	Target ExemptionTarget `json:"target"`
+}
+
+// AdminExemptionOut defines model for AdminExemptionOut.
+type AdminExemptionOut struct {
+	// Id The exemption's ID.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	Id string `json:"id"`
+
+	// Locked Whether Mistral set the exemption: it can't be deleted through this API.
+	//
+	// Examples: false
+	Locked bool `json:"locked"`
+
+	// SetByActorMetadata Who saved the exemption: their IDs.
+	//
+	// Examples: {"user_uuid":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}
+	SetByActorMetadata map[string]string `json:"set_by_actor_metadata"`
+
+	// SetByActorType Who saved the exemption.
+	//
+	// Examples: HUMAN
+	SetByActorType ActorType `json:"set_by_actor_type"`
+
+	// StartsAt When the exemption was saved.
+	//
+	// Examples: 2026-11-19T10:00:00Z
+	StartsAt time.Time `json:"starts_at"`
+
+	// Target Who is exempt.
+	//
+	// Examples: {"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","type":"user"}
+	Target ExemptionTarget `json:"target"`
+
+	// UpdatedAt When the exemption was last saved.
+	//
+	// Examples: 2026-11-19T10:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// AdminExemptionsOut defines model for AdminExemptionsOut.
+type AdminExemptionsOut struct {
+	// Exemptions The exemptions on this page.
+	Exemptions []AdminExemptionOut `json:"exemptions"`
+
+	// Page The page returned.
+	//
+	// Examples: 1
+	Page int `json:"page"`
+
+	// PageSize The most exemptions on a page.
+	//
+	// Examples: 25
+	PageSize int `json:"page_size"`
+
+	// Total How many exemptions the organization has.
+	//
+	// Examples: 1
+	Total int `json:"total"`
+}
+
 // AdminHeldByOut defines model for AdminHeldByOut.
 type AdminHeldByOut struct {
 	// Amount `null` for an exemption.
@@ -12729,6 +13242,11 @@ type AdminHeldByOut struct {
 	//
 	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
 	LimitId string `json:"limit_id"`
+
+	// Locked Whether Mistral set the limit: it can't be changed or deleted through this API.
+	//
+	// Examples: false
+	Locked bool `json:"locked"`
 
 	// Scope `user`, `api_key` or `user_group`.
 	//
@@ -12757,17 +13275,17 @@ type AdminLimitErrorOut struct {
 
 // AdminLimitIn defines model for AdminLimitIn.
 type AdminLimitIn struct {
-	// Amount The limit, a whole amount in the organization's currency. `null` exempts a user from the default and their groups' allowances, an API key from the default, or a group's members (`per_member`) from the default; an exemption is on `all` usage with period `none`.
+	// Amount The limit, a whole amount in the organization's currency. To exempt a user, an API key or a group's members from the defaults, use `/v1/admin/spending-limits/exemptions`.
 	//
 	// Examples: 100
-	Amount *int `json:"amount"`
+	Amount int `json:"amount"`
 
 	// Anchor Where windows start: `calendar` (on the minute, on the hour, at midnight, on Monday, on the 1st, on January 1, in UTC), `start` (from `anchor_at`), or `first_use` (each subject's first spend after its last window ended). Left out: `calendar`.
 	//
 	// Examples: calendar
 	Anchor *LimitAnchor `json:"anchor,omitempty"`
 
-	// AnchorAt With anchor `start` only: when the first window starts. Left out: when the limit is saved.
+	// AnchorAt With anchor `start` only, and required with it: when the first window starts.
 	//
 	// Examples: 2026-12-01T00:00:00Z
 	AnchorAt *time.Time `json:"anchor_at,omitempty"`
@@ -12782,11 +13300,6 @@ type AdminLimitIn struct {
 	// Examples: true
 	EmailUser *bool `json:"email_user,omitempty"`
 
-	// GroupKind User group limits only: `pool` when the members share the limit, `per_member` when each member gets it.
-	//
-	// Examples: per_member
-	GroupKind *GroupLimitKind `json:"group_kind,omitempty"`
-
 	// Period The unit of the limit's window. `none` is a fixed amount, counted from when it's saved and never reset.
 	//
 	// Examples: month
@@ -12797,20 +13310,15 @@ type AdminLimitIn struct {
 	// Examples: 1
 	PeriodCount *int `json:"period_count,omitempty"`
 
-	// Product The usage the limit counts: `api`, `vibe_code`, or `all` of it. The default every API key gets is on `api` only.
+	// Product The usage the limit counts: `api`, `vibe_and_studio`, one of its parts (`vibe_code`, `vibe_work`, `ai_studio`, `agents`, `workflows`, `document_library`), or `all` of it. A limit on `vibe_and_studio` counts its parts. The default every API key gets is on `api` only.
 	//
 	// Examples: all
 	Product *LimitProduct `json:"product,omitempty"`
 
-	// Scope What the limit applies to: the organization, a workspace, a user group, a user or an API key.
+	// Target What the limit applies to.
 	//
-	// Examples: user
-	Scope LimitScope `json:"scope"`
-
-	// SubjectId The workspace, user group, user or API key the limit applies to. Left out for the organization, and for the default every user (scope `user`), or every API key (scope `api_key`), without a limit of their own gets.
-	//
-	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
-	SubjectId *string `json:"subject_id,omitempty"`
+	// Examples: {"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","type":"user"}
+	Target LimitTarget `json:"target"`
 }
 
 // AdminLimitOut defines model for AdminLimitOut.
@@ -12845,15 +13353,21 @@ type AdminLimitOut struct {
 	// Examples: false
 	EmailUser bool `json:"email_user"`
 
-	// GroupKind User group limits only.
+	// GroupKind Deprecated: read `target`. User group limits only.
 	//
 	// Examples: null
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GroupKind *GroupLimitKind `json:"group_kind"`
 
 	// Id The limit's ID.
 	//
 	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
 	Id string `json:"id"`
+
+	// Locked Whether Mistral set the limit: it can't be changed or deleted through this API.
+	//
+	// Examples: false
+	Locked bool `json:"locked"`
 
 	// Period The unit of the limit's window.
 	//
@@ -12870,14 +13384,16 @@ type AdminLimitOut struct {
 	// Examples: api
 	Product LimitProduct `json:"product"`
 
-	// ResetsAt When the current window ends. `null` for a fixed amount, which never resets, and for windows from first use that aren't one subject's.
+	// ResetsAt When the current window ends. `null` for a fixed amount, which never resets, and for windows from first use that aren't one subject's. Deprecated: read it from `/v1/admin/spending-limits/{limit_id}/spend`. `null` while the spend can't be read.
 	//
 	// Examples: 2026-12-01T00:00:00Z
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ResetsAt *time.Time `json:"resets_at"`
 
-	// Scope What the limit applies to: the organization, a workspace, a user group, a user or an API key.
+	// Scope Deprecated: read `target`. What the limit applies to: the organization, a workspace, a user group, a user or an API key.
 	//
 	// Examples: workspace
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Scope LimitScope `json:"scope"`
 
 	// SetByActorMetadata Who last saved the limit: their IDs.
@@ -12895,15 +13411,45 @@ type AdminLimitOut struct {
 	// Examples: 2026-11-19T10:00:00Z
 	StartsAt time.Time `json:"starts_at"`
 
-	// SubjectId The workspace, user group, user or API key the limit applies to. Left out for the organization, and for the default every user (scope `user`), or every API key (scope `api_key`), without a limit of their own gets.
+	// SubjectId Deprecated: read `target`. The workspace, user group, user or API key the limit applies to. Left out for the organization, and for the default every user (scope `user`), or every API key (scope `api_key`), without a limit of their own gets.
 	//
 	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	SubjectId *string `json:"subject_id"`
+
+	// Target What the limit applies to.
+	//
+	// Examples: {"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","type":"workspace"}
+	Target LimitTarget `json:"target"`
 
 	// UpdatedAt When the limit was last saved.
 	//
 	// Examples: 2026-11-19T10:00:00Z
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// Used Spent in the current window, in `currency`. `null` when each user or key is counted on their own (the defaults, a group's allowance for each member) and for an exemption. Deprecated: read it from `/v1/admin/spending-limits/{limit_id}/spend`. `null` while the spend can't be read.
+	//
+	// Examples: 42.17
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Used *float32 `json:"used"`
+}
+
+// AdminLimitSpendOut defines model for AdminLimitSpendOut.
+type AdminLimitSpendOut struct {
+	// Currency The limit's currency.
+	//
+	// Examples: EUR
+	Currency Currency `json:"currency"`
+
+	// LimitId The limit.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	LimitId string `json:"limit_id"`
+
+	// ResetsAt When the current window ends. `null` for a fixed amount, which never resets, and for windows from first use that aren't one subject's.
+	//
+	// Examples: 2026-12-01T00:00:00Z
+	ResetsAt *time.Time `json:"resets_at"`
 
 	// Used Spent in the current window, in `currency`. `null` when each user or key is counted on their own (the defaults, a group's allowance for each member) and for an exemption.
 	//
@@ -13042,6 +13588,11 @@ type AdminOrganizationMemberOUT struct {
 	// Role Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Role *string `json:"role,omitempty"`
+
+	// RoleNames Names of the Organization roles assigned to the member, in the form 'role_names' accepts.
+	//
+	// Examples: ["member"]
+	RoleNames *[]string `json:"role_names,omitempty"`
 
 	// Roles Names of the Organization roles assigned to the member.
 	Roles *[]string `json:"roles,omitempty"`
@@ -13249,6 +13800,55 @@ type AdminScimSyncTriggerOUT struct {
 	RunId openapi_types.UUID `json:"run_id"`
 }
 
+// AdminSeatBudgetsOut defines model for AdminSeatBudgetsOut.
+type AdminSeatBudgetsOut struct {
+	// ApiAmount What the API budget pays at most for each seat in its month, the same for every seat, in the budget currency. Null when the plan gives no month per seat on the API budget, or doesn't enforce it yet.
+	//
+	// Examples: 30
+	ApiAmount *float32 `json:"api_amount"`
+
+	// Currency ISO 4217 currency code of the amounts.
+	//
+	// Examples: EUR
+	Currency string `json:"currency"`
+
+	// Page The page returned.
+	//
+	// Examples: 1
+	Page int `json:"page"`
+
+	// PageSize The most seats on a page.
+	//
+	// Examples: 25
+	PageSize int `json:"page_size"`
+
+	// RemovedSeatsUsed What seats removed since used of their months this period, in no row: the rows and this add up to the organization's seat use (a seat two users hold counts in each of their rows). Before Dashboard sends the organization's seats, also what seats no one holds used, as those aren't rows then. Null when no month per seat applies.
+	RemovedSeatsUsed *SeatsUseJSON `json:"removed_seats_used"`
+
+	// ResetsAt When every seat's month resets: the end of the organization's billing period.
+	//
+	// Examples: 2027-01-01T00:00:00Z
+	ResetsAt time.Time `json:"resets_at"`
+
+	// Seats This page of the organization's seats, $0 used included: held ones with their holder (a seat two users hold has a row for each), empty ones with a null `user_id` and what they used before their holder left; largest use first, in the budget currency on both budgets.
+	Seats []SeatBudgetJSON `json:"seats"`
+
+	// Total How many seats there are to list, the `user_id` filter applied.
+	//
+	// Examples: 3
+	Total int `json:"total"`
+
+	// UnassignedSeats How many of the organization's seats are empty: the rows with a null `user_id`, all pages and no filter. Before Dashboard sends the organization's seats, the seats less the held ones, with no row of their own. Null when no month per seat applies.
+	//
+	// Examples: 2
+	UnassignedSeats *int `json:"unassigned_seats"`
+
+	// VibeAmount What the Vibe budget pays at most for each seat in its month, as `api_amount` for the API budget.
+	//
+	// Examples: 300
+	VibeAmount *float32 `json:"vibe_amount"`
+}
+
 // AdminUpdateGroupWorkspaceAssignmentIn Either set the group's roles on the Workspace, or add and remove some of them.
 type AdminUpdateGroupWorkspaceAssignmentIn struct {
 	// AddRoleNames Simplified role names to add to the existing roles. Mutually exclusive with 'add_roles'.
@@ -13357,6 +13957,83 @@ type AdminUsageQueryFilterField string
 //
 // Examples: is
 type AdminUsageQueryFilterOperator string
+
+// AdminUserAlreadyMemberOUT defines model for AdminUserAlreadyMemberOUT.
+type AdminUserAlreadyMemberOUT struct {
+	// Detail Human-readable error message.
+	//
+	// Examples: The user is already a member of the organization
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code.
+	//
+	// Examples: 7016
+	ErrorCode int `json:"error_code"`
+}
+
+// AdminUserCreateIN Body of the single-user create, which Terraform maps to unordered sets.
+type AdminUserCreateIN struct {
+	// Email Email address of the user to create.
+	//
+	// Examples: alice.martin@example.com
+	Email string `json:"email"`
+
+	// FirstName First name of the user to create.
+	//
+	// Examples: Alice
+	FirstName string `json:"first_name"`
+
+	// LastName Last name of the user to create.
+	//
+	// Examples: Martin
+	LastName string `json:"last_name"`
+
+	// Role Deprecated legacy single role value, kept for backward compatibility. Mutually exclusive with 'role_name'.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Role *AdminUserCreateIN_Role `json:"role,omitempty"`
+
+	// RoleName Deprecated single role name, kept for backward compatibility. Mutually exclusive with 'role'.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	RoleName *AdminUserCreateINRoleName `json:"role_name,omitempty"`
+
+	// RoleNames Simplified role names to assign. Mutually exclusive with 'roles'.
+	RoleNames *[]AdminUserCreateINRoleNames `json:"role_names,omitempty"`
+
+	// Roles Role values to assign. Mutually exclusive with 'role_names'.
+	Roles *AdminUserCreateIN_Roles `json:"roles,omitempty"`
+
+	// SubscriptionTypes Product seats to assign to the user.
+	//
+	// Examples: ["CHAT"]
+	SubscriptionTypes *[]AdminUserCreateINSubscriptionTypes `json:"subscription_types,omitempty"`
+}
+
+// AdminUserCreateIN_Role Deprecated legacy single role value, kept for backward compatibility. Mutually exclusive with 'role_name'.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type AdminUserCreateIN_Role struct {
+	union json.RawMessage
+}
+
+// AdminUserCreateINRoleName defines model for AdminUserCreateIN.RoleName.
+type AdminUserCreateINRoleName string
+
+// AdminUserCreateINRoleNames defines model for AdminUserCreateIN.RoleNames.
+type AdminUserCreateINRoleNames string
+
+// AdminUserCreateINRoles0 defines model for AdminUserCreateIN.Roles.0.
+type AdminUserCreateINRoles0 = []UserRole
+
+// AdminUserCreateINRoles1 defines model for AdminUserCreateIN.Roles.1.
+type AdminUserCreateINRoles1 = []StaticOrganizationRoles
+
+// AdminUserCreateIN_Roles Role values to assign. Mutually exclusive with 'role_names'.
+type AdminUserCreateIN_Roles struct {
+	union json.RawMessage
+}
+
+// AdminUserCreateINSubscriptionTypes defines model for AdminUserCreateIN.SubscriptionTypes.
+type AdminUserCreateINSubscriptionTypes string
 
 // AdminUserGroupIn defines model for AdminUserGroupIn.
 type AdminUserGroupIn struct {
@@ -13498,6 +14175,11 @@ type AdminUserOUT struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Role *string `json:"role,omitempty"`
 
+	// RoleNames Names of the Organization roles assigned to the member, in the form 'role_names' accepts.
+	//
+	// Examples: ["member"]
+	RoleNames *[]string `json:"role_names,omitempty"`
+
 	// Roles Names of the Organization roles assigned to the member.
 	Roles *[]string `json:"roles,omitempty"`
 
@@ -13537,7 +14219,7 @@ type AdminUserUsageOut struct {
 
 	// Products The products `used` counts.
 	//
-	// Examples: ["api","vibe_code"]
+	// Examples: ["api","vibe_and_studio"]
 	Products []string `json:"products"`
 
 	// ResetsAt When this window ends, for windows from first use.
@@ -14173,6 +14855,14 @@ type AmazonConnectContact struct {
 // AmazonConnectContactType defines model for AmazonConnectContact.Type.
 type AmazonConnectContactType string
 
+// AmazonConnectDestination Hand the contact back to Amazon Connect with FINISH(ESCALATE).
+type AmazonConnectDestination struct {
+	Type *AmazonConnectDestinationType `json:"type,omitempty"`
+}
+
+// AmazonConnectDestinationType defines model for AmazonConnectDestination.Type.
+type AmazonConnectDestinationType string
+
 // And Conjunction: rows must match every sub-filter.
 type And struct {
 	Matches []And_Matches_Item `json:"matches"`
@@ -14227,7 +14917,7 @@ type AppendConversationRequestHandoffExecution string
 // AppliedLimitsOut defines model for AppliedLimitsOut.
 type AppliedLimitsOut struct {
 	// Limits The limits that hold the user, with the user's own usage: their own limits (or exemption), else their groups' allowances for each member, else the default every user gets, window by window.
-	Limits []AdminLimitOut `json:"limits"`
+	Limits []AdminAppliedLimitOut `json:"limits"`
 }
 
 // ArchiveModelResponse defines model for ArchiveModelResponse.
@@ -14570,10 +15260,15 @@ type AudioSessionUpdateResponseStatus string
 
 // AudioSpeechCapabilities defines model for AudioSpeechCapabilities.
 type AudioSpeechCapabilities struct {
-	Instruction *bool `json:"instruction,omitempty"`
+	// Expressiveness Accepts `expressiveness` in the speech request.
+	Expressiveness *bool `json:"expressiveness,omitempty"`
+	Instruction    *bool `json:"instruction,omitempty"`
 
 	// Modes Supported modes: `offline` and/or `realtime`.
 	Modes *[]string `json:"modes,omitempty"`
+
+	// PhonemeHints Accepts `phoneme_hints` in the speech request.
+	PhonemeHints *bool `json:"phoneme_hints,omitempty"`
 
 	// ResponseFormats Accepted `response_format` values.
 	ResponseFormats *[]string `json:"response_formats,omitempty"`
@@ -14581,9 +15276,10 @@ type AudioSpeechCapabilities struct {
 
 // AudioTTSConfig defines model for AudioTTSConfig.
 type AudioTTSConfig struct {
-	Expressiveness *float32 `json:"expressiveness,omitempty"`
-	Model          *string  `json:"model,omitempty"`
-	VoiceId        *string  `json:"voice_id,omitempty"`
+	Expressiveness *float32                 `json:"expressiveness,omitempty"`
+	Model          *string                  `json:"model,omitempty"`
+	PhonemeHints   *map[string][]IPAPhoneme `json:"phoneme_hints,omitempty"`
+	VoiceId        *string                  `json:"voice_id,omitempty"`
 }
 
 // AudioToolCall defines model for AudioToolCall.
@@ -14625,6 +15321,9 @@ type AudioTranscriptionCapabilities struct {
 
 	// Modes Supported modes: `offline` and/or `realtime`.
 	Modes *[]string `json:"modes,omitempty"`
+
+	// MultiLanguage Accepts several candidate languages in the request's `languages` parameter.
+	MultiLanguage *bool `json:"multi_language,omitempty"`
 
 	// StreamingDelaysMs Realtime only: inclusive ranges of accepted target streaming delays.
 	StreamingDelaysMs *[]StreamingDelayRange `json:"streaming_delays_ms,omitempty"`
@@ -14811,19 +15510,20 @@ type BaseModelCard struct {
 
 	// Capabilities This is populated by Harmattan, but some fields have a name
 	// that we don't want to expose in the API.
-	Capabilities                ModelCapabilities  `json:"capabilities"`
-	Created                     *int               `json:"created,omitempty"`
-	DefaultModelTemperature     *float32           `json:"default_model_temperature,omitempty"`
-	Deprecation                 *time.Time         `json:"deprecation,omitempty"`
-	DeprecationReplacementModel *string            `json:"deprecation_replacement_model,omitempty"`
-	Description                 *string            `json:"description,omitempty"`
-	Id                          string             `json:"id"`
-	Internal                    *bool              `json:"internal,omitempty"`
-	MaxContextLength            *int               `json:"max_context_length,omitempty"`
-	Name                        *string            `json:"name,omitempty"`
-	Object                      *string            `json:"object,omitempty"`
-	OwnedBy                     *string            `json:"owned_by,omitempty"`
-	Type                        *BaseModelCardType `json:"type,omitempty"`
+	Capabilities                ModelCapabilities   `json:"capabilities"`
+	Created                     *int                `json:"created,omitempty"`
+	DefaultModelTemperature     *float32            `json:"default_model_temperature,omitempty"`
+	Deprecation                 *time.Time          `json:"deprecation,omitempty"`
+	DeprecationReplacementModel *string             `json:"deprecation_replacement_model,omitempty"`
+	Description                 *string             `json:"description,omitempty"`
+	Id                          string              `json:"id"`
+	Internal                    *bool               `json:"internal,omitempty"`
+	MaxContextLength            *int                `json:"max_context_length,omitempty"`
+	Name                        *string             `json:"name,omitempty"`
+	Object                      *string             `json:"object,omitempty"`
+	OwnedBy                     *string             `json:"owned_by,omitempty"`
+	ReleasedAt                  *openapi_types.Date `json:"released_at,omitempty"`
+	Type                        *BaseModelCardType  `json:"type,omitempty"`
 }
 
 // BaseModelCardType defines model for BaseModelCard.Type.
@@ -14977,6 +15677,42 @@ type BudgetDetail struct {
 	//
 	// Examples: 42.5
 	UsagePercentage float32 `json:"usage_percentage"`
+
+	// Windows The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`).
+	Windows *[]BudgetWindow `json:"windows,omitempty"`
+}
+
+// BudgetWindow defines model for BudgetWindow.
+type BudgetWindow struct {
+	// Amount What the budget pays at most in the window, in the budget currency.
+	//
+	// Examples: 300
+	Amount *float32 `json:"amount"`
+
+	// CountsFor Whose usage the window counts: `customer` (the organization), `seat` (one seat, on a plan with seats: the seat the user asking holds, or the seat listed) or `user` (the user asking, alone).
+	//
+	// Examples: user
+	CountsFor string `json:"counts_for"`
+
+	// Name The window: `month` for the budget's billing period (a member's seat month included, there), `seat_month` for a seat's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
+	//
+	// Examples: week
+	Name string `json:"name"`
+
+	// ResetsAt When the window resets. Null for a user's window that starts with their next request.
+	//
+	// Examples: 2026-12-14T09:00:00Z
+	ResetsAt *time.Time `json:"resets_at"`
+
+	// UsagePercentage Percentage of the window's amount used (0-100).
+	//
+	// Examples: 40
+	UsagePercentage float32 `json:"usage_percentage"`
+
+	// Used What the budget has paid in the window, in the budget currency.
+	//
+	// Examples: 120
+	Used *float32 `json:"used"`
 }
 
 // BuiltInConnectors defines model for BuiltInConnectors.
@@ -16507,9 +17243,11 @@ type CreateScorerRequest struct {
 // CreateServiceAccountRequest defines model for CreateServiceAccountRequest.
 type CreateServiceAccountRequest struct {
 	Description *string `json:"description,omitempty"`
-	Name        string  `json:"name"`
 
-	// RoleIds Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
+	// Name Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
+	Name string `json:"name"`
+
+	// RoleIds Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
 	RoleIds     *[]openapi_types.UUID `json:"role_ids,omitempty"`
 	WorkspaceId openapi_types.UUID    `json:"workspace_id"`
 }
@@ -16546,6 +17284,9 @@ type CreateTrigger struct {
 	// Action Action to execute when the trigger fires
 	Action CreateTriggerAction `json:"action"`
 
+	// Description What this trigger is for. Surrounding whitespace is trimmed; a blank value is stored as null.
+	Description *string `json:"description,omitempty"`
+
 	// EventSourceId ID of the event source that fires this trigger
 	EventSourceId openapi_types.UUID `json:"event_source_id"`
 
@@ -16553,8 +17294,11 @@ type CreateTrigger struct {
 	Filters *string `json:"filters,omitempty"`
 
 	// Handler workflows, agents, or spaces
-	Handler   TriggerHandler    `json:"handler"`
-	OwnerType TriggersOwnerType `json:"owner_type"`
+	Handler TriggerHandler `json:"handler"`
+
+	// Metadata Optional key-value metadata for this trigger, at most 16 KiB as JSON.
+	Metadata  *map[string]JsonValue `json:"metadata,omitempty"`
+	OwnerType TriggersOwnerType     `json:"owner_type"`
 
 	// Title Human-readable title of the trigger
 	Title string `json:"title"`
@@ -16571,7 +17315,7 @@ type CreateTriggerAction struct {
 
 // CreateWebhook defines model for CreateWebhook.
 type CreateWebhook struct {
-	// Description What this webhook is used for
+	// Description What this webhook is used for. Surrounding whitespace is trimmed; a blank value is stored as null.
 	Description *string `json:"description,omitempty"`
 
 	// EncryptionKey Encryption key used to decrypt webhook payloads
@@ -17178,6 +17922,29 @@ type DeleteDatasetRecordsRequest struct {
 	DatasetRecordIds []openapi_types.UUID `json:"dataset_record_ids"`
 }
 
+// DeleteDocumentsByFilterRequest defines model for DeleteDocumentsByFilterRequest.
+type DeleteDocumentsByFilterRequest struct {
+	// Filter Documents with at least one chunk matching this filter are deleted, every chunk included. Every `and` and `or` in it must hold at least one condition.
+	Filter DeleteDocumentsByFilterRequest_Filter `json:"filter"`
+}
+
+// DeleteDocumentsByFilterRequest_Filter Documents with at least one chunk matching this filter are deleted, every chunk included. Every `and` and `or` in it must hold at least one condition.
+type DeleteDocumentsByFilterRequest_Filter struct {
+	union json.RawMessage
+}
+
+// DeleteDocumentsByFilterResponse defines model for DeleteDocumentsByFilterResponse.
+type DeleteDocumentsByFilterResponse struct {
+	// DeletedDocumentIds Ids of the documents deleted by this request, at most 1000, sorted.
+	DeletedDocumentIds []string `json:"deleted_document_ids"`
+
+	// HasMore Whether documents matching the filter remain past those this request deleted.
+	HasMore bool `json:"has_more"`
+
+	// Matched Number of documents matching the filter when the request ran, including those past the limit of documents deleted per request.
+	Matched int `json:"matched"`
+}
+
 // DeleteDocumentsRequest defines model for DeleteDocumentsRequest.
 type DeleteDocumentsRequest struct {
 	DocumentIds []string `json:"document_ids"`
@@ -17573,7 +18340,13 @@ type DeploymentWorkerSpecInput struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GithubUrl *string `json:"github_url,omitempty"`
 
-	// RepositoryUrl Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/&lt;owner&gt;/&lt;repo&gt;`) or a repository on the Mistral git server (`https://api.globalaegis.net/v1/git/&lt;workspace&gt;/&lt;repo&gt;.git`). On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'.
+	// Image Prebuilt Docker image to run instead of building from a repository or an archive, with any tag or digest (pin a digest to control when it changes). The image's own ENTRYPOINT and CMD run, so 'revision', 'build_directory' and 'dockerfile_path' must be unset. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it.
+	Image *string `json:"image,omitempty"`
+
+	// RegistrySecret Workspace secret, as 'secret:workspace:&lt;name&gt;', holding the Docker config JSON the image is pulled with. Omit it for a public image. Only valid with 'image'. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it.
+	RegistrySecret *string `json:"registry_secret,omitempty"`
+
+	// RepositoryUrl Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/&lt;owner&gt;/&lt;repo&gt;`) or a repository on the Mistral git server (`https://git.mistral.ai/&lt;workspace&gt;/&lt;repo&gt;.git`). Legacy `/v1/git` URLs are also accepted. On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'.
 	RepositoryUrl *string `json:"repository_url,omitempty"`
 
 	// RequestedRoles Workspace roles, by name, that the deployment's service account holds beyond `workflow_executor`. Granted only if the deploying user holds them.
@@ -17582,6 +18355,9 @@ type DeploymentWorkerSpecInput struct {
 
 	// Secrets Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
 	Secrets *[]DeploymentSecretBinding `json:"secrets,omitempty"`
+
+	// SkipSubmodules Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip.
+	SkipSubmodules *bool `json:"skip_submodules,omitempty"`
 }
 
 // DeploymentWorkerSpecResponse defines model for DeploymentWorkerSpecResponse.
@@ -17604,6 +18380,12 @@ type DeploymentWorkerSpecResponse struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GithubUrl string `json:"github_url"`
 
+	// Image Prebuilt Docker image the worker runs, if any.
+	Image *string `json:"image,omitempty"`
+
+	// RegistrySecret Secret the image is pulled with, as 'secret:workspace:&lt;name&gt;', if any.
+	RegistrySecret *string `json:"registry_secret,omitempty"`
+
 	// RepositoryUrl Repository the worker builds from, on GitHub or the git server, if any.
 	RepositoryUrl  *string   `json:"repository_url,omitempty"`
 	RequestedRoles *[]string `json:"requested_roles,omitempty"`
@@ -17612,7 +18394,10 @@ type DeploymentWorkerSpecResponse struct {
 
 	// Secrets Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
 	Secrets *[]DeploymentSecretBinding `json:"secrets,omitempty"`
-	Type    *string                    `json:"type,omitempty"`
+
+	// SkipSubmodules Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip.
+	SkipSubmodules *bool   `json:"skip_submodules,omitempty"`
+	Type           *string `json:"type,omitempty"`
 }
 
 // DeploymentWorkerSpecResponse_BackendSpec Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'.
@@ -17870,6 +18655,14 @@ type EmbeddingResponseData struct {
 	Object    *string    `json:"object,omitempty"`
 }
 
+// EmptyFilterGroupResponse defines model for EmptyFilterGroupResponse.
+type EmptyFilterGroupResponse struct {
+	Type *EmptyFilterGroupResponseType `json:"type,omitempty"`
+}
+
+// EmptyFilterGroupResponseType defines model for EmptyFilterGroupResponse.Type.
+type EmptyFilterGroupResponseType string
+
 // EncodedPayloadOptions defines model for EncodedPayloadOptions.
 type EncodedPayloadOptions string
 
@@ -17909,16 +18702,19 @@ type Equal struct {
 type EqualType string
 
 // EqualValue0 defines model for Equal.Value.0.
-type EqualValue0 = int
+type EqualValue0 = bool
 
 // EqualValue1 defines model for Equal.Value.1.
-type EqualValue1 = float32
+type EqualValue1 = int
 
 // EqualValue2 defines model for Equal.Value.2.
-type EqualValue2 = time.Time
+type EqualValue2 = float32
 
 // EqualValue3 defines model for Equal.Value.3.
-type EqualValue3 = string
+type EqualValue3 = time.Time
+
+// EqualValue4 defines model for Equal.Value.4.
+type EqualValue4 = string
 
 // Equal_Value defines model for Equal.Value.
 type Equal_Value struct {
@@ -18204,6 +19000,15 @@ type ExecutionConfig struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
+// ExecutionError defines model for ExecutionError.
+type ExecutionError struct {
+	// Code The error code, such as WF_1116
+	Code string `json:"code"`
+
+	// Detail What stopped the execution, and what to do about it
+	Detail string `json:"detail"`
+}
+
 // ExecutionLogRecord defines model for ExecutionLogRecord.
 type ExecutionLogRecord struct {
 	Body          string            `json:"body"`
@@ -18228,6 +19033,22 @@ type ExecutionTraceInfoResponse struct {
 	// OtelTraceId The ID of the trace, if available
 	OtelTraceId *string `json:"otel_trace_id,omitempty"`
 }
+
+// ExemptionTarget defines model for ExemptionTarget.
+type ExemptionTarget struct {
+	// Id The user, API key or user group.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	Id string `json:"id"`
+
+	// Type Who is exempt: a `user`, an `api_key`, or each member of a `user_group`.
+	//
+	// Examples: user
+	Type ExemptionTargetType `json:"type"`
+}
+
+// ExemptionTargetType defines model for ExemptionTargetType.
+type ExemptionTargetType string
 
 // ExportDatasetResponse defines model for ExportDatasetResponse.
 type ExportDatasetResponse struct {
@@ -18762,6 +19583,18 @@ type GetLogs struct {
 	Logs FeedResultGetLog `json:"logs"`
 }
 
+// GetMySpendingLimitsResponse defines model for GetMySpendingLimitsResponse.
+type GetMySpendingLimitsResponse struct {
+	// ApiKeys The limits of the caller's API keys, or of the key the request is made with: only the keys that have one.
+	ApiKeys []MyApiKeySpendingLimits `json:"api_keys"`
+
+	// Blocked Whether requests made now would be refused on each product, and why: by any spending limit, the organization's and workspaces' included, or by any other rule, such as a used-up budget.
+	Blocked SpendingBlocksByProduct `json:"blocked"`
+
+	// User The user's limits: the caller's, or the API key's owner's. `null` for a service account's key.
+	User *MyUserSpendingLimits `json:"user"`
+}
+
 // GetPipelineResultFields defines model for GetPipelineResultFields.
 type GetPipelineResultFields struct {
 	FieldDefinitions []GetPipelineResultFields_FieldDefinitions_Item `json:"field_definitions"`
@@ -19197,6 +20030,16 @@ type HangUpTool struct {
 // HangUpToolType defines model for HangUpTool.Type.
 type HangUpToolType string
 
+// HistogramBin One bin of a numeric evaluator's score histogram: the scores from “start“ up to “end“.
+//
+// A bin includes “start“ and excludes “end“, except the last bin, which includes “end“. The
+// first and last bins also count the scores below and above the range.
+type HistogramBin struct {
+	Count int     `json:"count"`
+	End   float32 `json:"end"`
+	Start float32 `json:"start"`
+}
+
 // IPAPhoneme The IPA phone inventory usable in pronunciation hints.
 //
 // “StrEnum“ members' values are their (lowercase) names via “auto()“, so each member IS
@@ -19282,16 +20125,19 @@ type In struct {
 type InType string
 
 // InValues0 defines model for In.Values.0.
-type InValues0 = int
+type InValues0 = bool
 
 // InValues1 defines model for In.Values.1.
-type InValues1 = float32
+type InValues1 = int
 
 // InValues2 defines model for In.Values.2.
-type InValues2 = time.Time
+type InValues2 = float32
 
 // InValues3 defines model for In.Values.3.
-type InValues3 = string
+type InValues3 = time.Time
+
+// InValues4 defines model for In.Values.4.
+type InValues4 = string
 
 // In_Values_Item defines model for In.values.Item.
 type In_Values_Item struct {
@@ -19311,6 +20157,11 @@ type IncorrectFieldTypeResponseType string
 
 // IndexNotFoundResponse The index does not exist, or the caller may not see it.
 type IndexNotFoundResponse struct {
+	Detail string `json:"detail"`
+}
+
+// IndexRefusedResponse The index refused the request; the detail says why.
+type IndexRefusedResponse struct {
 	Detail string `json:"detail"`
 }
 
@@ -19578,7 +20429,7 @@ type KeywordRetriever struct {
 	} `json:"filter,omitempty"`
 	Operator *KeywordRetrieverOperator `json:"operator,omitempty"`
 
-	// Query The query string from which to match keywords: at most 20 whitespace-separated words.
+	// Query The query string from which to match keywords: at most 20 words, punctuation separating words as spaces do.
 	Query string                `json:"query"`
 	TopK  *int                  `json:"top_k,omitempty"`
 	Type  *KeywordRetrieverType `json:"type,omitempty"`
@@ -19648,6 +20499,27 @@ type LimitProduct string
 
 // LimitScope defines model for LimitScope.
 type LimitScope string
+
+// LimitSource Where a limit that holds a user or an API key on their own comes from (see `resolve_holding`).
+type LimitSource string
+
+// LimitTarget defines model for LimitTarget.
+type LimitTarget struct {
+	// GroupKind `user_group` only, and required for it: `pool` when the members share the limit, `per_member` when each member gets it.
+	//
+	// Examples: null
+	GroupKind *GroupLimitKind `json:"group_kind,omitempty"`
+
+	// Id The workspace, user group, user or API key. Required for those types, left out for the others.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	Id *string `json:"id,omitempty"`
+
+	// Type What the limit applies to: `organization`, a `workspace`, a `user_group`, a `user` or an `api_key`, or the default `every_user` or `every_api_key` gets (each user or key without a limit of their own; the default every API key gets is on `api` usage only).
+	//
+	// Examples: user
+	Type TargetType `json:"type"`
+}
 
 // LimitsContext defines model for LimitsContext.
 type LimitsContext struct {
@@ -19768,6 +20640,11 @@ type ListPromptVersionsResponse struct {
 type ListPromptsResponse struct {
 	Data          *[]Prompt `json:"data,omitempty"`
 	NextPageToken *string   `json:"nextPageToken,omitempty"`
+}
+
+// ListScorerTemplatesResponse defines model for ListScorerTemplatesResponse.
+type ListScorerTemplatesResponse struct {
+	Data []ScorerTemplate `json:"data"`
 }
 
 // ListScorersResponse defines model for ListScorersResponse.
@@ -20142,15 +21019,18 @@ type MCPUIToolMetaVisibility string
 
 // ManagedDeploymentResponse defines model for ManagedDeploymentResponse.
 type ManagedDeploymentResponse struct {
-	CreatedAt            time.Time                    `json:"created_at"`
-	CreatedBy            *string                      `json:"created_by,omitempty"`
-	DeployedAt           *time.Time                   `json:"deployed_at,omitempty"`
-	DeployedBy           *string                      `json:"deployed_by,omitempty"`
-	IsHardened           *bool                        `json:"is_hardened,omitempty"`
-	Name                 string                       `json:"name"`
-	Resources            DeploymentResourceConfig     `json:"resources"`
-	RolloutStatus        *string                      `json:"rollout_status,omitempty"`
-	RuntimeCredentialId  *openapi_types.UUID          `json:"runtime_credential_id,omitempty"`
+	CreatedAt           time.Time                `json:"created_at"`
+	CreatedBy           *string                  `json:"created_by,omitempty"`
+	DeployedAt          *time.Time               `json:"deployed_at,omitempty"`
+	DeployedBy          *string                  `json:"deployed_by,omitempty"`
+	IsHardened          *bool                    `json:"is_hardened,omitempty"`
+	Name                string                   `json:"name"`
+	Resources           DeploymentResourceConfig `json:"resources"`
+	RolloutStatus       *string                  `json:"rollout_status,omitempty"`
+	RuntimeCredentialId *openapi_types.UUID      `json:"runtime_credential_id,omitempty"`
+
+	// RuntimePrincipalType Deprecated: every managed deployment runs as a service account. 'service_account' when a runtime credential exists, null otherwise.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	RuntimePrincipalType *PrincipalType               `json:"runtime_principal_type,omitempty"`
 	ServiceId            string                       `json:"service_id"`
 	Spec                 DeploymentWorkerSpecResponse `json:"spec"`
@@ -20376,6 +21256,23 @@ type MetadataFilterValue1 = string
 
 // MetadataFilterValue2 defines model for MetadataFilter.Value.2.
 type MetadataFilterValue2 = bool
+
+// MetadataFilterValue3 defines model for MetadataFilter.Value.3.
+type MetadataFilterValue3 = []MetadataFilter_Value_3_Item
+
+// MetadataFilterValue30 defines model for MetadataFilter.Value.3.0.
+type MetadataFilterValue30 = float32
+
+// MetadataFilterValue31 defines model for MetadataFilter.Value.3.1.
+type MetadataFilterValue31 = string
+
+// MetadataFilterValue32 defines model for MetadataFilter.Value.3.2.
+type MetadataFilterValue32 = bool
+
+// MetadataFilter_Value_3_Item defines model for MetadataFilter.Value.3.Item.
+type MetadataFilter_Value_3_Item struct {
+	union json.RawMessage
+}
 
 // MetadataFilter_Value defines model for MetadataFilter.Value.
 type MetadataFilter_Value struct {
@@ -20624,6 +21521,101 @@ type ModerationResponse struct {
 	Results []ModerationObject `json:"results"`
 }
 
+// MyApiKeySpendingLimits defines model for MyApiKeySpendingLimits.
+type MyApiKeySpendingLimits struct {
+	// ApiKeyId The API key.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	ApiKeyId string `json:"api_key_id"`
+
+	// Limits The limits that hold the key.
+	Limits []MySpendingLimit `json:"limits"`
+}
+
+// MySpendingLimit defines model for MySpendingLimit.
+type MySpendingLimit struct {
+	// Amount The limit, a whole amount in `currency`.
+	//
+	// Examples: 100
+	Amount int `json:"amount"`
+
+	// Anchor Where windows start.
+	//
+	// Examples: calendar
+	Anchor LimitAnchor `json:"anchor"`
+
+	// Currency The limit's currency.
+	//
+	// Examples: EUR
+	Currency Currency `json:"currency"`
+
+	// Id The limit's ID.
+	//
+	// Examples: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	Id string `json:"id"`
+
+	// Locked Whether Mistral set the limit: the organization's admins can't change or delete it.
+	//
+	// Examples: false
+	Locked bool `json:"locked"`
+
+	// Period The unit of the limit's window. `none` is a fixed amount, never reset.
+	//
+	// Examples: month
+	Period LimitPeriod `json:"period"`
+
+	// PeriodCount How many periods a window lasts.
+	//
+	// Examples: 1
+	PeriodCount int `json:"period_count"`
+
+	// Product The usage the limit counts: `all`, `api`, `vibe_and_studio` (all of Vibe), or one of Vibe's parts, such as `vibe_code`.
+	//
+	// Examples: all
+	Product LimitProduct `json:"product"`
+
+	// Products The products `used` counts: fewer than `product` covers when a more specific limit holds the rest, such as the caller's own monthly limit on `api` beside a group's limit on `all`.
+	//
+	// Examples: ["api","vibe_and_studio"]
+	Products []string `json:"products"`
+
+	// Reached Whether `used` has reached `amount`.
+	//
+	// Examples: false
+	Reached bool `json:"reached"`
+
+	// ResetsAt When the current window ends. `null` for a fixed amount, which never resets, and for a window from first use that hasn't started.
+	//
+	// Examples: 2026-12-01T00:00:00Z
+	ResetsAt *time.Time `json:"resets_at"`
+
+	// Source Where it comes from: `override` for the user's or key's own limit, `group` for a user group's allowance for each member, `default` for the default every user, or every API key, gets.
+	//
+	// Examples: default
+	Source LimitSource `json:"source"`
+
+	// Used Spent in the current window, in `currency`.
+	//
+	// Examples: 42.17
+	Used float32 `json:"used"`
+
+	// UserGroupId For a group's allowance for each member: the user group.
+	//
+	// Examples: null
+	UserGroupId *string `json:"user_group_id"`
+}
+
+// MyUserSpendingLimits defines model for MyUserSpendingLimits.
+type MyUserSpendingLimits struct {
+	// Exempt Whether an exemption, the user's own or a group's, frees them from the default every user gets, with no limit of their own instead.
+	//
+	// Examples: false
+	Exempt bool `json:"exempt"`
+
+	// Limits The limits that hold the user.
+	Limits []MySpendingLimit `json:"limits"`
+}
+
 // NamedToolChoice defines model for NamedToolChoice.
 type NamedToolChoice struct {
 	// Function this restriction of `Function` is used to select a specific function to call
@@ -20724,14 +21716,12 @@ type Not_Match struct {
 // NotType defines model for Not.Type.
 type NotType string
 
-// NumericScoreMetric defines model for NumericScoreMetric.
-type NumericScoreMetric string
-
 // NumericStatistics defines model for NumericStatistics.
 type NumericStatistics struct {
 	Avg              *float32                `json:"avg,omitempty"`
 	Count            *int                    `json:"count,omitempty"`
 	ExpectedCount    *int                    `json:"expected_count,omitempty"`
+	Histogram        *[]HistogramBin         `json:"histogram,omitempty"`
 	Max              *float32                `json:"max,omitempty"`
 	Min              *float32                `json:"min,omitempty"`
 	SampleCount      *int                    `json:"sample_count,omitempty"`
@@ -21470,13 +22460,18 @@ type OrganizationAdminUsersOUT struct {
 	// Members Organization members on this page.
 	Members []AdminOrganizationMemberOUT `json:"members"`
 
-	// Page Page number returned.
+	// NextCursor Opaque token to pass as `cursor` to get the next page. `null` when there are no more members and invitations. Members and invitations are each ordered by a stable, unique key, so following the cursor returns each membership and each invitation at most once even if the organization changes between requests. Rows removed before the walk reaches them are not returned, and a member removed and added back during the walk can appear again under the same `uuid`: key on `uuid` and ignore repeats.
+	//
+	// Examples: eyJtIjo0MiwiaSI6bnVsbH0
+	NextCursor *string `json:"next_cursor,omitempty"`
+
+	// Page Page number returned. `null` when paginating with a cursor.
 	Page *int `json:"page"`
 
 	// PageSize Maximum number of results per page.
 	PageSize *int `json:"page_size"`
 
-	// Total Total number of Organization members that match the request. Pending invitations are not counted.
+	// Total Total number of Organization members that match the request. Pending invitations are not counted. `null` when paginating with a cursor.
 	Total *int `json:"total"`
 }
 
@@ -22044,21 +23039,10 @@ type PriceData struct {
 	EventType *BillingEventType `json:"event_type"`
 
 	// Price Unit price for the billing metric.
-	Price PriceData_Price `json:"price"`
+	Price string `json:"price"`
 
 	// ServiceTier Service tier this price applies to.
 	ServiceTier ServiceTier `json:"service_tier"`
-}
-
-// PriceDataPrice0 defines model for PriceData.Price.0.
-type PriceDataPrice0 = float32
-
-// PriceDataPrice1 defines model for PriceData.Price.1.
-type PriceDataPrice1 = string
-
-// PriceData_Price Unit price for the billing metric.
-type PriceData_Price struct {
-	union json.RawMessage
 }
 
 // PrincipalType defines model for PrincipalType.
@@ -22359,6 +23343,29 @@ type Range_Lte struct {
 
 // RangeType defines model for Range.Type.
 type RangeType string
+
+// RateLimitExceededOUT defines model for RateLimitExceededOUT.
+type RateLimitExceededOUT struct {
+	// Detail Which limit was exceeded and when to retry.
+	//
+	// Examples: Admin API rate limit exceeded for your organization: 300/minute;1200/hour for read requests. Retry in 37 seconds.
+	Detail string `json:"detail"`
+
+	// ErrorCode Stable code identifying the error: 16002 (`ADMIN_API_RATE_LIMIT_EXCEEDED`) when the organization exceeded the Admin API limit, or 16001 (`RATE_LIMIT_EXCEEDED`) when the identity provider rate limited a user creation.
+	//
+	// Examples: 16002
+	ErrorCode RateLimitExceededOUTErrorCode `json:"error_code"`
+
+	// RetryAfter Seconds to wait before retrying, same as the `Retry-After` header. Only sent with error code 16002.
+	//
+	// Examples: 37
+	RetryAfter *int `json:"retry_after,omitempty"`
+}
+
+// RateLimitExceededOUTErrorCode Stable code identifying the error: 16002 (`ADMIN_API_RATE_LIMIT_EXCEEDED`) when the organization exceeded the Admin API limit, or 16001 (`RATE_LIMIT_EXCEEDED`) when the identity provider rate limited a user creation.
+//
+// Examples: 16002
+type RateLimitExceededOUTErrorCode int
 
 // RateLimitsOUT defines model for RateLimitsOUT.
 type RateLimitsOUT struct {
@@ -23956,6 +24963,9 @@ type ScoreFilterValue0 = float32
 // ScoreFilterValue1 defines model for ScoreFilter.Value.1.
 type ScoreFilterValue1 = string
 
+// ScoreFilterValue2 defines model for ScoreFilter.Value.2.
+type ScoreFilterValue2 = []string
+
 // ScoreFilter_Value defines model for ScoreFilter.Value.
 type ScoreFilter_Value struct {
 	union json.RawMessage
@@ -23992,7 +25002,7 @@ type ScoreSortInput struct {
 	Direction     *SortDirection      `json:"direction,omitempty"`
 	EvaluatorName string              `json:"evaluator_name"`
 	Kind          *ScoreSortInputKind `json:"kind,omitempty"`
-	Metric        *NumericScoreMetric `json:"metric,omitempty"`
+	Metric        *string             `json:"metric,omitempty"`
 }
 
 // ScoreSortInputKind defines model for ScoreSortInput.Kind.
@@ -24023,6 +25033,23 @@ type ScorerSummary struct {
 	Name        string             `json:"name"`
 	Slug        string             `json:"slug"`
 	UpdatedAt   time.Time          `json:"updated_at"`
+}
+
+// ScorerTemplate A Mistral judge template, read from a reviewed YAML file shipped with Dora.
+type ScorerTemplate struct {
+	// Config A workspace judge's config. `model` is only a suggestion; `output_spec` is categorical or numeric.
+	Config       LlmJudgeConfig           `json:"config"`
+	Description  string                   `json:"description"`
+	Name         string                   `json:"name"`
+	SelectorHint *string                  `json:"selector_hint,omitempty"`
+	Slug         string                   `json:"slug"`
+	Variables    []ScorerTemplateVariable `json:"variables"`
+}
+
+// ScorerTemplateVariable defines model for ScorerTemplateVariable.
+type ScorerTemplateVariable struct {
+	Description string `json:"description"`
+	Name        string `json:"name"`
 }
 
 // ScorerVersion defines model for ScorerVersion.
@@ -24078,6 +25105,38 @@ type SearchResponse struct {
 	Hits []SearchHitResponse `json:"hits"`
 }
 
+// SeatBudgetJSON defines model for SeatBudgetJSON.
+type SeatBudgetJSON struct {
+	// Api The seat's month on the budget, the organization's billing period: `name` is `seat_month`, `counts_for` is `seat`. It counts the usage of whoever holds the seat. Null when the plan gives no month per seat on this budget.
+	Api *BudgetWindow `json:"api"`
+
+	// SeatUuid The seat.
+	//
+	// Examples: 0b5d9e7a-3f1c-4c2e-8a6b-2d4f6e8a0c13
+	SeatUuid string `json:"seat_uuid"`
+
+	// UserId The user who holds the seat now. Null for an empty seat.
+	//
+	// Examples: 6e1f1d2c-0b8a-4b7e-9d1c-3c5f0a9e7b21
+	UserId *string `json:"user_id"`
+
+	// Vibe The seat's month on the budget, the organization's billing period: `name` is `seat_month`, `counts_for` is `seat`. It counts the usage of whoever holds the seat. Null when the plan gives no month per seat on this budget.
+	Vibe *BudgetWindow `json:"vibe"`
+}
+
+// SeatsUseJSON defines model for SeatsUseJSON.
+type SeatsUseJSON struct {
+	// Api On the API budget, in the budget currency. Null when the plan gives no month per seat on it.
+	//
+	// Examples: 12.5
+	Api *float32 `json:"api"`
+
+	// Vibe On the Vibe budget, as `api`.
+	//
+	// Examples: 40
+	Vibe *float32 `json:"vibe"`
+}
+
 // ServerCapabilities Capabilities that a server may support. Not a closed set.
 type ServerCapabilities struct {
 	Completions  *CompletionsCapability             `json:"completions,omitempty"`
@@ -24113,16 +25172,32 @@ type ServerTasksRequestsCapability struct {
 
 // ServiceAccount defines model for ServiceAccount.
 type ServiceAccount struct {
-	CreatedAt      time.Time          `json:"created_at"`
-	CustomerId     openapi_types.UUID `json:"customer_id"`
-	DeletedAt      *time.Time         `json:"deleted_at"`
-	Description    *string            `json:"description"`
-	Id             openapi_types.UUID `json:"id"`
+	CreatedAt   time.Time          `json:"created_at"`
+	CustomerId  openapi_types.UUID `json:"customer_id"`
+	DeletedAt   *time.Time         `json:"deleted_at"`
+	Description *string            `json:"description"`
+	Id          openapi_types.UUID `json:"id"`
+
+	// Kind Immutable kind of a service account, set at creation.
+	Kind           ServiceAccountKind `json:"kind"`
 	Name           string             `json:"name"`
 	OrganizationId openapi_types.UUID `json:"organization_id"`
-	UpdatedAt      time.Time          `json:"updated_at"`
-	WorkspaceId    openapi_types.UUID `json:"workspace_id"`
+
+	// OwnerId ID of the user or service account (see owner_type) who sponsored the service account, if any. Recorded at creation and not updated afterwards, so it may name a user who has since left the organization or a service account that has since been deleted.
+	OwnerId *openapi_types.UUID `json:"owner_id"`
+
+	// OwnerType Whether owner_id names a user or a service account; null when there is no owner.
+	OwnerType *PrincipalType `json:"owner_type"`
+
+	// RoleIds Workspace role UUIDs the service account holds, when the caller may see them.
+	RoleIds     *[]openapi_types.UUID `json:"role_ids,omitempty"`
+	SuspendedAt *time.Time            `json:"suspended_at"`
+	UpdatedAt   time.Time             `json:"updated_at"`
+	WorkspaceId openapi_types.UUID    `json:"workspace_id"`
 }
+
+// ServiceAccountKind Immutable kind of a service account, set at creation.
+type ServiceAccountKind string
 
 // ServiceAccountRole A single workspace-role binding held by a service account.
 type ServiceAccountRole struct {
@@ -24410,14 +25485,18 @@ type SpeechOutputFormat string
 
 // SpeechRequest defines model for SpeechRequest.
 type SpeechRequest struct {
-	// ConversationHistory Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+	// ConversationHistory Deprecated: contextual TTS is no longer supported.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ConversationHistory *[]SpeechRequest_ConversationHistory_Item `json:"conversation_history,omitempty"`
 
 	// Expressiveness Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
 	Expressiveness *float32 `json:"expressiveness,omitempty"`
 
 	// Input Text to generate a speech from
-	Input    string        `json:"input"`
+	Input string `json:"input"`
+
+	// Language Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
+	Language *string       `json:"language,omitempty"`
 	Metadata *MetadataDict `json:"metadata,omitempty"`
 	Model    *string       `json:"model,omitempty"`
 
@@ -24434,6 +25513,9 @@ type SpeechRequest struct {
 
 	// VoiceId The preset or custom voice to use for generating the speech.
 	VoiceId *string `json:"voice_id,omitempty"`
+
+	// VoiceLocale Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+	VoiceLocale *string `json:"voice_locale,omitempty"`
 
 	// Watermarking Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
 	Watermarking         *bool                  `json:"watermarking,omitempty"`
@@ -24486,6 +25568,106 @@ type SpeechUserTurn struct {
 
 // SpeechUserTurnRole defines model for SpeechUserTurn.Role.
 type SpeechUserTurnRole string
+
+// SpendingBlock defines model for SpendingBlock.
+type SpendingBlock struct {
+	// Limit The spending limit behind a `spend_limit_*` reason. `null` for the other reasons.
+	Limit *SpendingBlockLimit `json:"limit"`
+
+	// Message The message a refused request carries.
+	//
+	// Examples: User spending limit of 40 EUR reached.
+	Message string `json:"message"`
+
+	// Reason Why requests are refused, for example `spend_limit_user`, `spend_limit_api_key`, `spend_limit_workspace`, `spend_limit_org` or `api_budget_exhausted`. More reasons may be added.
+	//
+	// Examples: spend_limit_user
+	Reason string `json:"reason"`
+}
+
+// SpendingBlockLimit defines model for SpendingBlockLimit.
+type SpendingBlockLimit struct {
+	// Amount The limit, in `currency`.
+	//
+	// Examples: 100
+	Amount float32 `json:"amount"`
+
+	// Currency The limit's currency.
+	//
+	// Examples: EUR
+	Currency string `json:"currency"`
+
+	// Locked Whether Mistral set the limit: the organization's admins can't raise it.
+	//
+	// Examples: false
+	Locked bool `json:"locked"`
+
+	// Period The unit of the limit's window.
+	//
+	// Examples: month
+	Period string `json:"period"`
+
+	// Product The usage the limit counts.
+	//
+	// Examples: all
+	Product string `json:"product"`
+
+	// ResetsAt When the limit's window ends. `null` for a limit that never resets.
+	//
+	// Examples: 2026-12-01T00:00:00Z
+	ResetsAt *time.Time `json:"resets_at"`
+}
+
+// SpendingBlocksByProduct defines model for SpendingBlocksByProduct.
+type SpendingBlocksByProduct struct {
+	// Api Why API requests are refused now. `null` when they aren't.
+	Api *SpendingBlock `json:"api"`
+
+	// Vibe Why requests from Vibe, made with a Vibe API key, are refused now: a limit on all of Vibe or on Vibe Code holds them. `null` when they aren't.
+	Vibe *SpendingBlock `json:"vibe"`
+}
+
+// SpendingCapLimits defines model for SpendingCapLimits.
+type SpendingCapLimits struct {
+	Completion SpendingCapUsage `json:"completion"`
+
+	// Currency The currency of every amount.
+	//
+	// Examples: USD
+	Currency string `json:"currency"`
+
+	// LastPaymentFailure Whether the latest payment attempt failed.
+	LastPaymentFailure bool `json:"last_payment_failure"`
+
+	// LastPaymentFailureProtection Whether API access stays on when a payment fails.
+	LastPaymentFailureProtection bool `json:"last_payment_failure_protection"`
+}
+
+// SpendingCapResponse defines model for SpendingCapResponse.
+type SpendingCapResponse struct {
+	Limits SpendingCapLimits `json:"limits"`
+}
+
+// SpendingCapUsage defines model for SpendingCapUsage.
+type SpendingCapUsage struct {
+	// MonthlyLimitReached Whether this month's billed usage has reached the cap.
+	MonthlyLimitReached bool `json:"monthly_limit_reached"`
+
+	// NoMonthlyLimit Whether no spending cap is set.
+	NoMonthlyLimit bool `json:"no_monthly_limit"`
+
+	// TotalUsage Usage billed this month beyond the included usage.
+	TotalUsage float32 `json:"total_usage"`
+
+	// Usage Usage billed this month beyond the included usage.
+	Usage float32 `json:"usage"`
+
+	// UsageLimit The spending cap, or null when none is set.
+	UsageLimit *float32 `json:"usage_limit"`
+
+	// VibeUsage Always 0: Vibe usage is included in `usage`.
+	VibeUsage float32 `json:"vibe_usage"`
+}
 
 // StaticOrganizationRoles defines model for StaticOrganizationRoles.
 type StaticOrganizationRoles string
@@ -24628,6 +25810,23 @@ type SystemParamFilterValue1 = string
 
 // SystemParamFilterValue2 defines model for SystemParamFilter.Value.2.
 type SystemParamFilterValue2 = bool
+
+// SystemParamFilterValue3 defines model for SystemParamFilter.Value.3.
+type SystemParamFilterValue3 = []SystemParamFilter_Value_3_Item
+
+// SystemParamFilterValue30 defines model for SystemParamFilter.Value.3.0.
+type SystemParamFilterValue30 = float32
+
+// SystemParamFilterValue31 defines model for SystemParamFilter.Value.3.1.
+type SystemParamFilterValue31 = string
+
+// SystemParamFilterValue32 defines model for SystemParamFilter.Value.3.2.
+type SystemParamFilterValue32 = bool
+
+// SystemParamFilter_Value_3_Item defines model for SystemParamFilter.Value.3.Item.
+type SystemParamFilter_Value_3_Item struct {
+	union json.RawMessage
+}
 
 // SystemParamFilter_Value defines model for SystemParamFilter.Value.
 type SystemParamFilter_Value struct {
@@ -25310,6 +26509,14 @@ type TranscriptionStreamEvents_Data struct {
 	union json.RawMessage
 }
 
+// TranscriptionStreamFlushDone Every word spoken before the client's `input_audio.flush_now` has been sent.
+type TranscriptionStreamFlushDone struct {
+	Type *TranscriptionStreamFlushDoneType `json:"type,omitempty"`
+}
+
+// TranscriptionStreamFlushDoneType defines model for TranscriptionStreamFlushDone.Type.
+type TranscriptionStreamFlushDoneType string
+
 // TranscriptionStreamLanguage defines model for TranscriptionStreamLanguage.
 type TranscriptionStreamLanguage struct {
 	AudioLanguage string                           `json:"audio_language"`
@@ -25369,17 +26576,29 @@ type TransferTarget_Destination struct {
 
 // Trigger defines model for Trigger.
 type Trigger struct {
-	Action         TriggerAction      `json:"action"`
-	CreatorId      openapi_types.UUID `json:"creator_id"`
-	CustomerId     openapi_types.UUID `json:"customer_id"`
-	EventSource    Webhook            `json:"event_source"`
-	Filters        *string            `json:"filters"`
-	Handler        TriggerHandler     `json:"handler"`
-	Id             openapi_types.UUID `json:"id"`
-	OrganizationId openapi_types.UUID `json:"organization_id"`
-	OwnerType      TriggersOwnerType  `json:"owner_type"`
-	Title          string             `json:"title"`
-	WorkspaceId    openapi_types.UUID `json:"workspace_id"`
+	Action     TriggerAction      `json:"action"`
+	CreatorId  openapi_types.UUID `json:"creator_id"`
+	CustomerId openapi_types.UUID `json:"customer_id"`
+
+	// DeactivatedAt When the trigger was deactivated. Null while it is active
+	DeactivatedAt *time.Time `json:"deactivated_at,omitempty"`
+
+	// Description What this trigger is for. Null when not set
+	Description *string            `json:"description,omitempty"`
+	EventSource Webhook            `json:"event_source"`
+	Filters     *string            `json:"filters"`
+	Handler     TriggerHandler     `json:"handler"`
+	Id          openapi_types.UUID `json:"id"`
+
+	// Metadata Optional key-value metadata for this trigger, at most 16 KiB as JSON.
+	Metadata       *map[string]JsonValue `json:"metadata,omitempty"`
+	OrganizationId openapi_types.UUID    `json:"organization_id"`
+	OwnerType      TriggersOwnerType     `json:"owner_type"`
+
+	// State A deactivated trigger's events and scheduled runs don't run its action
+	State       *TriggerState      `json:"state,omitempty"`
+	Title       string             `json:"title"`
+	WorkspaceId openapi_types.UUID `json:"workspace_id"`
 }
 
 // TriggerAction defines model for TriggerAction.
@@ -25411,6 +26630,9 @@ type TriggerEventList struct {
 
 // TriggerHandler defines model for TriggerHandler.
 type TriggerHandler string
+
+// TriggerState defines model for TriggerState.
+type TriggerState string
 
 // TriggerStatusValue defines model for TriggerStatusValue.
 type TriggerStatusValue string
@@ -25721,6 +26943,18 @@ type UpdateRunInfo struct {
 // UpdateServiceAccountRequest defines model for UpdateServiceAccountRequest.
 type UpdateServiceAccountRequest struct {
 	Description *string `json:"description,omitempty"`
+
+	// RoleIds Workspace role UUIDs that become the service account's full set of roles; omit to keep them.
+	RoleIds *[]openapi_types.UUID `json:"role_ids,omitempty"`
+}
+
+// UpdateSpendingCapRequest defines model for UpdateSpendingCapRequest.
+type UpdateSpendingCapRequest struct {
+	// Amount The monthly cap on what the organization is billed beyond its included usage.
+	Amount int `json:"amount"`
+
+	// NoMonthlyLimit Whether to remove the cap. `amount` is then ignored.
+	NoMonthlyLimit *bool `json:"no_monthly_limit,omitempty"`
 }
 
 // UpdateSummaryRequestSummary defines model for UpdateSummaryRequestSummary.
@@ -26371,6 +27605,39 @@ type ValidationErrorLoc1 = int
 type ValidationError_Loc_Item struct {
 	union json.RawMessage
 }
+
+// ValueOutOfRangeResponse defines model for ValueOutOfRangeResponse.
+type ValueOutOfRangeResponse struct {
+	Max  ValueOutOfRangeResponse_Max  `json:"max"`
+	Min  ValueOutOfRangeResponse_Min  `json:"min"`
+	Name string                       `json:"name"`
+	Type *ValueOutOfRangeResponseType `json:"type,omitempty"`
+}
+
+// ValueOutOfRangeResponseMax0 defines model for ValueOutOfRangeResponse.Max.0.
+type ValueOutOfRangeResponseMax0 = int
+
+// ValueOutOfRangeResponseMax1 defines model for ValueOutOfRangeResponse.Max.1.
+type ValueOutOfRangeResponseMax1 = float32
+
+// ValueOutOfRangeResponse_Max defines model for ValueOutOfRangeResponse.Max.
+type ValueOutOfRangeResponse_Max struct {
+	union json.RawMessage
+}
+
+// ValueOutOfRangeResponseMin0 defines model for ValueOutOfRangeResponse.Min.0.
+type ValueOutOfRangeResponseMin0 = int
+
+// ValueOutOfRangeResponseMin1 defines model for ValueOutOfRangeResponse.Min.1.
+type ValueOutOfRangeResponseMin1 = float32
+
+// ValueOutOfRangeResponse_Min defines model for ValueOutOfRangeResponse.Min.
+type ValueOutOfRangeResponse_Min struct {
+	union json.RawMessage
+}
+
+// ValueOutOfRangeResponseType defines model for ValueOutOfRangeResponse.Type.
+type ValueOutOfRangeResponseType string
 
 // VectorDType defines model for VectorDType.
 type VectorDType string
@@ -27568,6 +28835,9 @@ type WorkflowExecutionResponse struct {
 	// EndTime The end time of the workflow execution, if available
 	EndTime *time.Time `json:"end_time"`
 
+	// Error Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error *ExecutionError `json:"error,omitempty"`
+
 	// ExecutionId The ID of the workflow execution
 	ExecutionId string `json:"execution_id"`
 
@@ -27712,6 +28982,9 @@ type WorkflowExecutionTraceEventsResponse struct {
 	// EndTime The end time of the workflow execution, if available
 	EndTime *time.Time `json:"end_time"`
 
+	// Error Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error *ExecutionError `json:"error,omitempty"`
+
 	// Events The events of the workflow execution
 	Events *[]WorkflowExecutionTraceEventsResponse_Events_Item `json:"events,omitempty"`
 
@@ -27767,6 +29040,9 @@ type WorkflowExecutionTraceOTelResponse struct {
 
 	// EndTime The end time of the workflow execution, if available
 	EndTime *time.Time `json:"end_time"`
+
+	// Error Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error *ExecutionError `json:"error,omitempty"`
 
 	// ExecutionId The ID of the workflow execution
 	ExecutionId string `json:"execution_id"`
@@ -27838,6 +29114,9 @@ type WorkflowExecutionTraceSummaryResponse struct {
 
 	// EndTime The end time of the workflow execution, if available
 	EndTime *time.Time `json:"end_time"`
+
+	// Error Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error *ExecutionError `json:"error,omitempty"`
 
 	// ExecutionId The ID of the workflow execution
 	ExecutionId string `json:"execution_id"`
@@ -28332,6 +29611,12 @@ type WorkflowsWorkerSpecUpdate struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GithubUrl *string `json:"github_url,omitempty"`
 
+	// Image Run this prebuilt Docker image, dropping 'repository_url', 'archive_id' and 'revision'. Sending another source instead moves the worker back to a build and drops the image. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it.
+	Image *string `json:"image,omitempty"`
+
+	// RegistrySecret Workspace secret, as 'secret:workspace:&lt;name&gt;', holding the Docker config JSON the image is pulled with. Omit it for a public image. Only valid with 'image'. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it.
+	RegistrySecret *string `json:"registry_secret,omitempty"`
+
 	// RepositoryUrl Rebuild the worker from this repository, on GitHub or the git server, dropping 'archive_id'.
 	RepositoryUrl *string `json:"repository_url,omitempty"`
 
@@ -28341,6 +29626,9 @@ type WorkflowsWorkerSpecUpdate struct {
 
 	// Secrets Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
 	Secrets *[]DeploymentSecretBinding `json:"secrets,omitempty"`
+
+	// SkipSubmodules Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip.
+	SkipSubmodules *bool `json:"skip_submodules,omitempty"`
 }
 
 // WorkspaceOUT defines model for WorkspaceOUT.
@@ -28426,6 +29714,14 @@ type WorkspacesOut struct {
 	// Examples: 3
 	Total int `json:"total"`
 }
+
+// ZeroEmbeddingResponse defines model for ZeroEmbeddingResponse.
+type ZeroEmbeddingResponse struct {
+	Type *ZeroEmbeddingResponseType `json:"type,omitempty"`
+}
+
+// ZeroEmbeddingResponseType defines model for ZeroEmbeddingResponse.Type.
+type ZeroEmbeddingResponseType string
 
 // GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationParams defines parameters for GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganization.
 type GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationParams struct {
@@ -28529,6 +29825,18 @@ type UsersApiAdminAuditLogsGetAuditLogsParams struct {
 // UsersApiAdminAuditLogsGetAuditLogsParamsSort defines parameters for UsersApiAdminAuditLogsGetAuditLogs.
 type UsersApiAdminAuditLogsGetAuditLogsParamsSort string
 
+// AdminListSeatBudgetsParams defines parameters for AdminListSeatBudgets.
+type AdminListSeatBudgetsParams struct {
+	// UserId Only the seats these users hold (up to 100).
+	UserId *[]string `form:"user_id,omitempty" json:"user_id,omitempty"`
+
+	// Page The page to return.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize The most results on a page.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
 // AdminListSpendingLimitsParams defines parameters for AdminListSpendingLimits.
 type AdminListSpendingLimitsParams struct {
 	// Scope What the limit applies to: the organization, a workspace, a user group, a user or an API key.
@@ -28548,6 +29856,15 @@ type AdminListSpendingLimitsParams struct {
 type AdminGetAppliedSpendingLimitsParams struct {
 	// UserId The user.
 	UserId string `form:"user_id" json:"user_id"`
+}
+
+// AdminListSpendingLimitExemptionsParams defines parameters for AdminListSpendingLimitExemptions.
+type AdminListSpendingLimitExemptionsParams struct {
+	// Page The page to return.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize The most results on a page.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
 // AdminGetSpendingLimitApiKeysParams defines parameters for AdminGetSpendingLimitApiKeys.
@@ -28630,11 +29947,15 @@ type UsersAdminUserGroupsGetGroupWorkspaceAssignmentsParams struct {
 
 // UsersApiAdminUsersGetUsersParams defines parameters for UsersApiAdminUsersGetUsers.
 type UsersApiAdminUsersGetUsersParams struct {
-	// Page Page number to return.
+	// Page Deprecated: use `cursor` instead. Page number to return. Page windows shift when members change between requests, so a full list read with `page` can miss or repeat rows.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Maximum number of results per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Cursor Continuation token from the `next_cursor` of a previous response. When set, the deprecated `page` is ignored and the response has no `total`. Prefer it over `page` to read a full, consistent list.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// Email Email address to filter users and invitations.
 	Email *string `form:"email,omitempty" json:"email,omitempty"`
@@ -29020,6 +30341,16 @@ type ListIndexesV1ContextSearchIndexesGetParams struct {
 	CreatorId *string `form:"creator_id,omitempty" json:"creator_id,omitempty"`
 }
 
+// CreateIndexV1ContextSearchIndexesPost422JSONResponseBody defines parameters for CreateIndexV1ContextSearchIndexesPost.
+type CreateIndexV1ContextSearchIndexesPost422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item defines parameters for DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost.
+type DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item struct {
+	union json.RawMessage
+}
+
 // UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONBody defines parameters for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch.
 type UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONBody map[string]interface{}
 
@@ -29400,6 +30731,7 @@ type ListServiceAccountsV1ServiceAccountsGetParams struct {
 	IncludeDeleted *bool               `form:"include_deleted,omitempty" json:"include_deleted,omitempty"`
 	Q              *string             `form:"q,omitempty" json:"q,omitempty"`
 	Order          *SortOrder          `form:"order,omitempty" json:"order,omitempty"`
+	Kind           *ServiceAccountKind `form:"kind,omitempty" json:"kind,omitempty"`
 	Offset         int                 `form:"offset" json:"offset"`
 	Limit          int                 `form:"limit" json:"limit"`
 }
@@ -29881,6 +31213,17 @@ type GetRunHistoryV1WorkflowsRunsRunIdHistoryGetParams struct {
 	DecodePayloads *bool `form:"decode_payloads,omitempty" json:"decode_payloads,omitempty"`
 }
 
+// StreamRunHistoryParams defines parameters for StreamRunHistory.
+type StreamRunHistoryParams struct {
+	DecodePayloads *bool `form:"decode_payloads,omitempty" json:"decode_payloads,omitempty"`
+
+	// LastEventId Resume after this Temporal event ID (exclusive) for the same run.
+	LastEventId *string `form:"last_event_id,omitempty" json:"last_event_id,omitempty"`
+
+	// LastEventID Resume after this Temporal event ID (exclusive) for the same run. Takes precedence over the query parameter.
+	LastEventID *string `json:"Last-Event-ID,omitempty"`
+}
+
 // GetSchedulesV1WorkflowsSchedulesGetParams defines parameters for GetSchedulesV1WorkflowsSchedulesGet.
 type GetSchedulesV1WorkflowsSchedulesGetParams struct {
 	// WorkflowName Filter by exact workflow name
@@ -29973,6 +31316,9 @@ type PromptsListParams struct {
 
 	// SortDirection2 REST-friendly alias for sort.direction. Supported values: asc, desc.
 	SortDirection2 *string `form:"sort_direction,omitempty" json:"sort_direction,omitempty"`
+
+	// Search Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
 }
 
 // PromptsGetParams defines parameters for PromptsGet.
@@ -30094,10 +31440,18 @@ type UsersApiAdminApiKeysCreateApiKeyJSONRequestBody = AdminCreateAPIKeyIN
 type UsersApiAdminScimSyncTriggerScimSyncJSONRequestBody = AdminScimSyncTriggerIN
 
 // UsersApiAdminSpendLimitsUpdateSpendLimitsJSONRequestBody defines body for UsersApiAdminSpendLimitsUpdateSpendLimits for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type UsersApiAdminSpendLimitsUpdateSpendLimitsJSONRequestBody = NewUsageLimitIN
+
+// AdminUpdateSpendingCapJSONRequestBody defines body for AdminUpdateSpendingCap for application/json ContentType.
+type AdminUpdateSpendingCapJSONRequestBody = UpdateSpendingCapRequest
 
 // AdminCreateSpendingLimitJSONRequestBody defines body for AdminCreateSpendingLimit for application/json ContentType.
 type AdminCreateSpendingLimitJSONRequestBody = AdminLimitIn
+
+// AdminCreateSpendingLimitExemptionJSONRequestBody defines body for AdminCreateSpendingLimitExemption for application/json ContentType.
+type AdminCreateSpendingLimitExemptionJSONRequestBody = AdminExemptionIn
 
 // AdminUpdateSpendingLimitJSONRequestBody defines body for AdminUpdateSpendingLimit for application/json ContentType.
 type AdminUpdateSpendingLimitJSONRequestBody = AdminLimitUpdateIn
@@ -30136,6 +31490,9 @@ type UsersApiAdminUsersCreateUsersJSONRequestBody = UsersApiAdminUsersCreateUser
 
 // UsersApiAdminUsersInviteUsersJSONRequestBody defines body for UsersApiAdminUsersInviteUsers for application/json ContentType.
 type UsersApiAdminUsersInviteUsersJSONRequestBody = OrganizationInviteIN
+
+// UsersApiAdminUsersCreateUserJSONRequestBody defines body for UsersApiAdminUsersCreateUser for application/json ContentType.
+type UsersApiAdminUsersCreateUserJSONRequestBody = AdminUserCreateIN
 
 // UsersApiAdminUsersUpdateUserJSONRequestBody defines body for UsersApiAdminUsersUpdateUser for application/json ContentType.
 type UsersApiAdminUsersUpdateUserJSONRequestBody = AdminOrganizationMemberUpdate
@@ -30237,6 +31594,9 @@ type DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteJSONRequestBod
 
 // IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody defines body for IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost for application/json ContentType.
 type IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody = IngestDocumentsRequest
+
+// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody defines body for DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost for application/json ContentType.
+type DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody = DeleteDocumentsByFilterRequest
 
 // UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody defines body for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch for application/json ContentType.
 type UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONRequestBody UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchJSONBody
@@ -40715,6 +42075,14 @@ func (a *SpeechRequest) UnmarshalJSON(b []byte) error {
 		delete(object, "input")
 	}
 
+	if raw, found := object["language"]; found {
+		err = json.Unmarshal(raw, &a.Language)
+		if err != nil {
+			return fmt.Errorf("error reading 'language': %w", err)
+		}
+		delete(object, "language")
+	}
+
 	if raw, found := object["metadata"]; found {
 		err = json.Unmarshal(raw, &a.Metadata)
 		if err != nil {
@@ -40779,6 +42147,14 @@ func (a *SpeechRequest) UnmarshalJSON(b []byte) error {
 		delete(object, "voice_id")
 	}
 
+	if raw, found := object["voice_locale"]; found {
+		err = json.Unmarshal(raw, &a.VoiceLocale)
+		if err != nil {
+			return fmt.Errorf("error reading 'voice_locale': %w", err)
+		}
+		delete(object, "voice_locale")
+	}
+
 	if raw, found := object["watermarking"]; found {
 		err = json.Unmarshal(raw, &a.Watermarking)
 		if err != nil {
@@ -40823,6 +42199,13 @@ func (a SpeechRequest) MarshalJSON() ([]byte, error) {
 	object["input"], err = json.Marshal(a.Input)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'input': %w", err)
+	}
+
+	if a.Language != nil {
+		object["language"], err = json.Marshal(a.Language)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'language': %w", err)
+		}
 	}
 
 	if a.Metadata != nil {
@@ -40878,6 +42261,13 @@ func (a SpeechRequest) MarshalJSON() ([]byte, error) {
 		object["voice_id"], err = json.Marshal(a.VoiceId)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'voice_id': %w", err)
+		}
+	}
+
+	if a.VoiceLocale != nil {
+		object["voice_locale"], err = json.Marshal(a.VoiceLocale)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'voice_locale': %w", err)
 		}
 	}
 
@@ -41432,6 +42822,130 @@ func (t AdminUpdateUserGroupOrganizationRoleIn_OrganizationRole) MarshalJSON() (
 }
 
 func (t *AdminUpdateUserGroupOrganizationRoleIn_OrganizationRole) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUserRole returns the union data inside the AdminUserCreateIN_Role as a UserRole
+func (t AdminUserCreateIN_Role) AsUserRole() (UserRole, error) {
+	var body UserRole
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserRole overwrites any union data inside the AdminUserCreateIN_Role as the provided UserRole
+func (t *AdminUserCreateIN_Role) FromUserRole(v UserRole) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserRole performs a merge with any union data inside the AdminUserCreateIN_Role, using the provided UserRole
+func (t *AdminUserCreateIN_Role) MergeUserRole(v UserRole) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStaticOrganizationRoles returns the union data inside the AdminUserCreateIN_Role as a StaticOrganizationRoles
+func (t AdminUserCreateIN_Role) AsStaticOrganizationRoles() (StaticOrganizationRoles, error) {
+	var body StaticOrganizationRoles
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStaticOrganizationRoles overwrites any union data inside the AdminUserCreateIN_Role as the provided StaticOrganizationRoles
+func (t *AdminUserCreateIN_Role) FromStaticOrganizationRoles(v StaticOrganizationRoles) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStaticOrganizationRoles performs a merge with any union data inside the AdminUserCreateIN_Role, using the provided StaticOrganizationRoles
+func (t *AdminUserCreateIN_Role) MergeStaticOrganizationRoles(v StaticOrganizationRoles) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AdminUserCreateIN_Role) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AdminUserCreateIN_Role) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAdminUserCreateINRoles0 returns the union data inside the AdminUserCreateIN_Roles as a AdminUserCreateINRoles0
+func (t AdminUserCreateIN_Roles) AsAdminUserCreateINRoles0() (AdminUserCreateINRoles0, error) {
+	var body AdminUserCreateINRoles0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAdminUserCreateINRoles0 overwrites any union data inside the AdminUserCreateIN_Roles as the provided AdminUserCreateINRoles0
+func (t *AdminUserCreateIN_Roles) FromAdminUserCreateINRoles0(v AdminUserCreateINRoles0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAdminUserCreateINRoles0 performs a merge with any union data inside the AdminUserCreateIN_Roles, using the provided AdminUserCreateINRoles0
+func (t *AdminUserCreateIN_Roles) MergeAdminUserCreateINRoles0(v AdminUserCreateINRoles0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAdminUserCreateINRoles1 returns the union data inside the AdminUserCreateIN_Roles as a AdminUserCreateINRoles1
+func (t AdminUserCreateIN_Roles) AsAdminUserCreateINRoles1() (AdminUserCreateINRoles1, error) {
+	var body AdminUserCreateINRoles1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAdminUserCreateINRoles1 overwrites any union data inside the AdminUserCreateIN_Roles as the provided AdminUserCreateINRoles1
+func (t *AdminUserCreateIN_Roles) FromAdminUserCreateINRoles1(v AdminUserCreateINRoles1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAdminUserCreateINRoles1 performs a merge with any union data inside the AdminUserCreateIN_Roles, using the provided AdminUserCreateINRoles1
+func (t *AdminUserCreateIN_Roles) MergeAdminUserCreateINRoles1(v AdminUserCreateINRoles1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AdminUserCreateIN_Roles) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AdminUserCreateIN_Roles) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -42709,6 +44223,142 @@ func (t *AggregationRow_MetricValue) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsEqual returns the union data inside the And_Matches_Item as a Equal
+func (t And_Matches_Item) AsEqual() (Equal, error) {
+	var body Equal
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEqual overwrites any union data inside the And_Matches_Item as the provided Equal
+func (t *And_Matches_Item) FromEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	t.union = b
+	return err
+}
+
+// MergeEqual performs a merge with any union data inside the And_Matches_Item, using the provided Equal
+func (t *And_Matches_Item) MergeEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIn returns the union data inside the And_Matches_Item as a In
+func (t And_Matches_Item) AsIn() (In, error) {
+	var body In
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIn overwrites any union data inside the And_Matches_Item as the provided In
+func (t *And_Matches_Item) FromIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	t.union = b
+	return err
+}
+
+// MergeIn performs a merge with any union data inside the And_Matches_Item, using the provided In
+func (t *And_Matches_Item) MergeIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContains returns the union data inside the And_Matches_Item as a Contains
+func (t And_Matches_Item) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the And_Matches_Item as the provided Contains
+func (t *And_Matches_Item) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the And_Matches_Item, using the provided Contains
+func (t *And_Matches_Item) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRange returns the union data inside the And_Matches_Item as a Range
+func (t And_Matches_Item) AsRange() (Range, error) {
+	var body Range
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRange overwrites any union data inside the And_Matches_Item as the provided Range
+func (t *And_Matches_Item) FromRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	t.union = b
+	return err
+}
+
+// MergeRange performs a merge with any union data inside the And_Matches_Item, using the provided Range
+func (t *And_Matches_Item) MergeRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsAnd returns the union data inside the And_Matches_Item as a And
 func (t And_Matches_Item) AsAnd() (And, error) {
 	var body And
@@ -42802,142 +44452,6 @@ func (t *And_Matches_Item) MergeNot(v Not) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"not"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsContains returns the union data inside the And_Matches_Item as a Contains
-func (t And_Matches_Item) AsContains() (Contains, error) {
-	var body Contains
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromContains overwrites any union data inside the And_Matches_Item as the provided Contains
-func (t *And_Matches_Item) FromContains(v Contains) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
-	t.union = b
-	return err
-}
-
-// MergeContains performs a merge with any union data inside the And_Matches_Item, using the provided Contains
-func (t *And_Matches_Item) MergeContains(v Contains) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsEqual returns the union data inside the And_Matches_Item as a Equal
-func (t And_Matches_Item) AsEqual() (Equal, error) {
-	var body Equal
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEqual overwrites any union data inside the And_Matches_Item as the provided Equal
-func (t *And_Matches_Item) FromEqual(v Equal) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
-	t.union = b
-	return err
-}
-
-// MergeEqual performs a merge with any union data inside the And_Matches_Item, using the provided Equal
-func (t *And_Matches_Item) MergeEqual(v Equal) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRange returns the union data inside the And_Matches_Item as a Range
-func (t And_Matches_Item) AsRange() (Range, error) {
-	var body Range
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRange overwrites any union data inside the And_Matches_Item as the provided Range
-func (t *And_Matches_Item) FromRange(v Range) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
-	t.union = b
-	return err
-}
-
-// MergeRange performs a merge with any union data inside the And_Matches_Item, using the provided Range
-func (t *And_Matches_Item) MergeRange(v Range) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsIn returns the union data inside the And_Matches_Item as a In
-func (t And_Matches_Item) AsIn() (In, error) {
-	var body In
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromIn overwrites any union data inside the And_Matches_Item as the provided In
-func (t *And_Matches_Item) FromIn(v In) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
-	t.union = b
-	return err
-}
-
-// MergeIn performs a merge with any union data inside the And_Matches_Item, using the provided In
-func (t *And_Matches_Item) MergeIn(v In) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
 	if err != nil {
 		return err
 	}
@@ -49727,6 +51241,287 @@ func (t *CustomTaskInProgressAttributesResponse_Payload) UnmarshalJSON(b []byte)
 	return err
 }
 
+// AsEqual returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a Equal
+func (t DeleteDocumentsByFilterRequest_Filter) AsEqual() (Equal, error) {
+	var body Equal
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEqual overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided Equal
+func (t *DeleteDocumentsByFilterRequest_Filter) FromEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	t.union = b
+	return err
+}
+
+// MergeEqual performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided Equal
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIn returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a In
+func (t DeleteDocumentsByFilterRequest_Filter) AsIn() (In, error) {
+	var body In
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIn overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided In
+func (t *DeleteDocumentsByFilterRequest_Filter) FromIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	t.union = b
+	return err
+}
+
+// MergeIn performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided In
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContains returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a Contains
+func (t DeleteDocumentsByFilterRequest_Filter) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided Contains
+func (t *DeleteDocumentsByFilterRequest_Filter) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided Contains
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRange returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a Range
+func (t DeleteDocumentsByFilterRequest_Filter) AsRange() (Range, error) {
+	var body Range
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRange overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided Range
+func (t *DeleteDocumentsByFilterRequest_Filter) FromRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	t.union = b
+	return err
+}
+
+// MergeRange performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided Range
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAnd returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a And
+func (t DeleteDocumentsByFilterRequest_Filter) AsAnd() (And, error) {
+	var body And
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAnd overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided And
+func (t *DeleteDocumentsByFilterRequest_Filter) FromAnd(v And) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"and"}`))
+	t.union = b
+	return err
+}
+
+// MergeAnd performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided And
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeAnd(v And) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"and"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOr returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a Or
+func (t DeleteDocumentsByFilterRequest_Filter) AsOr() (Or, error) {
+	var body Or
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOr overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided Or
+func (t *DeleteDocumentsByFilterRequest_Filter) FromOr(v Or) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"or"}`))
+	t.union = b
+	return err
+}
+
+// MergeOr performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided Or
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeOr(v Or) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"or"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNot returns the union data inside the DeleteDocumentsByFilterRequest_Filter as a Not
+func (t DeleteDocumentsByFilterRequest_Filter) AsNot() (Not, error) {
+	var body Not
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNot overwrites any union data inside the DeleteDocumentsByFilterRequest_Filter as the provided Not
+func (t *DeleteDocumentsByFilterRequest_Filter) FromNot(v Not) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"not"}`))
+	t.union = b
+	return err
+}
+
+// MergeNot performs a merge with any union data inside the DeleteDocumentsByFilterRequest_Filter, using the provided Not
+func (t *DeleteDocumentsByFilterRequest_Filter) MergeNot(v Not) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"not"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DeleteDocumentsByFilterRequest_Filter) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DeleteDocumentsByFilterRequest_Filter) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "and":
+		return t.AsAnd()
+	case "contains":
+		return t.AsContains()
+	case "equal":
+		return t.AsEqual()
+	case "in":
+		return t.AsIn()
+	case "not":
+		return t.AsNot()
+	case "or":
+		return t.AsOr()
+	case "range":
+		return t.AsRange()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DeleteDocumentsByFilterRequest_Filter) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DeleteDocumentsByFilterRequest_Filter) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsDeltaMessageContent0 returns the union data inside the DeltaMessage_Content as a DeltaMessageContent0
 func (t DeltaMessage_Content) AsDeltaMessageContent0() (DeltaMessageContent0, error) {
 	var body DeltaMessageContent0
@@ -50322,6 +52117,32 @@ func (t *Equal_Value) FromEqualValue3(v EqualValue3) error {
 
 // MergeEqualValue3 performs a merge with any union data inside the Equal_Value, using the provided EqualValue3
 func (t *Equal_Value) MergeEqualValue3(v EqualValue3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEqualValue4 returns the union data inside the Equal_Value as a EqualValue4
+func (t Equal_Value) AsEqualValue4() (EqualValue4, error) {
+	var body EqualValue4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEqualValue4 overwrites any union data inside the Equal_Value as the provided EqualValue4
+func (t *Equal_Value) FromEqualValue4(v EqualValue4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEqualValue4 performs a merge with any union data inside the Equal_Value, using the provided EqualValue4
+func (t *Equal_Value) MergeEqualValue4(v EqualValue4) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -51167,6 +52988,32 @@ func (t *In_Values_Item) FromInValues3(v InValues3) error {
 
 // MergeInValues3 performs a merge with any union data inside the In_Values_Item, using the provided InValues3
 func (t *In_Values_Item) MergeInValues3(v InValues3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInValues4 returns the union data inside the In_Values_Item as a InValues4
+func (t In_Values_Item) AsInValues4() (InValues4, error) {
+	var body InValues4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInValues4 overwrites any union data inside the In_Values_Item as the provided InValues4
+func (t *In_Values_Item) FromInValues4(v InValues4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInValues4 performs a merge with any union data inside the In_Values_Item, using the provided InValues4
+func (t *In_Values_Item) MergeInValues4(v InValues4) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -54603,6 +56450,94 @@ func (t *MessageOutputEvent_Content) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsMetadataFilterValue30 returns the union data inside the MetadataFilter_Value_3_Item as a MetadataFilterValue30
+func (t MetadataFilter_Value_3_Item) AsMetadataFilterValue30() (MetadataFilterValue30, error) {
+	var body MetadataFilterValue30
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMetadataFilterValue30 overwrites any union data inside the MetadataFilter_Value_3_Item as the provided MetadataFilterValue30
+func (t *MetadataFilter_Value_3_Item) FromMetadataFilterValue30(v MetadataFilterValue30) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMetadataFilterValue30 performs a merge with any union data inside the MetadataFilter_Value_3_Item, using the provided MetadataFilterValue30
+func (t *MetadataFilter_Value_3_Item) MergeMetadataFilterValue30(v MetadataFilterValue30) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMetadataFilterValue31 returns the union data inside the MetadataFilter_Value_3_Item as a MetadataFilterValue31
+func (t MetadataFilter_Value_3_Item) AsMetadataFilterValue31() (MetadataFilterValue31, error) {
+	var body MetadataFilterValue31
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMetadataFilterValue31 overwrites any union data inside the MetadataFilter_Value_3_Item as the provided MetadataFilterValue31
+func (t *MetadataFilter_Value_3_Item) FromMetadataFilterValue31(v MetadataFilterValue31) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMetadataFilterValue31 performs a merge with any union data inside the MetadataFilter_Value_3_Item, using the provided MetadataFilterValue31
+func (t *MetadataFilter_Value_3_Item) MergeMetadataFilterValue31(v MetadataFilterValue31) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMetadataFilterValue32 returns the union data inside the MetadataFilter_Value_3_Item as a MetadataFilterValue32
+func (t MetadataFilter_Value_3_Item) AsMetadataFilterValue32() (MetadataFilterValue32, error) {
+	var body MetadataFilterValue32
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMetadataFilterValue32 overwrites any union data inside the MetadataFilter_Value_3_Item as the provided MetadataFilterValue32
+func (t *MetadataFilter_Value_3_Item) FromMetadataFilterValue32(v MetadataFilterValue32) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMetadataFilterValue32 performs a merge with any union data inside the MetadataFilter_Value_3_Item, using the provided MetadataFilterValue32
+func (t *MetadataFilter_Value_3_Item) MergeMetadataFilterValue32(v MetadataFilterValue32) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MetadataFilter_Value_3_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *MetadataFilter_Value_3_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsMetadataFilterValue0 returns the union data inside the MetadataFilter_Value as a MetadataFilterValue0
 func (t MetadataFilter_Value) AsMetadataFilterValue0() (MetadataFilterValue0, error) {
 	var body MetadataFilterValue0
@@ -54671,6 +56606,32 @@ func (t *MetadataFilter_Value) FromMetadataFilterValue2(v MetadataFilterValue2) 
 
 // MergeMetadataFilterValue2 performs a merge with any union data inside the MetadataFilter_Value, using the provided MetadataFilterValue2
 func (t *MetadataFilter_Value) MergeMetadataFilterValue2(v MetadataFilterValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMetadataFilterValue3 returns the union data inside the MetadataFilter_Value as a MetadataFilterValue3
+func (t MetadataFilter_Value) AsMetadataFilterValue3() (MetadataFilterValue3, error) {
+	var body MetadataFilterValue3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMetadataFilterValue3 overwrites any union data inside the MetadataFilter_Value as the provided MetadataFilterValue3
+func (t *MetadataFilter_Value) FromMetadataFilterValue3(v MetadataFilterValue3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMetadataFilterValue3 performs a merge with any union data inside the MetadataFilter_Value, using the provided MetadataFilterValue3
+func (t *MetadataFilter_Value) MergeMetadataFilterValue3(v MetadataFilterValue3) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -55135,6 +57096,142 @@ func (t *ModerationRequest_Input) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsEqual returns the union data inside the Not_Match as a Equal
+func (t Not_Match) AsEqual() (Equal, error) {
+	var body Equal
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEqual overwrites any union data inside the Not_Match as the provided Equal
+func (t *Not_Match) FromEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	t.union = b
+	return err
+}
+
+// MergeEqual performs a merge with any union data inside the Not_Match, using the provided Equal
+func (t *Not_Match) MergeEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIn returns the union data inside the Not_Match as a In
+func (t Not_Match) AsIn() (In, error) {
+	var body In
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIn overwrites any union data inside the Not_Match as the provided In
+func (t *Not_Match) FromIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	t.union = b
+	return err
+}
+
+// MergeIn performs a merge with any union data inside the Not_Match, using the provided In
+func (t *Not_Match) MergeIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContains returns the union data inside the Not_Match as a Contains
+func (t Not_Match) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the Not_Match as the provided Contains
+func (t *Not_Match) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the Not_Match, using the provided Contains
+func (t *Not_Match) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRange returns the union data inside the Not_Match as a Range
+func (t Not_Match) AsRange() (Range, error) {
+	var body Range
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRange overwrites any union data inside the Not_Match as the provided Range
+func (t *Not_Match) FromRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	t.union = b
+	return err
+}
+
+// MergeRange performs a merge with any union data inside the Not_Match, using the provided Range
+func (t *Not_Match) MergeRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsAnd returns the union data inside the Not_Match as a And
 func (t Not_Match) AsAnd() (And, error) {
 	var body And
@@ -55228,142 +57325,6 @@ func (t *Not_Match) MergeNot(v Not) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"not"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsContains returns the union data inside the Not_Match as a Contains
-func (t Not_Match) AsContains() (Contains, error) {
-	var body Contains
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromContains overwrites any union data inside the Not_Match as the provided Contains
-func (t *Not_Match) FromContains(v Contains) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
-	t.union = b
-	return err
-}
-
-// MergeContains performs a merge with any union data inside the Not_Match, using the provided Contains
-func (t *Not_Match) MergeContains(v Contains) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsEqual returns the union data inside the Not_Match as a Equal
-func (t Not_Match) AsEqual() (Equal, error) {
-	var body Equal
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEqual overwrites any union data inside the Not_Match as the provided Equal
-func (t *Not_Match) FromEqual(v Equal) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
-	t.union = b
-	return err
-}
-
-// MergeEqual performs a merge with any union data inside the Not_Match, using the provided Equal
-func (t *Not_Match) MergeEqual(v Equal) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRange returns the union data inside the Not_Match as a Range
-func (t Not_Match) AsRange() (Range, error) {
-	var body Range
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRange overwrites any union data inside the Not_Match as the provided Range
-func (t *Not_Match) FromRange(v Range) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
-	t.union = b
-	return err
-}
-
-// MergeRange performs a merge with any union data inside the Not_Match, using the provided Range
-func (t *Not_Match) MergeRange(v Range) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsIn returns the union data inside the Not_Match as a In
-func (t Not_Match) AsIn() (In, error) {
-	var body In
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromIn overwrites any union data inside the Not_Match as the provided In
-func (t *Not_Match) FromIn(v In) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
-	t.union = b
-	return err
-}
-
-// MergeIn performs a merge with any union data inside the Not_Match, using the provided In
-func (t *Not_Match) MergeIn(v In) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
 	if err != nil {
 		return err
 	}
@@ -56265,6 +58226,142 @@ func (t *OpenApiSpecSource) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsEqual returns the union data inside the Or_Matches_Item as a Equal
+func (t Or_Matches_Item) AsEqual() (Equal, error) {
+	var body Equal
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEqual overwrites any union data inside the Or_Matches_Item as the provided Equal
+func (t *Or_Matches_Item) FromEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	t.union = b
+	return err
+}
+
+// MergeEqual performs a merge with any union data inside the Or_Matches_Item, using the provided Equal
+func (t *Or_Matches_Item) MergeEqual(v Equal) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIn returns the union data inside the Or_Matches_Item as a In
+func (t Or_Matches_Item) AsIn() (In, error) {
+	var body In
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIn overwrites any union data inside the Or_Matches_Item as the provided In
+func (t *Or_Matches_Item) FromIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	t.union = b
+	return err
+}
+
+// MergeIn performs a merge with any union data inside the Or_Matches_Item, using the provided In
+func (t *Or_Matches_Item) MergeIn(v In) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContains returns the union data inside the Or_Matches_Item as a Contains
+func (t Or_Matches_Item) AsContains() (Contains, error) {
+	var body Contains
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContains overwrites any union data inside the Or_Matches_Item as the provided Contains
+func (t *Or_Matches_Item) FromContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	t.union = b
+	return err
+}
+
+// MergeContains performs a merge with any union data inside the Or_Matches_Item, using the provided Contains
+func (t *Or_Matches_Item) MergeContains(v Contains) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRange returns the union data inside the Or_Matches_Item as a Range
+func (t Or_Matches_Item) AsRange() (Range, error) {
+	var body Range
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRange overwrites any union data inside the Or_Matches_Item as the provided Range
+func (t *Or_Matches_Item) FromRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	t.union = b
+	return err
+}
+
+// MergeRange performs a merge with any union data inside the Or_Matches_Item, using the provided Range
+func (t *Or_Matches_Item) MergeRange(v Range) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsAnd returns the union data inside the Or_Matches_Item as a And
 func (t Or_Matches_Item) AsAnd() (And, error) {
 	var body And
@@ -56358,142 +58455,6 @@ func (t *Or_Matches_Item) MergeNot(v Not) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"not"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsContains returns the union data inside the Or_Matches_Item as a Contains
-func (t Or_Matches_Item) AsContains() (Contains, error) {
-	var body Contains
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromContains overwrites any union data inside the Or_Matches_Item as the provided Contains
-func (t *Or_Matches_Item) FromContains(v Contains) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
-	t.union = b
-	return err
-}
-
-// MergeContains performs a merge with any union data inside the Or_Matches_Item, using the provided Contains
-func (t *Or_Matches_Item) MergeContains(v Contains) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"contains"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsEqual returns the union data inside the Or_Matches_Item as a Equal
-func (t Or_Matches_Item) AsEqual() (Equal, error) {
-	var body Equal
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEqual overwrites any union data inside the Or_Matches_Item as the provided Equal
-func (t *Or_Matches_Item) FromEqual(v Equal) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
-	t.union = b
-	return err
-}
-
-// MergeEqual performs a merge with any union data inside the Or_Matches_Item, using the provided Equal
-func (t *Or_Matches_Item) MergeEqual(v Equal) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"equal"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRange returns the union data inside the Or_Matches_Item as a Range
-func (t Or_Matches_Item) AsRange() (Range, error) {
-	var body Range
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRange overwrites any union data inside the Or_Matches_Item as the provided Range
-func (t *Or_Matches_Item) FromRange(v Range) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
-	t.union = b
-	return err
-}
-
-// MergeRange performs a merge with any union data inside the Or_Matches_Item, using the provided Range
-func (t *Or_Matches_Item) MergeRange(v Range) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"range"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsIn returns the union data inside the Or_Matches_Item as a In
-func (t Or_Matches_Item) AsIn() (In, error) {
-	var body In
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromIn overwrites any union data inside the Or_Matches_Item as the provided In
-func (t *Or_Matches_Item) FromIn(v In) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
-	t.union = b
-	return err
-}
-
-// MergeIn performs a merge with any union data inside the Or_Matches_Item, using the provided In
-func (t *Or_Matches_Item) MergeIn(v In) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"in"}`))
 	if err != nil {
 		return err
 	}
@@ -57295,68 +59256,6 @@ func (t PipelineConfigSampling) MarshalJSON() ([]byte, error) {
 }
 
 func (t *PipelineConfigSampling) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsPriceDataPrice0 returns the union data inside the PriceData_Price as a PriceDataPrice0
-func (t PriceData_Price) AsPriceDataPrice0() (PriceDataPrice0, error) {
-	var body PriceDataPrice0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPriceDataPrice0 overwrites any union data inside the PriceData_Price as the provided PriceDataPrice0
-func (t *PriceData_Price) FromPriceDataPrice0(v PriceDataPrice0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePriceDataPrice0 performs a merge with any union data inside the PriceData_Price, using the provided PriceDataPrice0
-func (t *PriceData_Price) MergePriceDataPrice0(v PriceDataPrice0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPriceDataPrice1 returns the union data inside the PriceData_Price as a PriceDataPrice1
-func (t PriceData_Price) AsPriceDataPrice1() (PriceDataPrice1, error) {
-	var body PriceDataPrice1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPriceDataPrice1 overwrites any union data inside the PriceData_Price as the provided PriceDataPrice1
-func (t *PriceData_Price) FromPriceDataPrice1(v PriceDataPrice1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePriceDataPrice1 performs a merge with any union data inside the PriceData_Price, using the provided PriceDataPrice1
-func (t *PriceData_Price) MergePriceDataPrice1(v PriceDataPrice1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t PriceData_Price) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *PriceData_Price) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -60248,6 +62147,32 @@ func (t *ScoreFilter_Value) MergeScoreFilterValue1(v ScoreFilterValue1) error {
 	return err
 }
 
+// AsScoreFilterValue2 returns the union data inside the ScoreFilter_Value as a ScoreFilterValue2
+func (t ScoreFilter_Value) AsScoreFilterValue2() (ScoreFilterValue2, error) {
+	var body ScoreFilterValue2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreFilterValue2 overwrites any union data inside the ScoreFilter_Value as the provided ScoreFilterValue2
+func (t *ScoreFilter_Value) FromScoreFilterValue2(v ScoreFilterValue2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreFilterValue2 performs a merge with any union data inside the ScoreFilter_Value, using the provided ScoreFilterValue2
+func (t *ScoreFilter_Value) MergeScoreFilterValue2(v ScoreFilterValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t ScoreFilter_Value) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -61471,6 +63396,94 @@ func (t *SystemMessageContentChunks) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsSystemParamFilterValue30 returns the union data inside the SystemParamFilter_Value_3_Item as a SystemParamFilterValue30
+func (t SystemParamFilter_Value_3_Item) AsSystemParamFilterValue30() (SystemParamFilterValue30, error) {
+	var body SystemParamFilterValue30
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSystemParamFilterValue30 overwrites any union data inside the SystemParamFilter_Value_3_Item as the provided SystemParamFilterValue30
+func (t *SystemParamFilter_Value_3_Item) FromSystemParamFilterValue30(v SystemParamFilterValue30) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSystemParamFilterValue30 performs a merge with any union data inside the SystemParamFilter_Value_3_Item, using the provided SystemParamFilterValue30
+func (t *SystemParamFilter_Value_3_Item) MergeSystemParamFilterValue30(v SystemParamFilterValue30) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSystemParamFilterValue31 returns the union data inside the SystemParamFilter_Value_3_Item as a SystemParamFilterValue31
+func (t SystemParamFilter_Value_3_Item) AsSystemParamFilterValue31() (SystemParamFilterValue31, error) {
+	var body SystemParamFilterValue31
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSystemParamFilterValue31 overwrites any union data inside the SystemParamFilter_Value_3_Item as the provided SystemParamFilterValue31
+func (t *SystemParamFilter_Value_3_Item) FromSystemParamFilterValue31(v SystemParamFilterValue31) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSystemParamFilterValue31 performs a merge with any union data inside the SystemParamFilter_Value_3_Item, using the provided SystemParamFilterValue31
+func (t *SystemParamFilter_Value_3_Item) MergeSystemParamFilterValue31(v SystemParamFilterValue31) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSystemParamFilterValue32 returns the union data inside the SystemParamFilter_Value_3_Item as a SystemParamFilterValue32
+func (t SystemParamFilter_Value_3_Item) AsSystemParamFilterValue32() (SystemParamFilterValue32, error) {
+	var body SystemParamFilterValue32
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSystemParamFilterValue32 overwrites any union data inside the SystemParamFilter_Value_3_Item as the provided SystemParamFilterValue32
+func (t *SystemParamFilter_Value_3_Item) FromSystemParamFilterValue32(v SystemParamFilterValue32) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSystemParamFilterValue32 performs a merge with any union data inside the SystemParamFilter_Value_3_Item, using the provided SystemParamFilterValue32
+func (t *SystemParamFilter_Value_3_Item) MergeSystemParamFilterValue32(v SystemParamFilterValue32) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t SystemParamFilter_Value_3_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *SystemParamFilter_Value_3_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSystemParamFilterValue0 returns the union data inside the SystemParamFilter_Value as a SystemParamFilterValue0
 func (t SystemParamFilter_Value) AsSystemParamFilterValue0() (SystemParamFilterValue0, error) {
 	var body SystemParamFilterValue0
@@ -61539,6 +63552,32 @@ func (t *SystemParamFilter_Value) FromSystemParamFilterValue2(v SystemParamFilte
 
 // MergeSystemParamFilterValue2 performs a merge with any union data inside the SystemParamFilter_Value, using the provided SystemParamFilterValue2
 func (t *SystemParamFilter_Value) MergeSystemParamFilterValue2(v SystemParamFilterValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSystemParamFilterValue3 returns the union data inside the SystemParamFilter_Value as a SystemParamFilterValue3
+func (t SystemParamFilter_Value) AsSystemParamFilterValue3() (SystemParamFilterValue3, error) {
+	var body SystemParamFilterValue3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSystemParamFilterValue3 overwrites any union data inside the SystemParamFilter_Value as the provided SystemParamFilterValue3
+func (t *SystemParamFilter_Value) FromSystemParamFilterValue3(v SystemParamFilterValue3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSystemParamFilterValue3 performs a merge with any union data inside the SystemParamFilter_Value, using the provided SystemParamFilterValue3
+func (t *SystemParamFilter_Value) MergeSystemParamFilterValue3(v SystemParamFilterValue3) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -62647,6 +64686,40 @@ func (t *TranscriptionStreamEvents_Data) MergeTranscriptionStreamDone(v Transcri
 	return err
 }
 
+// AsTranscriptionStreamFlushDone returns the union data inside the TranscriptionStreamEvents_Data as a TranscriptionStreamFlushDone
+func (t TranscriptionStreamEvents_Data) AsTranscriptionStreamFlushDone() (TranscriptionStreamFlushDone, error) {
+	var body TranscriptionStreamFlushDone
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTranscriptionStreamFlushDone overwrites any union data inside the TranscriptionStreamEvents_Data as the provided TranscriptionStreamFlushDone
+func (t *TranscriptionStreamEvents_Data) FromTranscriptionStreamFlushDone(v TranscriptionStreamFlushDone) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"transcription.flush_done"}`))
+	t.union = b
+	return err
+}
+
+// MergeTranscriptionStreamFlushDone performs a merge with any union data inside the TranscriptionStreamEvents_Data, using the provided TranscriptionStreamFlushDone
+func (t *TranscriptionStreamEvents_Data) MergeTranscriptionStreamFlushDone(v TranscriptionStreamFlushDone) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"transcription.flush_done"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTurnDetectionStartEvent returns the union data inside the TranscriptionStreamEvents_Data as a TurnDetectionStartEvent
 func (t TranscriptionStreamEvents_Data) AsTurnDetectionStartEvent() (TurnDetectionStartEvent, error) {
 	var body TurnDetectionStartEvent
@@ -62799,6 +64872,8 @@ func (t TranscriptionStreamEvents_Data) ValueByDiscriminator() (interface{}, err
 	switch discriminator {
 	case "transcription.done":
 		return t.AsTranscriptionStreamDone()
+	case "transcription.flush_done":
+		return t.AsTranscriptionStreamFlushDone()
 	case "transcription.language":
 		return t.AsTranscriptionStreamLanguage()
 	case "transcription.segment":
@@ -62896,6 +64971,40 @@ func (t *TransferTarget_Destination) MergeSipDestination(v SipDestination) error
 	return err
 }
 
+// AsAmazonConnectDestination returns the union data inside the TransferTarget_Destination as a AmazonConnectDestination
+func (t TransferTarget_Destination) AsAmazonConnectDestination() (AmazonConnectDestination, error) {
+	var body AmazonConnectDestination
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAmazonConnectDestination overwrites any union data inside the TransferTarget_Destination as the provided AmazonConnectDestination
+func (t *TransferTarget_Destination) FromAmazonConnectDestination(v AmazonConnectDestination) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"amazon_connect"}`))
+	t.union = b
+	return err
+}
+
+// MergeAmazonConnectDestination performs a merge with any union data inside the TransferTarget_Destination, using the provided AmazonConnectDestination
+func (t *TransferTarget_Destination) MergeAmazonConnectDestination(v AmazonConnectDestination) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"amazon_connect"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t TransferTarget_Destination) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -62910,6 +65019,8 @@ func (t TransferTarget_Destination) ValueByDiscriminator() (interface{}, error) 
 		return nil, err
 	}
 	switch discriminator {
+	case "amazon_connect":
+		return t.AsAmazonConnectDestination()
 	case "phone":
 		return t.AsPhoneDestination()
 	case "sip":
@@ -63927,6 +66038,130 @@ func (t *ValidationError_Loc_Item) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsValueOutOfRangeResponseMax0 returns the union data inside the ValueOutOfRangeResponse_Max as a ValueOutOfRangeResponseMax0
+func (t ValueOutOfRangeResponse_Max) AsValueOutOfRangeResponseMax0() (ValueOutOfRangeResponseMax0, error) {
+	var body ValueOutOfRangeResponseMax0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValueOutOfRangeResponseMax0 overwrites any union data inside the ValueOutOfRangeResponse_Max as the provided ValueOutOfRangeResponseMax0
+func (t *ValueOutOfRangeResponse_Max) FromValueOutOfRangeResponseMax0(v ValueOutOfRangeResponseMax0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValueOutOfRangeResponseMax0 performs a merge with any union data inside the ValueOutOfRangeResponse_Max, using the provided ValueOutOfRangeResponseMax0
+func (t *ValueOutOfRangeResponse_Max) MergeValueOutOfRangeResponseMax0(v ValueOutOfRangeResponseMax0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsValueOutOfRangeResponseMax1 returns the union data inside the ValueOutOfRangeResponse_Max as a ValueOutOfRangeResponseMax1
+func (t ValueOutOfRangeResponse_Max) AsValueOutOfRangeResponseMax1() (ValueOutOfRangeResponseMax1, error) {
+	var body ValueOutOfRangeResponseMax1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValueOutOfRangeResponseMax1 overwrites any union data inside the ValueOutOfRangeResponse_Max as the provided ValueOutOfRangeResponseMax1
+func (t *ValueOutOfRangeResponse_Max) FromValueOutOfRangeResponseMax1(v ValueOutOfRangeResponseMax1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValueOutOfRangeResponseMax1 performs a merge with any union data inside the ValueOutOfRangeResponse_Max, using the provided ValueOutOfRangeResponseMax1
+func (t *ValueOutOfRangeResponse_Max) MergeValueOutOfRangeResponseMax1(v ValueOutOfRangeResponseMax1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ValueOutOfRangeResponse_Max) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ValueOutOfRangeResponse_Max) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValueOutOfRangeResponseMin0 returns the union data inside the ValueOutOfRangeResponse_Min as a ValueOutOfRangeResponseMin0
+func (t ValueOutOfRangeResponse_Min) AsValueOutOfRangeResponseMin0() (ValueOutOfRangeResponseMin0, error) {
+	var body ValueOutOfRangeResponseMin0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValueOutOfRangeResponseMin0 overwrites any union data inside the ValueOutOfRangeResponse_Min as the provided ValueOutOfRangeResponseMin0
+func (t *ValueOutOfRangeResponse_Min) FromValueOutOfRangeResponseMin0(v ValueOutOfRangeResponseMin0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValueOutOfRangeResponseMin0 performs a merge with any union data inside the ValueOutOfRangeResponse_Min, using the provided ValueOutOfRangeResponseMin0
+func (t *ValueOutOfRangeResponse_Min) MergeValueOutOfRangeResponseMin0(v ValueOutOfRangeResponseMin0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsValueOutOfRangeResponseMin1 returns the union data inside the ValueOutOfRangeResponse_Min as a ValueOutOfRangeResponseMin1
+func (t ValueOutOfRangeResponse_Min) AsValueOutOfRangeResponseMin1() (ValueOutOfRangeResponseMin1, error) {
+	var body ValueOutOfRangeResponseMin1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValueOutOfRangeResponseMin1 overwrites any union data inside the ValueOutOfRangeResponse_Min as the provided ValueOutOfRangeResponseMin1
+func (t *ValueOutOfRangeResponse_Min) FromValueOutOfRangeResponseMin1(v ValueOutOfRangeResponseMin1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValueOutOfRangeResponseMin1 performs a merge with any union data inside the ValueOutOfRangeResponse_Min, using the provided ValueOutOfRangeResponseMin1
+func (t *ValueOutOfRangeResponse_Min) MergeValueOutOfRangeResponseMin1(v ValueOutOfRangeResponseMin1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ValueOutOfRangeResponse_Min) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ValueOutOfRangeResponse_Min) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsWhoamiUserPrincipal returns the union data inside the WhoamiResponse_Principal as a WhoamiUserPrincipal
 func (t WhoamiResponse_Principal) AsWhoamiUserPrincipal() (WhoamiUserPrincipal, error) {
 	var body WhoamiUserPrincipal
@@ -64699,6 +66934,205 @@ func (t *ConnectorUpdateV1JSONBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsHTTPValidationError returns the union data inside the CreateIndexV1ContextSearchIndexesPost422JSONResponseBody as a HTTPValidationError
+func (t CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) AsHTTPValidationError() (HTTPValidationError, error) {
+	var body HTTPValidationError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHTTPValidationError overwrites any union data inside the CreateIndexV1ContextSearchIndexesPost422JSONResponseBody as the provided HTTPValidationError
+func (t *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) FromHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHTTPValidationError performs a merge with any union data inside the CreateIndexV1ContextSearchIndexesPost422JSONResponseBody, using the provided HTTPValidationError
+func (t *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) MergeHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIndexRefusedResponse returns the union data inside the CreateIndexV1ContextSearchIndexesPost422JSONResponseBody as a IndexRefusedResponse
+func (t CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) AsIndexRefusedResponse() (IndexRefusedResponse, error) {
+	var body IndexRefusedResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIndexRefusedResponse overwrites any union data inside the CreateIndexV1ContextSearchIndexesPost422JSONResponseBody as the provided IndexRefusedResponse
+func (t *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) FromIndexRefusedResponse(v IndexRefusedResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIndexRefusedResponse performs a merge with any union data inside the CreateIndexV1ContextSearchIndexesPost422JSONResponseBody, using the provided IndexRefusedResponse
+func (t *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) MergeIndexRefusedResponse(v IndexRefusedResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMissingFieldResponse returns the union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item as a MissingFieldResponse
+func (t DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) AsMissingFieldResponse() (MissingFieldResponse, error) {
+	var body MissingFieldResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMissingFieldResponse overwrites any union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item as the provided MissingFieldResponse
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) FromMissingFieldResponse(v MissingFieldResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"missing_field"}`))
+	t.union = b
+	return err
+}
+
+// MergeMissingFieldResponse performs a merge with any union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item, using the provided MissingFieldResponse
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) MergeMissingFieldResponse(v MissingFieldResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"missing_field"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIncorrectFieldTypeResponse returns the union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item as a IncorrectFieldTypeResponse
+func (t DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) AsIncorrectFieldTypeResponse() (IncorrectFieldTypeResponse, error) {
+	var body IncorrectFieldTypeResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIncorrectFieldTypeResponse overwrites any union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item as the provided IncorrectFieldTypeResponse
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) FromIncorrectFieldTypeResponse(v IncorrectFieldTypeResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"incorrect_field_type"}`))
+	t.union = b
+	return err
+}
+
+// MergeIncorrectFieldTypeResponse performs a merge with any union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item, using the provided IncorrectFieldTypeResponse
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) MergeIncorrectFieldTypeResponse(v IncorrectFieldTypeResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"incorrect_field_type"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEmptyFilterGroupResponse returns the union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item as a EmptyFilterGroupResponse
+func (t DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) AsEmptyFilterGroupResponse() (EmptyFilterGroupResponse, error) {
+	var body EmptyFilterGroupResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEmptyFilterGroupResponse overwrites any union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item as the provided EmptyFilterGroupResponse
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) FromEmptyFilterGroupResponse(v EmptyFilterGroupResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"empty_filter_group"}`))
+	t.union = b
+	return err
+}
+
+// MergeEmptyFilterGroupResponse performs a merge with any union data inside the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item, using the provided EmptyFilterGroupResponse
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) MergeEmptyFilterGroupResponse(v EmptyFilterGroupResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"empty_filter_group"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "empty_filter_group":
+		return t.AsEmptyFilterGroupResponse()
+	case "incorrect_field_type":
+		return t.AsIncorrectFieldTypeResponse()
+	case "missing_field":
+		return t.AsMissingFieldResponse()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsDocumentNotFoundResponse returns the union data inside the UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody as a DocumentNotFoundResponse
 func (t UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch404JSONResponseBody) AsDocumentNotFoundResponse() (DocumentNotFoundResponse, error) {
 	var body DocumentNotFoundResponse
@@ -64897,6 +67331,40 @@ func (t *SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody
 	return err
 }
 
+// AsZeroEmbeddingResponse returns the union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item as a ZeroEmbeddingResponse
+func (t SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) AsZeroEmbeddingResponse() (ZeroEmbeddingResponse, error) {
+	var body ZeroEmbeddingResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromZeroEmbeddingResponse overwrites any union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item as the provided ZeroEmbeddingResponse
+func (t *SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) FromZeroEmbeddingResponse(v ZeroEmbeddingResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"zero_embedding"}`))
+	t.union = b
+	return err
+}
+
+// MergeZeroEmbeddingResponse performs a merge with any union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item, using the provided ZeroEmbeddingResponse
+func (t *SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) MergeZeroEmbeddingResponse(v ZeroEmbeddingResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"zero_embedding"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsMaxCandidatesTooSmallResponse returns the union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item as a MaxCandidatesTooSmallResponse
 func (t SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) AsMaxCandidatesTooSmallResponse() (MaxCandidatesTooSmallResponse, error) {
 	var body MaxCandidatesTooSmallResponse
@@ -64965,6 +67433,40 @@ func (t *SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody
 	return err
 }
 
+// AsValueOutOfRangeResponse returns the union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item as a ValueOutOfRangeResponse
+func (t SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) AsValueOutOfRangeResponse() (ValueOutOfRangeResponse, error) {
+	var body ValueOutOfRangeResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValueOutOfRangeResponse overwrites any union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item as the provided ValueOutOfRangeResponse
+func (t *SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) FromValueOutOfRangeResponse(v ValueOutOfRangeResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"value_out_of_range"}`))
+	t.union = b
+	return err
+}
+
+// MergeValueOutOfRangeResponse performs a merge with any union data inside the SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item, using the provided ValueOutOfRangeResponse
+func (t *SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) MergeValueOutOfRangeResponse(v ValueOutOfRangeResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"value_out_of_range"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_Item) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -64991,6 +67493,10 @@ func (t SearchIndexV1ContextSearchIndexesIndexNameSearchPost400JSONResponseBody_
 		return t.AsMissingFieldResponse()
 	case "top_k_too_large":
 		return t.AsTopKTooLargeResponse()
+	case "value_out_of_range":
+		return t.AsValueOutOfRangeResponse()
+	case "zero_embedding":
+		return t.AsZeroEmbeddingResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -65701,8 +68207,27 @@ type ClientInterface interface {
 	//
 	// List audit log entries for the Organization.
 	//
+	// **Deprecated.** Use `GET /v2/admin/audit-logs`, which pages with a cursor. Paging this route with
+	// `before` or `after` skips or repeats entries that share a creation time.
+	//
+	// Answers 500 with error code 16003 when the query exceeds its time limit; narrow the filters and retry.
+	//
 	// Corresponds with GET /v1/admin/audit-logs (the `UsersApiAdminAuditLogsGetAuditLogs` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminAuditLogsGetAuditLogs(ctx context.Context, params *UsersApiAdminAuditLogsGetAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminListSeatBudgets List Seat Budgets
+	//
+	// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
+	// cap and when it resets, largest use first.
+	//
+	// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
+	// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
+	// enforces each seat's month, the list is empty and the amounts are null.
+	//
+	// Corresponds with GET /v1/admin/budget/seats (the `AdminListSeatBudgets` operationId).
+	AdminListSeatBudgets(ctx context.Context, params *AdminListSeatBudgetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsersApiAdminRateLimitsGetRateLimits Get Rate Limits
 	//
@@ -65758,15 +68283,21 @@ type ClientInterface interface {
 	//
 	// Get the organization's monthly cap on what it is billed beyond its included usage, with this month's usage.
 	//
+	// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+	//
 	// The spending limits on all usage (organization, workspace, user group, user, API key) are at
 	// `/v1/admin/spending-limits`.
 	//
 	// Corresponds with GET /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsGetSpendLimits` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminSpendLimitsGetSpendLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsersApiAdminSpendLimitsUpdateSpendLimitsWithBody Update Spend Limits
 	//
 	// Set or remove the organization's monthly cap on what it is billed beyond its included usage.
+	//
+	// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
 	//
 	// The spending limits on all usage (organization, workspace, user group, user, API key) are at
 	// `/v1/admin/spending-limits`.
@@ -65774,11 +68305,15 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminSpendLimitsUpdateSpendLimitsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsersApiAdminSpendLimitsUpdateSpendLimits Update Spend Limits
 	//
 	// Set or remove the organization's monthly cap on what it is billed beyond its included usage.
+	//
+	// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
 	//
 	// The spending limits on all usage (organization, workspace, user group, user, API key) are at
 	// `/v1/admin/spending-limits`.
@@ -65786,14 +68321,49 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminSpendLimitsUpdateSpendLimits(ctx context.Context, body UsersApiAdminSpendLimitsUpdateSpendLimitsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminGetSpendingCap Get Admin Spending Cap
+	//
+	// Get the organization's spending cap, the monthly cap on what it is billed beyond its included usage, with
+	// this month's billed usage.
+	//
+	// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+	//
+	// Corresponds with GET /v1/admin/spending-cap (the `AdminGetSpendingCap` operationId).
+	AdminGetSpendingCap(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminUpdateSpendingCapWithBody Update Admin Spending Cap
+	//
+	// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+	//
+	// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+	AdminUpdateSpendingCapWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminUpdateSpendingCap Update Admin Spending Cap
+	//
+	// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+	//
+	// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+	AdminUpdateSpendingCap(ctx context.Context, body AdminUpdateSpendingCapJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdminListSpendingLimits List Spending Limits
 	//
-	// List the organization's spending limits, each with its usage in the current window.
+	// List the organization's spending limits. Each one's spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
+	// Exemptions are listed at `/v1/admin/spending-limits/exemptions`.
 	//
 	// These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-	// included usage is a different limit: `/v1/admin/spend-limit`.
+	// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
 	//
 	// Corresponds with GET /v1/admin/spending-limits (the `AdminListSpendingLimits` operationId).
 	AdminListSpendingLimits(ctx context.Context, params *AdminListSpendingLimitsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -65803,7 +68373,10 @@ type ClientInterface interface {
 	// Create a spending limit. A 409 names the limit the subject already has on that product and window.
 	//
 	// These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-	// included usage is a different limit: `/v1/admin/spend-limit`.
+	// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+	//
+	// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+	// in place of `target`, but deprecated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -65815,7 +68388,10 @@ type ClientInterface interface {
 	// Create a spending limit. A 409 names the limit the subject already has on that product and window.
 	//
 	// These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-	// included usage is a different limit: `/v1/admin/spend-limit`.
+	// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+	//
+	// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+	// in place of `target`, but deprecated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -65829,16 +68405,62 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/admin/spending-limits/applied (the `AdminGetAppliedSpendingLimits` operationId).
 	AdminGetAppliedSpendingLimits(ctx context.Context, params *AdminGetAppliedSpendingLimitsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AdminListSpendingLimitExemptions List Spending Limit Exemptions
+	//
+	// List the organization's exemptions: the users, API keys and user groups' members freed from the defaults.
+	//
+	// Corresponds with GET /v1/admin/spending-limits/exemptions (the `AdminListSpendingLimitExemptions` operationId).
+	AdminListSpendingLimitExemptions(ctx context.Context, params *AdminListSpendingLimitExemptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminCreateSpendingLimitExemptionWithBody Create Spending Limit Exemption
+	//
+	// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+	//
+	// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+	// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+	AdminCreateSpendingLimitExemptionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminCreateSpendingLimitExemption Create Spending Limit Exemption
+	//
+	// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+	//
+	// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+	// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+	AdminCreateSpendingLimitExemption(ctx context.Context, body AdminCreateSpendingLimitExemptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminDeleteSpendingLimitExemption Delete Spending Limit Exemption
+	//
+	// Delete an exemption: the subject is held by the defaults again. One Mistral set (`locked`) can't be deleted:
+	// 403 with `error_code` 40040.
+	//
+	// Corresponds with DELETE /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminDeleteSpendingLimitExemption` operationId).
+	AdminDeleteSpendingLimitExemption(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminGetSpendingLimitExemption Get Spending Limit Exemption
+	//
+	// Get an exemption.
+	//
+	// Corresponds with GET /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminGetSpendingLimitExemption` operationId).
+	AdminGetSpendingLimitExemption(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AdminDeleteSpendingLimit Delete Spending Limit
 	//
-	// Delete a spending limit.
+	// Delete a spending limit. A limit Mistral set (`locked`) can't be deleted: 403 with `error_code` 40040.
 	//
 	// Corresponds with DELETE /v1/admin/spending-limits/{limit_id} (the `AdminDeleteSpendingLimit` operationId).
 	AdminDeleteSpendingLimit(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdminGetSpendingLimit Get Spending Limit
 	//
-	// Get a spending limit with its usage in the current window.
+	// Get a spending limit. Its spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
 	//
 	// Corresponds with GET /v1/admin/spending-limits/{limit_id} (the `AdminGetSpendingLimit` operationId).
 	AdminGetSpendingLimit(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -65846,6 +68468,8 @@ type ClientInterface interface {
 	// AdminUpdateSpendingLimitWithBody Update Spending Limit
 	//
 	// Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
+	//
+	// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -65855,6 +68479,8 @@ type ClientInterface interface {
 	// AdminUpdateSpendingLimit Update Spending Limit
 	//
 	// Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
+	//
+	// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -65867,6 +68493,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/admin/spending-limits/{limit_id}/api-keys (the `AdminGetSpendingLimitApiKeys` operationId).
 	AdminGetSpendingLimitApiKeys(ctx context.Context, limitId string, params *AdminGetSpendingLimitApiKeysParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminGetSpendingLimitSpend Get Spending Limit Spend
+	//
+	// Get a spending limit's spend in its current window, and when the window resets.
+	//
+	// For the default every user or API key gets, and a group's allowance for each member, each user or key is counted
+	// on their own: `/users` and `/api-keys` list their spend.
+	//
+	// Corresponds with GET /v1/admin/spending-limits/{limit_id}/spend (the `AdminGetSpendingLimitSpend` operationId).
+	AdminGetSpendingLimitSpend(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdminGetSpendingLimitUsers Get Spending Limit Users
 	//
@@ -66115,6 +68751,35 @@ type ClientInterface interface {
 	//
 	// List Organization members and pending invitations.
 	//
+	// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
+	// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
+	// `include_inactive` on every request.
+	//
+	// **Guarantees with a cursor.**
+	// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
+	//   unique and never change, so the order is the same on every request.
+	// - Each membership and each pending invitation is returned at most once, even if members are
+	//   added, removed or deactivated while you page.
+	// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
+	//   is not returned.
+	// - A member removed and added back during the walk gets a new membership, so it can appear again
+	//   under the same `uuid`. Key your export on `uuid` and ignore repeats.
+	// - A member or invitation created during the collection is returned if you reach the end of the
+	//   list after it was created.
+	// - `total` is not computed (`null`), so it cannot change between pages.
+	// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
+	//   exhausted, later pages return it empty while the other continues.
+	// - A page can contain fewer than `page_size` members without being the last one: only a `null`
+	//   `next_cursor` marks the end.
+	//
+	// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
+	// returns `total`, but it will be removed in a future version. Page windows shift when the
+	// organization changes between requests, so use the cursor to read a complete list. The
+	// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
+	// the cursor at any point.
+	//
+	// An invalid `cursor` returns a 400.
+	//
 	// Corresponds with GET /v1/admin/users (the `UsersApiAdminUsersGetUsers` operationId).
 	UsersApiAdminUsersGetUsers(ctx context.Context, params *UsersApiAdminUsersGetUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -66167,6 +68832,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /v1/admin/users-invite/{invite_uuid} (the `UsersApiAdminUsersDeleteInvite` operationId).
 	UsersApiAdminUsersDeleteInvite(ctx context.Context, inviteUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsersApiAdminUsersCreateUserWithBody Create User
+	//
+	// Create one Organization member and return it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+	UsersApiAdminUsersCreateUserWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsersApiAdminUsersCreateUser Create User
+	//
+	// Create one Organization member and return it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+	UsersApiAdminUsersCreateUser(ctx context.Context, body UsersApiAdminUsersCreateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsersApiAdminUsersDeleteUser Delete User
 	//
@@ -66732,12 +69415,24 @@ type ClientInterface interface {
 
 	// BillingApiPublicGetBudget Get Budget
 	//
-	// Return the organization's API and Vibe budgets for the current billing period.
+	// Return the API and Vibe budgets for the current billing period.
 	//
-	// Requires the `see_org_inference_usage` permission.
+	// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
+	// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
+	// seats. A user with no seat, or none to show yet, gets a 403.
 	//
 	// Corresponds with GET /v1/billing/budget (the `BillingApiPublicGetBudget` operationId).
 	BillingApiPublicGetBudget(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingApiPublicGetMySpendingLimits Get My Spending Limits
+	//
+	// Return the spending limits that apply to the caller, with what was spent toward each.
+	//
+	// With an API key: the key's limits and its owner's. Not the organization's, workspaces' or user groups' shared
+	// limits, though `blocked` says when one of them refuses requests.
+	//
+	// Corresponds with GET /v1/billing/spending-limits/me (the `BillingApiPublicGetMySpendingLimits` operationId).
+	BillingApiPublicGetMySpendingLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BillingApiPublicGetSubscription Get Subscription
 	//
@@ -67162,6 +69857,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents (the `IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost` operationId).
 	IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost(ctx context.Context, indexName string, body IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBody Delete the documents of a search index that match a filter
+	//
+	// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+	DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBody(ctx context.Context, indexName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost Delete the documents of a search index that match a filter
+	//
+	// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+	DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost(ctx context.Context, indexName string, body DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBody Update a document's fields in a managed index
 	//
@@ -67730,7 +70443,7 @@ type ClientInterface interface {
 
 	// LibrariesShareDeleteV1WithBody Delete an access level.
 	//
-	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -67739,7 +70452,7 @@ type ClientInterface interface {
 
 	// LibrariesShareDeleteV1 Delete an access level.
 	//
-	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -68191,6 +70904,16 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/observability/projects/{project_slug}/evaluations_v2 (the `GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get` operationId).
 	GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get(ctx context.Context, projectSlug string, params *GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListScorerTemplatesV1ObservabilityScorerTemplatesGet List Mistral scorer templates
+	//
+	// Corresponds with GET /v1/observability/scorer-templates (the `ListScorerTemplatesV1ObservabilityScorerTemplatesGet` operationId).
+	ListScorerTemplatesV1ObservabilityScorerTemplatesGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet Get a Mistral scorer template by slug
+	//
+	// Corresponds with GET /v1/observability/scorer-templates/{slug} (the `GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet` operationId).
+	GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListScorersV1ObservabilityScorersGet List scorers
 	//
 	// Corresponds with GET /v1/observability/scorers (the `ListScorersV1ObservabilityScorersGet` operationId).
@@ -68210,6 +70933,11 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/observability/scorers (the `CreateScorerV1ObservabilityScorersPost` operationId).
 	CreateScorerV1ObservabilityScorersPost(ctx context.Context, body CreateScorerV1ObservabilityScorersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteScorerV1ObservabilityScorersScorerSlugDelete Delete a scorer
+	//
+	// Corresponds with DELETE /v1/observability/scorers/{scorer_slug} (the `DeleteScorerV1ObservabilityScorersScorerSlugDelete` operationId).
+	DeleteScorerV1ObservabilityScorersScorerSlugDelete(ctx context.Context, scorerSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetScorerV1ObservabilityScorersScorerSlugGet Get a scorer by slug
 	//
 	// Corresponds with GET /v1/observability/scorers/{scorer_slug} (the `GetScorerV1ObservabilityScorersScorerSlugGet` operationId).
@@ -68228,6 +70956,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/observability/scorers/{scorer_slug} (the `EditScorerV1ObservabilityScorersScorerSlugPatch` operationId).
 	EditScorerV1ObservabilityScorersScorerSlugPatch(ctx context.Context, scorerSlug string, body EditScorerV1ObservabilityScorersScorerSlugPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet Get one version of a scorer
+	//
+	// Corresponds with GET /v1/observability/scorers/{scorer_slug}/versions/{version} (the `GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet` operationId).
+	GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet(ctx context.Context, scorerSlug string, version int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AggregateSpansV1ObservabilitySpansAggregatePostWithBody Aggregate spans
 	//
@@ -68502,7 +71235,8 @@ type ClientInterface interface {
 	// admin (`organization_admin`) role instead.
 	//
 	// ``q`` narrows the list to accounts whose name or description contains it. ``order``
-	// sorts by creation time (ascending by default).
+	// sorts by creation time (ascending by default). ``kind`` narrows the list to one
+	// kind of service account; omitted, every kind is returned.
 	//
 	// Corresponds with GET /v1/service-accounts (the `ListServiceAccountsV1ServiceAccountsGet` operationId).
 	ListServiceAccountsV1ServiceAccountsGet(ctx context.Context, params *ListServiceAccountsV1ServiceAccountsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -68548,6 +71282,7 @@ type ClientInterface interface {
 	// Retrieve a service account.
 	//
 	// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+	// Only the former returns the account's `role_ids`.
 	//
 	// Corresponds with GET /v1/service-accounts/{service_account_id} (the `GetServiceAccountV1ServiceAccountsServiceAccountIdGet` operationId).
 	GetServiceAccountV1ServiceAccountsServiceAccountIdGet(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -68556,6 +71291,7 @@ type ClientInterface interface {
 	//
 	// Update a service account.
 	//
+	// `role_ids`, when set, becomes the account's full set of workspace roles.
 	// Requires the Workspace admin (`workspace_admin`) role.
 	//
 	// Takes any type of body and a specified content type.
@@ -68567,12 +71303,22 @@ type ClientInterface interface {
 	//
 	// Update a service account.
 	//
+	// `role_ids`, when set, becomes the account's full set of workspace roles.
 	// Requires the Workspace admin (`workspace_admin`) role.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/service-accounts/{service_account_id} (the `UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatch` operationId).
 	UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatch(ctx context.Context, serviceAccountId openapi_types.UUID, body UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost Resume Service Account
+	//
+	// Resume a suspended service account so it can authenticate again.
+	//
+	// Requires the Workspace admin (`workspace_admin`) role.
+	//
+	// Corresponds with POST /v1/service-accounts/{service_account_id}/resume (the `ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost` operationId).
+	ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGet List Service Account Roles
 	//
@@ -68605,6 +71351,15 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/service-accounts/{service_account_id}/roles (the `SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut` operationId).
 	SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut(ctx context.Context, serviceAccountId openapi_types.UUID, body SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost Suspend Service Account
+	//
+	// Suspend a service account so it can no longer authenticate, until it is resumed.
+	//
+	// Requires the Workspace admin (`workspace_admin`) role.
+	//
+	// Corresponds with POST /v1/service-accounts/{service_account_id}/suspend (the `SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost` operationId).
+	SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListTriggersV1TriggersGet List Triggers
 	//
 	// Corresponds with GET /v1/triggers (the `ListTriggersV1TriggersGet` operationId).
@@ -68634,6 +71389,27 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/triggers/{trigger_id} (the `GetTriggerV1TriggersTriggerIdGet` operationId).
 	GetTriggerV1TriggersTriggerIdGet(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ActivateTriggerV1TriggersTriggerIdActivatePost Activate Trigger
+	//
+	// Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
+	//
+	// Its runs act as its creator, so only the creator restarts them.
+	// A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+	// active trigger is returned unchanged.
+	//
+	// Corresponds with POST /v1/triggers/{trigger_id}/activate (the `ActivateTriggerV1TriggersTriggerIdActivatePost` operationId).
+	ActivateTriggerV1TriggersTriggerIdActivatePost(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeactivateTriggerV1TriggersTriggerIdDeactivatePost Deactivate Trigger
+	//
+	// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+	//
+	// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
+	// including one deactivated after repeated failures.
+	//
+	// Corresponds with POST /v1/triggers/{trigger_id}/deactivate (the `DeactivateTriggerV1TriggersTriggerIdDeactivatePost` operationId).
+	DeactivateTriggerV1TriggersTriggerIdDeactivatePost(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListTriggerEventsV1TriggersTriggerIdEventsGet List Trigger Events
 	//
 	// Corresponds with GET /v1/triggers/{trigger_id}/events (the `ListTriggerEventsV1TriggersTriggerIdEventsGet` operationId).
@@ -68656,8 +71432,13 @@ type ClientInterface interface {
 
 	// UsersApiListWorkspaces List Workspaces
 	//
-	// List every workspace the authenticated user is a member of, across all
-	// their organizations, each tagged with the organization it belongs to.
+	// List every workspace the authenticated user can act in, across all their
+	// organizations, each tagged with the organization it belongs to.
+	//
+	// Access is the same rule the auth middleware enforces on a request that
+	// names a workspace: an organization admin reaches every workspace in that
+	// organization, anyone else reaches the ones held directly or through a
+	// group, including grants inherited from an ancestor group.
 	//
 	// Corresponds with GET /v1/users/me/workspaces (the `UsersApiListWorkspaces` operationId).
 	UsersApiListWorkspaces(ctx context.Context, params *UsersApiListWorkspacesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69080,6 +71861,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/workflows/runs/{run_id}/history (the `GetRunHistoryV1WorkflowsRunsRunIdHistoryGet` operationId).
 	GetRunHistoryV1WorkflowsRunsRunIdHistoryGet(ctx context.Context, runId openapi_types.UUID, params *GetRunHistoryV1WorkflowsRunsRunIdHistoryGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StreamRunHistory Stream Run History
+	//
+	// Corresponds with GET /v1/workflows/runs/{run_id}/history/stream (the `StreamRunHistory` operationId).
+	StreamRunHistory(ctx context.Context, runId openapi_types.UUID, params *StreamRunHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSchedulesV1WorkflowsSchedulesGet Get Schedules
 	//
@@ -69592,9 +72378,37 @@ func (c *Client) UsersApiAdminApiKeysDeleteApiKey(ctx context.Context, keyId ope
 //
 // List audit log entries for the Organization.
 //
+// **Deprecated.** Use `GET /v2/admin/audit-logs`, which pages with a cursor. Paging this route with
+// `before` or `after` skips or repeats entries that share a creation time.
+//
+// Answers 500 with error code 16003 when the query exceeds its time limit; narrow the filters and retry.
+//
 // Corresponds with GET /v1/admin/audit-logs (the `UsersApiAdminAuditLogsGetAuditLogs` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) UsersApiAdminAuditLogsGetAuditLogs(ctx context.Context, params *UsersApiAdminAuditLogsGetAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersApiAdminAuditLogsGetAuditLogsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminListSeatBudgets List Seat Budgets
+//
+// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
+// cap and when it resets, largest use first.
+//
+// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
+// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
+// enforces each seat's month, the list is empty and the amounts are null.
+//
+// Corresponds with GET /v1/admin/budget/seats (the `AdminListSeatBudgets` operationId).
+func (c *Client) AdminListSeatBudgets(ctx context.Context, params *AdminListSeatBudgetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminListSeatBudgetsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -69709,10 +72523,13 @@ func (c *Client) UsersApiAdminScimSyncGetScimSyncRun(ctx context.Context, runId 
 //
 // Get the organization's monthly cap on what it is billed beyond its included usage, with this month's usage.
 //
+// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+//
 // The spending limits on all usage (organization, workspace, user group, user, API key) are at
 // `/v1/admin/spending-limits`.
 //
 // Corresponds with GET /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsGetSpendLimits` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) UsersApiAdminSpendLimitsGetSpendLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersApiAdminSpendLimitsGetSpendLimitsRequest(c.Server)
 	if err != nil {
@@ -69729,12 +72546,15 @@ func (c *Client) UsersApiAdminSpendLimitsGetSpendLimits(ctx context.Context, req
 //
 // Set or remove the organization's monthly cap on what it is billed beyond its included usage.
 //
+// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+//
 // The spending limits on all usage (organization, workspace, user group, user, API key) are at
 // `/v1/admin/spending-limits`.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) UsersApiAdminSpendLimitsUpdateSpendLimitsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersApiAdminSpendLimitsUpdateSpendLimitsRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -69751,12 +72571,15 @@ func (c *Client) UsersApiAdminSpendLimitsUpdateSpendLimitsWithBody(ctx context.C
 //
 // Set or remove the organization's monthly cap on what it is billed beyond its included usage.
 //
+// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+//
 // The spending limits on all usage (organization, workspace, user group, user, API key) are at
 // `/v1/admin/spending-limits`.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) UsersApiAdminSpendLimitsUpdateSpendLimits(ctx context.Context, body UsersApiAdminSpendLimitsUpdateSpendLimitsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersApiAdminSpendLimitsUpdateSpendLimitsRequest(c.Server, body)
 	if err != nil {
@@ -69769,12 +72592,75 @@ func (c *Client) UsersApiAdminSpendLimitsUpdateSpendLimits(ctx context.Context, 
 	return c.Client.Do(req)
 }
 
+// AdminGetSpendingCap Get Admin Spending Cap
+//
+// Get the organization's spending cap, the monthly cap on what it is billed beyond its included usage, with
+// this month's billed usage.
+//
+// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+//
+// Corresponds with GET /v1/admin/spending-cap (the `AdminGetSpendingCap` operationId).
+func (c *Client) AdminGetSpendingCap(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminGetSpendingCapRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminUpdateSpendingCapWithBody Update Admin Spending Cap
+//
+// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+//
+// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+func (c *Client) AdminUpdateSpendingCapWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminUpdateSpendingCapRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminUpdateSpendingCap Update Admin Spending Cap
+//
+// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+//
+// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+func (c *Client) AdminUpdateSpendingCap(ctx context.Context, body AdminUpdateSpendingCapJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminUpdateSpendingCapRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AdminListSpendingLimits List Spending Limits
 //
-// List the organization's spending limits, each with its usage in the current window.
+// List the organization's spending limits. Each one's spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
+// Exemptions are listed at `/v1/admin/spending-limits/exemptions`.
 //
 // These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-// included usage is a different limit: `/v1/admin/spend-limit`.
+// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
 //
 // Corresponds with GET /v1/admin/spending-limits (the `AdminListSpendingLimits` operationId).
 func (c *Client) AdminListSpendingLimits(ctx context.Context, params *AdminListSpendingLimitsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69794,7 +72680,10 @@ func (c *Client) AdminListSpendingLimits(ctx context.Context, params *AdminListS
 // Create a spending limit. A 409 names the limit the subject already has on that product and window.
 //
 // These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-// included usage is a different limit: `/v1/admin/spend-limit`.
+// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+//
+// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+// in place of `target`, but deprecated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -69816,7 +72705,10 @@ func (c *Client) AdminCreateSpendingLimitWithBody(ctx context.Context, contentTy
 // Create a spending limit. A 409 names the limit the subject already has on that product and window.
 //
 // These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-// included usage is a different limit: `/v1/admin/spend-limit`.
+// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+//
+// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+// in place of `target`, but deprecated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -69850,9 +72742,105 @@ func (c *Client) AdminGetAppliedSpendingLimits(ctx context.Context, params *Admi
 	return c.Client.Do(req)
 }
 
+// AdminListSpendingLimitExemptions List Spending Limit Exemptions
+//
+// List the organization's exemptions: the users, API keys and user groups' members freed from the defaults.
+//
+// Corresponds with GET /v1/admin/spending-limits/exemptions (the `AdminListSpendingLimitExemptions` operationId).
+func (c *Client) AdminListSpendingLimitExemptions(ctx context.Context, params *AdminListSpendingLimitExemptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminListSpendingLimitExemptionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminCreateSpendingLimitExemptionWithBody Create Spending Limit Exemption
+//
+// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+//
+// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+func (c *Client) AdminCreateSpendingLimitExemptionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminCreateSpendingLimitExemptionRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminCreateSpendingLimitExemption Create Spending Limit Exemption
+//
+// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+//
+// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+func (c *Client) AdminCreateSpendingLimitExemption(ctx context.Context, body AdminCreateSpendingLimitExemptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminCreateSpendingLimitExemptionRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminDeleteSpendingLimitExemption Delete Spending Limit Exemption
+//
+// Delete an exemption: the subject is held by the defaults again. One Mistral set (`locked`) can't be deleted:
+// 403 with `error_code` 40040.
+//
+// Corresponds with DELETE /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminDeleteSpendingLimitExemption` operationId).
+func (c *Client) AdminDeleteSpendingLimitExemption(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminDeleteSpendingLimitExemptionRequest(c.Server, exemptionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminGetSpendingLimitExemption Get Spending Limit Exemption
+//
+// Get an exemption.
+//
+// Corresponds with GET /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminGetSpendingLimitExemption` operationId).
+func (c *Client) AdminGetSpendingLimitExemption(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminGetSpendingLimitExemptionRequest(c.Server, exemptionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AdminDeleteSpendingLimit Delete Spending Limit
 //
-// Delete a spending limit.
+// Delete a spending limit. A limit Mistral set (`locked`) can't be deleted: 403 with `error_code` 40040.
 //
 // Corresponds with DELETE /v1/admin/spending-limits/{limit_id} (the `AdminDeleteSpendingLimit` operationId).
 func (c *Client) AdminDeleteSpendingLimit(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69869,7 +72857,7 @@ func (c *Client) AdminDeleteSpendingLimit(ctx context.Context, limitId string, r
 
 // AdminGetSpendingLimit Get Spending Limit
 //
-// Get a spending limit with its usage in the current window.
+// Get a spending limit. Its spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
 //
 // Corresponds with GET /v1/admin/spending-limits/{limit_id} (the `AdminGetSpendingLimit` operationId).
 func (c *Client) AdminGetSpendingLimit(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69887,6 +72875,8 @@ func (c *Client) AdminGetSpendingLimit(ctx context.Context, limitId string, reqE
 // AdminUpdateSpendingLimitWithBody Update Spending Limit
 //
 // Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
+//
+// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
 //
 // Takes any type of body and a specified content type.
 //
@@ -69906,6 +72896,8 @@ func (c *Client) AdminUpdateSpendingLimitWithBody(ctx context.Context, limitId s
 // AdminUpdateSpendingLimit Update Spending Limit
 //
 // Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
+//
+// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -69929,6 +72921,26 @@ func (c *Client) AdminUpdateSpendingLimit(ctx context.Context, limitId string, b
 // Corresponds with GET /v1/admin/spending-limits/{limit_id}/api-keys (the `AdminGetSpendingLimitApiKeys` operationId).
 func (c *Client) AdminGetSpendingLimitApiKeys(ctx context.Context, limitId string, params *AdminGetSpendingLimitApiKeysParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAdminGetSpendingLimitApiKeysRequest(c.Server, limitId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminGetSpendingLimitSpend Get Spending Limit Spend
+//
+// Get a spending limit's spend in its current window, and when the window resets.
+//
+// For the default every user or API key gets, and a group's allowance for each member, each user or key is counted
+// on their own: `/users` and `/api-keys` list their spend.
+//
+// Corresponds with GET /v1/admin/spending-limits/{limit_id}/spend (the `AdminGetSpendingLimitSpend` operationId).
+func (c *Client) AdminGetSpendingLimitSpend(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminGetSpendingLimitSpendRequest(c.Server, limitId)
 	if err != nil {
 		return nil, err
 	}
@@ -70444,6 +73456,35 @@ func (c *Client) UsersAdminUserGroupsUpdateGroupWorkspaceAssignment(ctx context.
 //
 // List Organization members and pending invitations.
 //
+// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
+// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
+// `include_inactive` on every request.
+//
+// **Guarantees with a cursor.**
+//   - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
+//     unique and never change, so the order is the same on every request.
+//   - Each membership and each pending invitation is returned at most once, even if members are
+//     added, removed or deactivated while you page.
+//   - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
+//     is not returned.
+//   - A member removed and added back during the walk gets a new membership, so it can appear again
+//     under the same `uuid`. Key your export on `uuid` and ignore repeats.
+//   - A member or invitation created during the collection is returned if you reach the end of the
+//     list after it was created.
+//   - `total` is not computed (`null`), so it cannot change between pages.
+//   - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
+//     exhausted, later pages return it empty while the other continues.
+//   - A page can contain fewer than `page_size` members without being the last one: only a `null`
+//     `next_cursor` marks the end.
+//
+// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
+// returns `total`, but it will be removed in a future version. Page windows shift when the
+// organization changes between requests, so use the cursor to read a complete list. The
+// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
+// the cursor at any point.
+//
+// An invalid `cursor` returns a 400.
+//
 // Corresponds with GET /v1/admin/users (the `UsersApiAdminUsersGetUsers` operationId).
 func (c *Client) UsersApiAdminUsersGetUsers(ctx context.Context, params *UsersApiAdminUsersGetUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersApiAdminUsersGetUsersRequest(c.Server, params)
@@ -70557,6 +73598,44 @@ func (c *Client) UsersApiAdminUsersInviteUsers(ctx context.Context, body UsersAp
 // Corresponds with DELETE /v1/admin/users-invite/{invite_uuid} (the `UsersApiAdminUsersDeleteInvite` operationId).
 func (c *Client) UsersApiAdminUsersDeleteInvite(ctx context.Context, inviteUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersApiAdminUsersDeleteInviteRequest(c.Server, inviteUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsersApiAdminUsersCreateUserWithBody Create User
+//
+// Create one Organization member and return it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+func (c *Client) UsersApiAdminUsersCreateUserWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsersApiAdminUsersCreateUserRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsersApiAdminUsersCreateUser Create User
+//
+// Create one Organization member and return it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+func (c *Client) UsersApiAdminUsersCreateUser(ctx context.Context, body UsersApiAdminUsersCreateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsersApiAdminUsersCreateUserRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -71829,13 +74908,35 @@ func (c *Client) JobsApiRoutesBatchCancelBatchJob(ctx context.Context, jobId ope
 
 // BillingApiPublicGetBudget Get Budget
 //
-// Return the organization's API and Vibe budgets for the current billing period.
+// Return the API and Vibe budgets for the current billing period.
 //
-// Requires the `see_org_inference_usage` permission.
+// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
+// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
+// seats. A user with no seat, or none to show yet, gets a 403.
 //
 // Corresponds with GET /v1/billing/budget (the `BillingApiPublicGetBudget` operationId).
 func (c *Client) BillingApiPublicGetBudget(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewBillingApiPublicGetBudgetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingApiPublicGetMySpendingLimits Get My Spending Limits
+//
+// Return the spending limits that apply to the caller, with what was spent toward each.
+//
+// With an API key: the key's limits and its owner's. Not the organization's, workspaces' or user groups' shared
+// limits, though `blocked` says when one of them refuses requests.
+//
+// Corresponds with GET /v1/billing/spending-limits/me (the `BillingApiPublicGetMySpendingLimits` operationId).
+func (c *Client) BillingApiPublicGetMySpendingLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingApiPublicGetMySpendingLimitsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -72758,6 +75859,44 @@ func (c *Client) IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostWith
 // Corresponds with POST /v1/context/search-indexes/{index_name}/documents (the `IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost` operationId).
 func (c *Client) IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost(ctx context.Context, indexName string, body IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostRequest(c.Server, indexName, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBody Delete the documents of a search index that match a filter
+//
+// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+func (c *Client) DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBody(ctx context.Context, indexName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestWithBody(c.Server, indexName, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost Delete the documents of a search index that match a filter
+//
+// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+func (c *Client) DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost(ctx context.Context, indexName string, body DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest(c.Server, indexName, body)
 	if err != nil {
 		return nil, err
 	}
@@ -74001,7 +77140,7 @@ func (c *Client) LibrariesDocumentsGetTextContentV1(ctx context.Context, library
 
 // LibrariesShareDeleteV1WithBody Delete an access level.
 //
-// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 //
 // Takes any type of body and a specified content type.
 //
@@ -74020,7 +77159,7 @@ func (c *Client) LibrariesShareDeleteV1WithBody(ctx context.Context, libraryId o
 
 // LibrariesShareDeleteV1 Delete an access level.
 //
-// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -75172,6 +78311,36 @@ func (c *Client) GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvalua
 	return c.Client.Do(req)
 }
 
+// ListScorerTemplatesV1ObservabilityScorerTemplatesGet List Mistral scorer templates
+//
+// Corresponds with GET /v1/observability/scorer-templates (the `ListScorerTemplatesV1ObservabilityScorerTemplatesGet` operationId).
+func (c *Client) ListScorerTemplatesV1ObservabilityScorerTemplatesGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScorerTemplatesV1ObservabilityScorerTemplatesGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet Get a Mistral scorer template by slug
+//
+// Corresponds with GET /v1/observability/scorer-templates/{slug} (the `GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet` operationId).
+func (c *Client) GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListScorersV1ObservabilityScorersGet List scorers
 //
 // Corresponds with GET /v1/observability/scorers (the `ListScorersV1ObservabilityScorersGet` operationId).
@@ -75221,6 +78390,21 @@ func (c *Client) CreateScorerV1ObservabilityScorersPost(ctx context.Context, bod
 	return c.Client.Do(req)
 }
 
+// DeleteScorerV1ObservabilityScorersScorerSlugDelete Delete a scorer
+//
+// Corresponds with DELETE /v1/observability/scorers/{scorer_slug} (the `DeleteScorerV1ObservabilityScorersScorerSlugDelete` operationId).
+func (c *Client) DeleteScorerV1ObservabilityScorersScorerSlugDelete(ctx context.Context, scorerSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteScorerV1ObservabilityScorersScorerSlugDeleteRequest(c.Server, scorerSlug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetScorerV1ObservabilityScorersScorerSlugGet Get a scorer by slug
 //
 // Corresponds with GET /v1/observability/scorers/{scorer_slug} (the `GetScorerV1ObservabilityScorersScorerSlugGet` operationId).
@@ -75260,6 +78444,21 @@ func (c *Client) EditScorerV1ObservabilityScorersScorerSlugPatchWithBody(ctx con
 // Corresponds with PATCH /v1/observability/scorers/{scorer_slug} (the `EditScorerV1ObservabilityScorersScorerSlugPatch` operationId).
 func (c *Client) EditScorerV1ObservabilityScorersScorerSlugPatch(ctx context.Context, scorerSlug string, body EditScorerV1ObservabilityScorersScorerSlugPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEditScorerV1ObservabilityScorersScorerSlugPatchRequest(c.Server, scorerSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet Get one version of a scorer
+//
+// Corresponds with GET /v1/observability/scorers/{scorer_slug}/versions/{version} (the `GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet` operationId).
+func (c *Client) GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet(ctx context.Context, scorerSlug string, version int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequest(c.Server, scorerSlug, version)
 	if err != nil {
 		return nil, err
 	}
@@ -75883,7 +79082,8 @@ func (c *Client) CountInputTokensV1ResponsesInputTokensPost(ctx context.Context,
 // admin (`organization_admin`) role instead.
 //
 // “q“ narrows the list to accounts whose name or description contains it. “order“
-// sorts by creation time (ascending by default).
+// sorts by creation time (ascending by default). “kind“ narrows the list to one
+// kind of service account; omitted, every kind is returned.
 //
 // Corresponds with GET /v1/service-accounts (the `ListServiceAccountsV1ServiceAccountsGet` operationId).
 func (c *Client) ListServiceAccountsV1ServiceAccountsGet(ctx context.Context, params *ListServiceAccountsV1ServiceAccountsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75979,6 +79179,7 @@ func (c *Client) DeleteServiceAccountV1ServiceAccountsServiceAccountIdDelete(ctx
 // Retrieve a service account.
 //
 // Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+// Only the former returns the account's `role_ids`.
 //
 // Corresponds with GET /v1/service-accounts/{service_account_id} (the `GetServiceAccountV1ServiceAccountsServiceAccountIdGet` operationId).
 func (c *Client) GetServiceAccountV1ServiceAccountsServiceAccountIdGet(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75997,6 +79198,7 @@ func (c *Client) GetServiceAccountV1ServiceAccountsServiceAccountIdGet(ctx conte
 //
 // Update a service account.
 //
+// `role_ids`, when set, becomes the account's full set of workspace roles.
 // Requires the Workspace admin (`workspace_admin`) role.
 //
 // Takes any type of body and a specified content type.
@@ -76018,6 +79220,7 @@ func (c *Client) UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchWithB
 //
 // Update a service account.
 //
+// `role_ids`, when set, becomes the account's full set of workspace roles.
 // Requires the Workspace admin (`workspace_admin`) role.
 //
 // Takes a body of the `application/json` content type.
@@ -76025,6 +79228,25 @@ func (c *Client) UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchWithB
 // Corresponds with PATCH /v1/service-accounts/{service_account_id} (the `UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatch` operationId).
 func (c *Client) UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatch(ctx context.Context, serviceAccountId openapi_types.UUID, body UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchRequest(c.Server, serviceAccountId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost Resume Service Account
+//
+// Resume a suspended service account so it can authenticate again.
+//
+// Requires the Workspace admin (`workspace_admin`) role.
+//
+// Corresponds with POST /v1/service-accounts/{service_account_id}/resume (the `ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost` operationId).
+func (c *Client) ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest(c.Server, serviceAccountId)
 	if err != nil {
 		return nil, err
 	}
@@ -76086,6 +79308,25 @@ func (c *Client) SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut
 // Corresponds with PUT /v1/service-accounts/{service_account_id}/roles (the `SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut` operationId).
 func (c *Client) SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut(ctx context.Context, serviceAccountId openapi_types.UUID, body SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutRequest(c.Server, serviceAccountId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost Suspend Service Account
+//
+// Suspend a service account so it can no longer authenticate, until it is resumed.
+//
+// Requires the Workspace admin (`workspace_admin`) role.
+//
+// Corresponds with POST /v1/service-accounts/{service_account_id}/suspend (the `SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost` operationId).
+func (c *Client) SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest(c.Server, serviceAccountId)
 	if err != nil {
 		return nil, err
 	}
@@ -76175,6 +79416,47 @@ func (c *Client) GetTriggerV1TriggersTriggerIdGet(ctx context.Context, triggerId
 	return c.Client.Do(req)
 }
 
+// ActivateTriggerV1TriggersTriggerIdActivatePost Activate Trigger
+//
+// Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
+//
+// Its runs act as its creator, so only the creator restarts them.
+// A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+// active trigger is returned unchanged.
+//
+// Corresponds with POST /v1/triggers/{trigger_id}/activate (the `ActivateTriggerV1TriggersTriggerIdActivatePost` operationId).
+func (c *Client) ActivateTriggerV1TriggersTriggerIdActivatePost(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActivateTriggerV1TriggersTriggerIdActivatePostRequest(c.Server, triggerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeactivateTriggerV1TriggersTriggerIdDeactivatePost Deactivate Trigger
+//
+// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+//
+// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
+// including one deactivated after repeated failures.
+//
+// Corresponds with POST /v1/triggers/{trigger_id}/deactivate (the `DeactivateTriggerV1TriggersTriggerIdDeactivatePost` operationId).
+func (c *Client) DeactivateTriggerV1TriggersTriggerIdDeactivatePost(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest(c.Server, triggerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListTriggerEventsV1TriggersTriggerIdEventsGet List Trigger Events
 //
 // Corresponds with GET /v1/triggers/{trigger_id}/events (the `ListTriggerEventsV1TriggersTriggerIdEventsGet` operationId).
@@ -76227,8 +79509,13 @@ func (c *Client) UsersApiListOrganizations(ctx context.Context, params *UsersApi
 
 // UsersApiListWorkspaces List Workspaces
 //
-// List every workspace the authenticated user is a member of, across all
-// their organizations, each tagged with the organization it belongs to.
+// List every workspace the authenticated user can act in, across all their
+// organizations, each tagged with the organization it belongs to.
+//
+// Access is the same rule the auth middleware enforces on a request that
+// names a workspace: an organization admin reaches every workspace in that
+// organization, anyone else reaches the ones held directly or through a
+// group, including grants inherited from an ancestor group.
 //
 // Corresponds with GET /v1/users/me/workspaces (the `UsersApiListWorkspaces` operationId).
 func (c *Client) UsersApiListWorkspaces(ctx context.Context, params *UsersApiListWorkspacesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -77260,6 +80547,21 @@ func (c *Client) GetRunV1WorkflowsRunsRunIdGet(ctx context.Context, runId openap
 // Corresponds with GET /v1/workflows/runs/{run_id}/history (the `GetRunHistoryV1WorkflowsRunsRunIdHistoryGet` operationId).
 func (c *Client) GetRunHistoryV1WorkflowsRunsRunIdHistoryGet(ctx context.Context, runId openapi_types.UUID, params *GetRunHistoryV1WorkflowsRunsRunIdHistoryGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRunHistoryV1WorkflowsRunsRunIdHistoryGetRequest(c.Server, runId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StreamRunHistory Stream Run History
+//
+// Corresponds with GET /v1/workflows/runs/{run_id}/history/stream (the `StreamRunHistory` operationId).
+func (c *Client) StreamRunHistory(ctx context.Context, runId openapi_types.UUID, params *StreamRunHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamRunHistoryRequest(c.Server, runId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -78770,6 +82072,84 @@ func NewUsersApiAdminAuditLogsGetAuditLogsRequest(server string, params *UsersAp
 	return req, nil
 }
 
+// NewAdminListSeatBudgetsRequest constructs an http.Request for the AdminListSeatBudgets method
+func NewAdminListSeatBudgetsRequest(server string, params *AdminListSeatBudgetsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/budget/seats")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.UserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_id", *params.UserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewUsersApiAdminRateLimitsGetRateLimitsRequest constructs an http.Request for the UsersApiAdminRateLimitsGetRateLimits method
 func NewUsersApiAdminRateLimitsGetRateLimitsRequest(server string) (*http.Request, error) {
 	var err error
@@ -78965,6 +82345,73 @@ func NewUsersApiAdminSpendLimitsUpdateSpendLimitsRequestWithBody(server string, 
 	return req, nil
 }
 
+// NewAdminGetSpendingCapRequest constructs an http.Request for the AdminGetSpendingCap method
+func NewAdminGetSpendingCapRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-cap")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminUpdateSpendingCapRequest calls the generic AdminUpdateSpendingCap builder with application/json body
+func NewAdminUpdateSpendingCapRequest(server string, body AdminUpdateSpendingCapJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAdminUpdateSpendingCapRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAdminUpdateSpendingCapRequestWithBody constructs an http.Request for the AdminUpdateSpendingCap method, with any body, and a specified content type
+func NewAdminUpdateSpendingCapRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-cap")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewAdminListSpendingLimitsRequest constructs an http.Request for the AdminListSpendingLimits method
 func NewAdminListSpendingLimitsRequest(server string, params *AdminListSpendingLimitsParams) (*http.Request, error) {
 	var err error
@@ -79135,6 +82582,180 @@ func NewAdminGetAppliedSpendingLimitsRequest(server string, params *AdminGetAppl
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminListSpendingLimitExemptionsRequest constructs an http.Request for the AdminListSpendingLimitExemptions method
+func NewAdminListSpendingLimitExemptionsRequest(server string, params *AdminListSpendingLimitExemptionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-limits/exemptions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminCreateSpendingLimitExemptionRequest calls the generic AdminCreateSpendingLimitExemption builder with application/json body
+func NewAdminCreateSpendingLimitExemptionRequest(server string, body AdminCreateSpendingLimitExemptionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAdminCreateSpendingLimitExemptionRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAdminCreateSpendingLimitExemptionRequestWithBody constructs an http.Request for the AdminCreateSpendingLimitExemption method, with any body, and a specified content type
+func NewAdminCreateSpendingLimitExemptionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-limits/exemptions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAdminDeleteSpendingLimitExemptionRequest constructs an http.Request for the AdminDeleteSpendingLimitExemption method
+func NewAdminDeleteSpendingLimitExemptionRequest(server string, exemptionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exemption_id", exemptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-limits/exemptions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminGetSpendingLimitExemptionRequest constructs an http.Request for the AdminGetSpendingLimitExemption method
+func NewAdminGetSpendingLimitExemptionRequest(server string, exemptionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exemption_id", exemptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-limits/exemptions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -79335,6 +82956,40 @@ func NewAdminGetSpendingLimitApiKeysRequest(server string, limitId string, param
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminGetSpendingLimitSpendRequest constructs an http.Request for the AdminGetSpendingLimitSpend method
+func NewAdminGetSpendingLimitSpendRequest(server string, limitId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "limit_id", limitId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/spending-limits/%s/spend", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -80338,6 +83993,18 @@ func NewUsersApiAdminUsersGetUsersRequest(server string, params *UsersApiAdminUs
 
 		}
 
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Email != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", *params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -80513,6 +84180,46 @@ func NewUsersApiAdminUsersDeleteInviteRequest(server string, inviteUuid openapi_
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewUsersApiAdminUsersCreateUserRequest calls the generic UsersApiAdminUsersCreateUser builder with application/json body
+func NewUsersApiAdminUsersCreateUserRequest(server string, body UsersApiAdminUsersCreateUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUsersApiAdminUsersCreateUserRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUsersApiAdminUsersCreateUserRequestWithBody constructs an http.Request for the UsersApiAdminUsersCreateUser method, with any body, and a specified content type
+func NewUsersApiAdminUsersCreateUserRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/users/single")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -83337,6 +87044,33 @@ func NewBillingApiPublicGetBudgetRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewBillingApiPublicGetMySpendingLimitsRequest constructs an http.Request for the BillingApiPublicGetMySpendingLimits method
+func NewBillingApiPublicGetMySpendingLimitsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/spending-limits/me")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewBillingApiPublicGetSubscriptionRequest constructs an http.Request for the BillingApiPublicGetSubscription method
 func NewBillingApiPublicGetSubscriptionRequest(server string) (*http.Request, error) {
 	var err error
@@ -85175,6 +88909,53 @@ func NewIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostRequestWithBo
 	}
 
 	operationPath := fmt.Sprintf("/v1/context/search-indexes/%s/documents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest calls the generic DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost builder with application/json body
+func NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest(server string, indexName string, body DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestWithBody(server, indexName, "application/json", bodyReader)
+}
+
+// NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestWithBody constructs an http.Request for the DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost method, with any body, and a specified content type
+func NewDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestWithBody(server string, indexName string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "index_name", indexName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/context/search-indexes/%s/documents/delete", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -90184,6 +93965,67 @@ func NewGetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Ge
 	return req, nil
 }
 
+// NewListScorerTemplatesV1ObservabilityScorerTemplatesGetRequest constructs an http.Request for the ListScorerTemplatesV1ObservabilityScorerTemplatesGet method
+func NewListScorerTemplatesV1ObservabilityScorerTemplatesGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/scorer-templates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequest constructs an http.Request for the GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet method
+func NewGetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequest(server string, slug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/scorer-templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListScorersV1ObservabilityScorersGetRequest constructs an http.Request for the ListScorersV1ObservabilityScorersGet method
 func NewListScorersV1ObservabilityScorersGetRequest(server string, params *ListScorersV1ObservabilityScorersGetParams) (*http.Request, error) {
 	var err error
@@ -90326,6 +94168,40 @@ func NewCreateScorerV1ObservabilityScorersPostRequestWithBody(server string, con
 	return req, nil
 }
 
+// NewDeleteScorerV1ObservabilityScorersScorerSlugDeleteRequest constructs an http.Request for the DeleteScorerV1ObservabilityScorersScorerSlugDelete method
+func NewDeleteScorerV1ObservabilityScorersScorerSlugDeleteRequest(server string, scorerSlug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "scorer_slug", scorerSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/scorers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetScorerV1ObservabilityScorersScorerSlugGetRequest constructs an http.Request for the GetScorerV1ObservabilityScorersScorerSlugGet method
 func NewGetScorerV1ObservabilityScorersScorerSlugGetRequest(server string, scorerSlug string) (*http.Request, error) {
 	var err error
@@ -90403,6 +94279,47 @@ func NewEditScorerV1ObservabilityScorersScorerSlugPatchRequestWithBody(server st
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequest constructs an http.Request for the GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet method
+func NewGetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequest(server string, scorerSlug string, version int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "scorer_slug", scorerSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "version", version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/scorers/%s/versions/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -91877,6 +95794,18 @@ func NewListServiceAccountsV1ServiceAccountsGetRequest(server string, params *Li
 
 		}
 
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -92112,6 +96041,40 @@ func NewUpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchRequestWithBod
 	return req, nil
 }
 
+// NewResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest constructs an http.Request for the ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost method
+func NewResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest(server string, serviceAccountId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_account_id", serviceAccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/service-accounts/%s/resume", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetRequest constructs an http.Request for the ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGet method
 func NewListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetRequest(server string, serviceAccountId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -92189,6 +96152,40 @@ func NewSetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutRequestWi
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest constructs an http.Request for the SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost method
+func NewSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest(server string, serviceAccountId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_account_id", serviceAccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/service-accounts/%s/suspend", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -92372,6 +96369,74 @@ func NewGetTriggerV1TriggersTriggerIdGetRequest(server string, triggerId openapi
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActivateTriggerV1TriggersTriggerIdActivatePostRequest constructs an http.Request for the ActivateTriggerV1TriggersTriggerIdActivatePost method
+func NewActivateTriggerV1TriggersTriggerIdActivatePostRequest(server string, triggerId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "trigger_id", triggerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/triggers/%s/activate", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest constructs an http.Request for the DeactivateTriggerV1TriggersTriggerIdDeactivatePost method
+func NewDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest(server string, triggerId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "trigger_id", triggerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/triggers/%s/deactivate", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -95969,6 +100034,94 @@ func NewGetRunHistoryV1WorkflowsRunsRunIdHistoryGetRequest(server string, runId 
 	return req, nil
 }
 
+// NewStreamRunHistoryRequest constructs an http.Request for the StreamRunHistory method
+func NewStreamRunHistoryRequest(server string, runId openapi_types.UUID, params *StreamRunHistoryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "run_id", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workflows/runs/%s/history/stream", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DecodePayloads != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "decode_payloads", *params.DecodePayloads, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LastEventId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "last_event_id", *params.LastEventId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.LastEventID != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Last-Event-ID", *params.LastEventID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Last-Event-ID", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetSchedulesV1WorkflowsSchedulesGetRequest constructs an http.Request for the GetSchedulesV1WorkflowsSchedulesGet method
 func NewGetSchedulesV1WorkflowsSchedulesGetRequest(server string, params *GetSchedulesV1WorkflowsSchedulesGetParams) (*http.Request, error) {
 	var err error
@@ -96976,6 +101129,18 @@ func NewPromptsListRequest(server string, params *PromptsListParams) (*http.Requ
 		if params.SortDirection2 != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort_direction", *params.SortDirection2, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -98084,10 +102249,31 @@ type ClientWithResponsesInterface interface {
 	//
 	// List audit log entries for the Organization.
 	//
+	// **Deprecated.** Use `GET /v2/admin/audit-logs`, which pages with a cursor. Paging this route with
+	// `before` or `after` skips or repeats entries that share a creation time.
+	//
+	// Answers 500 with error code 16003 when the query exceeds its time limit; narrow the filters and retry.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/admin/audit-logs (the `UsersApiAdminAuditLogsGetAuditLogs` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminAuditLogsGetAuditLogsWithResponse(ctx context.Context, params *UsersApiAdminAuditLogsGetAuditLogsParams, reqEditors ...RequestEditorFn) (*UsersApiAdminAuditLogsGetAuditLogsResponse, error)
+
+	// AdminListSeatBudgetsWithResponse List Seat Budgets
+	//
+	// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
+	// cap and when it resets, largest use first.
+	//
+	// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
+	// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
+	// enforces each seat's month, the list is empty and the amounts are null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/admin/budget/seats (the `AdminListSeatBudgets` operationId).
+	AdminListSeatBudgetsWithResponse(ctx context.Context, params *AdminListSeatBudgetsParams, reqEditors ...RequestEditorFn) (*AdminListSeatBudgetsResponse, error)
 
 	// UsersApiAdminRateLimitsGetRateLimitsWithResponse Get Rate Limits
 	//
@@ -98149,17 +102335,23 @@ type ClientWithResponsesInterface interface {
 	//
 	// Get the organization's monthly cap on what it is billed beyond its included usage, with this month's usage.
 	//
+	// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+	//
 	// The spending limits on all usage (organization, workspace, user group, user, API key) are at
 	// `/v1/admin/spending-limits`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsGetSpendLimits` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminSpendLimitsGetSpendLimitsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UsersApiAdminSpendLimitsGetSpendLimitsResponse, error)
 
 	// UsersApiAdminSpendLimitsUpdateSpendLimitsWithBodyWithResponse Update Spend Limits
 	//
 	// Set or remove the organization's monthly cap on what it is billed beyond its included usage.
+	//
+	// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
 	//
 	// The spending limits on all usage (organization, workspace, user group, user, API key) are at
 	// `/v1/admin/spending-limits`.
@@ -98167,11 +102359,15 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminSpendLimitsUpdateSpendLimitsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersApiAdminSpendLimitsUpdateSpendLimitsResponse, error)
 
 	// UsersApiAdminSpendLimitsUpdateSpendLimitsWithResponse Update Spend Limits
 	//
 	// Set or remove the organization's monthly cap on what it is billed beyond its included usage.
+	//
+	// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
 	//
 	// The spending limits on all usage (organization, workspace, user group, user, API key) are at
 	// `/v1/admin/spending-limits`.
@@ -98179,14 +102375,51 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UsersApiAdminSpendLimitsUpdateSpendLimitsWithResponse(ctx context.Context, body UsersApiAdminSpendLimitsUpdateSpendLimitsJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminSpendLimitsUpdateSpendLimitsResponse, error)
+
+	// AdminGetSpendingCapWithResponse Get Admin Spending Cap
+	//
+	// Get the organization's spending cap, the monthly cap on what it is billed beyond its included usage, with
+	// this month's billed usage.
+	//
+	// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/admin/spending-cap (the `AdminGetSpendingCap` operationId).
+	AdminGetSpendingCapWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AdminGetSpendingCapResponse, error)
+
+	// AdminUpdateSpendingCapWithBodyWithResponse Update Admin Spending Cap
+	//
+	// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+	//
+	// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+	AdminUpdateSpendingCapWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminUpdateSpendingCapResponse, error)
+
+	// AdminUpdateSpendingCapWithResponse Update Admin Spending Cap
+	//
+	// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+	//
+	// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+	AdminUpdateSpendingCapWithResponse(ctx context.Context, body AdminUpdateSpendingCapJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminUpdateSpendingCapResponse, error)
 
 	// AdminListSpendingLimitsWithResponse List Spending Limits
 	//
-	// List the organization's spending limits, each with its usage in the current window.
+	// List the organization's spending limits. Each one's spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
+	// Exemptions are listed at `/v1/admin/spending-limits/exemptions`.
 	//
 	// These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-	// included usage is a different limit: `/v1/admin/spend-limit`.
+	// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -98198,7 +102431,10 @@ type ClientWithResponsesInterface interface {
 	// Create a spending limit. A 409 names the limit the subject already has on that product and window.
 	//
 	// These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-	// included usage is a different limit: `/v1/admin/spend-limit`.
+	// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+	//
+	// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+	// in place of `target`, but deprecated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -98210,7 +102446,10 @@ type ClientWithResponsesInterface interface {
 	// Create a spending limit. A 409 names the limit the subject already has on that product and window.
 	//
 	// These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-	// included usage is a different limit: `/v1/admin/spend-limit`.
+	// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+	//
+	// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+	// in place of `target`, but deprecated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -98226,9 +102465,61 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/admin/spending-limits/applied (the `AdminGetAppliedSpendingLimits` operationId).
 	AdminGetAppliedSpendingLimitsWithResponse(ctx context.Context, params *AdminGetAppliedSpendingLimitsParams, reqEditors ...RequestEditorFn) (*AdminGetAppliedSpendingLimitsResponse, error)
 
+	// AdminListSpendingLimitExemptionsWithResponse List Spending Limit Exemptions
+	//
+	// List the organization's exemptions: the users, API keys and user groups' members freed from the defaults.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/admin/spending-limits/exemptions (the `AdminListSpendingLimitExemptions` operationId).
+	AdminListSpendingLimitExemptionsWithResponse(ctx context.Context, params *AdminListSpendingLimitExemptionsParams, reqEditors ...RequestEditorFn) (*AdminListSpendingLimitExemptionsResponse, error)
+
+	// AdminCreateSpendingLimitExemptionWithBodyWithResponse Create Spending Limit Exemption
+	//
+	// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+	//
+	// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+	// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+	AdminCreateSpendingLimitExemptionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminCreateSpendingLimitExemptionResponse, error)
+
+	// AdminCreateSpendingLimitExemptionWithResponse Create Spending Limit Exemption
+	//
+	// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+	//
+	// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+	// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+	AdminCreateSpendingLimitExemptionWithResponse(ctx context.Context, body AdminCreateSpendingLimitExemptionJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminCreateSpendingLimitExemptionResponse, error)
+
+	// AdminDeleteSpendingLimitExemptionWithResponse Delete Spending Limit Exemption
+	//
+	// Delete an exemption: the subject is held by the defaults again. One Mistral set (`locked`) can't be deleted:
+	// 403 with `error_code` 40040.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminDeleteSpendingLimitExemption` operationId).
+	AdminDeleteSpendingLimitExemptionWithResponse(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*AdminDeleteSpendingLimitExemptionResponse, error)
+
+	// AdminGetSpendingLimitExemptionWithResponse Get Spending Limit Exemption
+	//
+	// Get an exemption.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminGetSpendingLimitExemption` operationId).
+	AdminGetSpendingLimitExemptionWithResponse(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*AdminGetSpendingLimitExemptionResponse, error)
+
 	// AdminDeleteSpendingLimitWithResponse Delete Spending Limit
 	//
-	// Delete a spending limit.
+	// Delete a spending limit. A limit Mistral set (`locked`) can't be deleted: 403 with `error_code` 40040.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -98237,7 +102528,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdminGetSpendingLimitWithResponse Get Spending Limit
 	//
-	// Get a spending limit with its usage in the current window.
+	// Get a spending limit. Its spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -98248,6 +102539,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
 	//
+	// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/admin/spending-limits/{limit_id} (the `AdminUpdateSpendingLimit` operationId).
@@ -98256,6 +102549,8 @@ type ClientWithResponsesInterface interface {
 	// AdminUpdateSpendingLimitWithResponse Update Spending Limit
 	//
 	// Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
+	//
+	// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -98270,6 +102565,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/admin/spending-limits/{limit_id}/api-keys (the `AdminGetSpendingLimitApiKeys` operationId).
 	AdminGetSpendingLimitApiKeysWithResponse(ctx context.Context, limitId string, params *AdminGetSpendingLimitApiKeysParams, reqEditors ...RequestEditorFn) (*AdminGetSpendingLimitApiKeysResponse, error)
+
+	// AdminGetSpendingLimitSpendWithResponse Get Spending Limit Spend
+	//
+	// Get a spending limit's spend in its current window, and when the window resets.
+	//
+	// For the default every user or API key gets, and a group's allowance for each member, each user or key is counted
+	// on their own: `/users` and `/api-keys` list their spend.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/admin/spending-limits/{limit_id}/spend (the `AdminGetSpendingLimitSpend` operationId).
+	AdminGetSpendingLimitSpendWithResponse(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*AdminGetSpendingLimitSpendResponse, error)
 
 	// AdminGetSpendingLimitUsersWithResponse Get Spending Limit Users
 	//
@@ -98534,6 +102841,35 @@ type ClientWithResponsesInterface interface {
 	//
 	// List Organization members and pending invitations.
 	//
+	// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
+	// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
+	// `include_inactive` on every request.
+	//
+	// **Guarantees with a cursor.**
+	// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
+	//   unique and never change, so the order is the same on every request.
+	// - Each membership and each pending invitation is returned at most once, even if members are
+	//   added, removed or deactivated while you page.
+	// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
+	//   is not returned.
+	// - A member removed and added back during the walk gets a new membership, so it can appear again
+	//   under the same `uuid`. Key your export on `uuid` and ignore repeats.
+	// - A member or invitation created during the collection is returned if you reach the end of the
+	//   list after it was created.
+	// - `total` is not computed (`null`), so it cannot change between pages.
+	// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
+	//   exhausted, later pages return it empty while the other continues.
+	// - A page can contain fewer than `page_size` members without being the last one: only a `null`
+	//   `next_cursor` marks the end.
+	//
+	// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
+	// returns `total`, but it will be removed in a future version. Page windows shift when the
+	// organization changes between requests, so use the cursor to read a complete list. The
+	// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
+	// the cursor at any point.
+	//
+	// An invalid `cursor` returns a 400.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/admin/users (the `UsersApiAdminUsersGetUsers` operationId).
@@ -98592,6 +102928,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /v1/admin/users-invite/{invite_uuid} (the `UsersApiAdminUsersDeleteInvite` operationId).
 	UsersApiAdminUsersDeleteInviteWithResponse(ctx context.Context, inviteUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersDeleteInviteResponse, error)
+
+	// UsersApiAdminUsersCreateUserWithBodyWithResponse Create User
+	//
+	// Create one Organization member and return it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+	UsersApiAdminUsersCreateUserWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersCreateUserResponse, error)
+
+	// UsersApiAdminUsersCreateUserWithResponse Create User
+	//
+	// Create one Organization member and return it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+	UsersApiAdminUsersCreateUserWithResponse(ctx context.Context, body UsersApiAdminUsersCreateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersCreateUserResponse, error)
 
 	// UsersApiAdminUsersDeleteUserWithResponse Delete User
 	//
@@ -99225,14 +103579,28 @@ type ClientWithResponsesInterface interface {
 
 	// BillingApiPublicGetBudgetWithResponse Get Budget
 	//
-	// Return the organization's API and Vibe budgets for the current billing period.
+	// Return the API and Vibe budgets for the current billing period.
 	//
-	// Requires the `see_org_inference_usage` permission.
+	// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
+	// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
+	// seats. A user with no seat, or none to show yet, gets a 403.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/billing/budget (the `BillingApiPublicGetBudget` operationId).
 	BillingApiPublicGetBudgetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*BillingApiPublicGetBudgetResponse, error)
+
+	// BillingApiPublicGetMySpendingLimitsWithResponse Get My Spending Limits
+	//
+	// Return the spending limits that apply to the caller, with what was spent toward each.
+	//
+	// With an API key: the key's limits and its owner's. Not the organization's, workspaces' or user groups' shared
+	// limits, though `blocked` says when one of them refuses requests.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/billing/spending-limits/me (the `BillingApiPublicGetMySpendingLimits` operationId).
+	BillingApiPublicGetMySpendingLimitsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*BillingApiPublicGetMySpendingLimitsResponse, error)
 
 	// BillingApiPublicGetSubscriptionWithResponse Get Subscription
 	//
@@ -99701,6 +104069,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents (the `IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost` operationId).
 	IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostWithResponse(ctx context.Context, indexName string, body IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse, error)
+
+	// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBodyWithResponse Delete the documents of a search index that match a filter
+	//
+	// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+	DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBodyWithResponse(ctx context.Context, indexName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse, error)
+
+	// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithResponse Delete the documents of a search index that match a filter
+	//
+	// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+	DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithResponse(ctx context.Context, indexName string, body DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse, error)
 
 	// UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBodyWithResponse Update a document's fields in a managed index
 	//
@@ -100319,7 +104705,7 @@ type ClientWithResponsesInterface interface {
 
 	// LibrariesShareDeleteV1WithBodyWithResponse Delete an access level.
 	//
-	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -100328,7 +104714,7 @@ type ClientWithResponsesInterface interface {
 
 	// LibrariesShareDeleteV1WithResponse Delete an access level.
 	//
-	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+	// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -100838,6 +105224,20 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/observability/projects/{project_slug}/evaluations_v2 (the `GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get` operationId).
 	GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetWithResponse(ctx context.Context, projectSlug string, params *GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetParams, reqEditors ...RequestEditorFn) (*GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetResponse, error)
 
+	// ListScorerTemplatesV1ObservabilityScorerTemplatesGetWithResponse List Mistral scorer templates
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/observability/scorer-templates (the `ListScorerTemplatesV1ObservabilityScorerTemplatesGet` operationId).
+	ListScorerTemplatesV1ObservabilityScorerTemplatesGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse, error)
+
+	// GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetWithResponse Get a Mistral scorer template by slug
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/observability/scorer-templates/{slug} (the `GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet` operationId).
+	GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse, error)
+
 	// ListScorersV1ObservabilityScorersGetWithResponse List scorers
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -100859,6 +105259,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/observability/scorers (the `CreateScorerV1ObservabilityScorersPost` operationId).
 	CreateScorerV1ObservabilityScorersPostWithResponse(ctx context.Context, body CreateScorerV1ObservabilityScorersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScorerV1ObservabilityScorersPostResponse, error)
 
+	// DeleteScorerV1ObservabilityScorersScorerSlugDeleteWithResponse Delete a scorer
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/observability/scorers/{scorer_slug} (the `DeleteScorerV1ObservabilityScorersScorerSlugDelete` operationId).
+	DeleteScorerV1ObservabilityScorersScorerSlugDeleteWithResponse(ctx context.Context, scorerSlug string, reqEditors ...RequestEditorFn) (*DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse, error)
+
 	// GetScorerV1ObservabilityScorersScorerSlugGetWithResponse Get a scorer by slug
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -100879,6 +105286,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/observability/scorers/{scorer_slug} (the `EditScorerV1ObservabilityScorersScorerSlugPatch` operationId).
 	EditScorerV1ObservabilityScorersScorerSlugPatchWithResponse(ctx context.Context, scorerSlug string, body EditScorerV1ObservabilityScorersScorerSlugPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*EditScorerV1ObservabilityScorersScorerSlugPatchResponse, error)
+
+	// GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetWithResponse Get one version of a scorer
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/observability/scorers/{scorer_slug}/versions/{version} (the `GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet` operationId).
+	GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetWithResponse(ctx context.Context, scorerSlug string, version int, reqEditors ...RequestEditorFn) (*GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse, error)
 
 	// AggregateSpansV1ObservabilitySpansAggregatePostWithBodyWithResponse Aggregate spans
 	//
@@ -101173,7 +105587,8 @@ type ClientWithResponsesInterface interface {
 	// admin (`organization_admin`) role instead.
 	//
 	// ``q`` narrows the list to accounts whose name or description contains it. ``order``
-	// sorts by creation time (ascending by default).
+	// sorts by creation time (ascending by default). ``kind`` narrows the list to one
+	// kind of service account; omitted, every kind is returned.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -101225,6 +105640,7 @@ type ClientWithResponsesInterface interface {
 	// Retrieve a service account.
 	//
 	// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+	// Only the former returns the account's `role_ids`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -101235,6 +105651,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update a service account.
 	//
+	// `role_ids`, when set, becomes the account's full set of workspace roles.
 	// Requires the Workspace admin (`workspace_admin`) role.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -101246,12 +105663,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update a service account.
 	//
+	// `role_ids`, when set, becomes the account's full set of workspace roles.
 	// Requires the Workspace admin (`workspace_admin`) role.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/service-accounts/{service_account_id} (the `UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatch` operationId).
 	UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchWithResponse(ctx context.Context, serviceAccountId openapi_types.UUID, body UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchResponse, error)
+
+	// ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostWithResponse Resume Service Account
+	//
+	// Resume a suspended service account so it can authenticate again.
+	//
+	// Requires the Workspace admin (`workspace_admin`) role.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/service-accounts/{service_account_id}/resume (the `ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost` operationId).
+	ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostWithResponse(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse, error)
 
 	// ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetWithResponse List Service Account Roles
 	//
@@ -101285,6 +105714,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/service-accounts/{service_account_id}/roles (the `SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut` operationId).
 	SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutWithResponse(ctx context.Context, serviceAccountId openapi_types.UUID, body SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutResponse, error)
+
+	// SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostWithResponse Suspend Service Account
+	//
+	// Suspend a service account so it can no longer authenticate, until it is resumed.
+	//
+	// Requires the Workspace admin (`workspace_admin`) role.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/service-accounts/{service_account_id}/suspend (the `SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost` operationId).
+	SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostWithResponse(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse, error)
 
 	// ListTriggersV1TriggersGetWithResponse List Triggers
 	//
@@ -101321,6 +105761,31 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/triggers/{trigger_id} (the `GetTriggerV1TriggersTriggerIdGet` operationId).
 	GetTriggerV1TriggersTriggerIdGetWithResponse(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetTriggerV1TriggersTriggerIdGetResponse, error)
 
+	// ActivateTriggerV1TriggersTriggerIdActivatePostWithResponse Activate Trigger
+	//
+	// Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
+	//
+	// Its runs act as its creator, so only the creator restarts them.
+	// A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+	// active trigger is returned unchanged.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/triggers/{trigger_id}/activate (the `ActivateTriggerV1TriggersTriggerIdActivatePost` operationId).
+	ActivateTriggerV1TriggersTriggerIdActivatePostWithResponse(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ActivateTriggerV1TriggersTriggerIdActivatePostResponse, error)
+
+	// DeactivateTriggerV1TriggersTriggerIdDeactivatePostWithResponse Deactivate Trigger
+	//
+	// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+	//
+	// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
+	// including one deactivated after repeated failures.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/triggers/{trigger_id}/deactivate (the `DeactivateTriggerV1TriggersTriggerIdDeactivatePost` operationId).
+	DeactivateTriggerV1TriggersTriggerIdDeactivatePostWithResponse(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse, error)
+
 	// ListTriggerEventsV1TriggersTriggerIdEventsGetWithResponse List Trigger Events
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -101349,8 +105814,13 @@ type ClientWithResponsesInterface interface {
 
 	// UsersApiListWorkspacesWithResponse List Workspaces
 	//
-	// List every workspace the authenticated user is a member of, across all
-	// their organizations, each tagged with the organization it belongs to.
+	// List every workspace the authenticated user can act in, across all their
+	// organizations, each tagged with the organization it belongs to.
+	//
+	// Access is the same rule the auth middleware enforces on a request that
+	// names a workspace: an organization admin reaches every workspace in that
+	// organization, anyone else reaches the ones held directly or through a
+	// group, including grants inherited from an ancestor group.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -101845,6 +106315,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/workflows/runs/{run_id}/history (the `GetRunHistoryV1WorkflowsRunsRunIdHistoryGet` operationId).
 	GetRunHistoryV1WorkflowsRunsRunIdHistoryGetWithResponse(ctx context.Context, runId openapi_types.UUID, params *GetRunHistoryV1WorkflowsRunsRunIdHistoryGetParams, reqEditors ...RequestEditorFn) (*GetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse, error)
+
+	// StreamRunHistoryWithResponse Stream Run History
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/workflows/runs/{run_id}/history/stream (the `StreamRunHistory` operationId).
+	StreamRunHistoryWithResponse(ctx context.Context, runId openapi_types.UUID, params *StreamRunHistoryParams, reqEditors ...RequestEditorFn) (*StreamRunHistoryResponse, error)
 
 	// GetSchedulesV1WorkflowsSchedulesGetWithResponse Get Schedules
 	//
@@ -102472,16 +106949,30 @@ func (r GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsResponse) ContentT
 	return ""
 }
 
+// UsersApiAdminApiKeysGetApiKeysResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminApiKeysGetApiKeys
+type UsersApiAdminApiKeysGetApiKeysResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminApiKeysGetApiKeysResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminAPIKeysOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminApiKeysGetApiKeysResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminApiKeysGetApiKeysResponse) GetJSON200() *AdminAPIKeysOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminApiKeysGetApiKeysResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102513,16 +107004,30 @@ func (r UsersApiAdminApiKeysGetApiKeysResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminApiKeysCreateApiKeyResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminApiKeysCreateApiKey
+type UsersApiAdminApiKeysCreateApiKeyResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminApiKeysCreateApiKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminCreatedAPIKeyOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminApiKeysCreateApiKeyResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminApiKeysCreateApiKeyResponse) GetJSON200() *AdminCreatedAPIKeyOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminApiKeysCreateApiKeyResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102554,16 +107059,30 @@ func (r UsersApiAdminApiKeysCreateApiKeyResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminApiKeysDeleteApiKeyResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminApiKeysDeleteApiKey
+type UsersApiAdminApiKeysDeleteApiKeyResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminApiKeysDeleteApiKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DeleteAPIKeyOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminApiKeysDeleteApiKeyResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminApiKeysDeleteApiKeyResponse) GetJSON200() *DeleteAPIKeyOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminApiKeysDeleteApiKeyResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102595,16 +107114,37 @@ func (r UsersApiAdminApiKeysDeleteApiKeyResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminAuditLogsGetAuditLogsResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminAuditLogsGetAuditLogs
+type UsersApiAdminAuditLogsGetAuditLogsResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminAuditLogsGetAuditLogsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]AuditLogOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *AdminErrorOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminAuditLogsGetAuditLogsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminAuditLogsGetAuditLogsResponse) GetJSON200() *[]AuditLogOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminAuditLogsGetAuditLogsResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UsersApiAdminAuditLogsGetAuditLogsResponse) GetJSON500() *AdminErrorOUT {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -102636,16 +107176,92 @@ func (r UsersApiAdminAuditLogsGetAuditLogsResponse) ContentType() string {
 	return ""
 }
 
+type AdminListSeatBudgetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminSeatBudgetsOut
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AdminBudgetErrorOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *AdminBudgetErrorOut
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminListSeatBudgetsResponse) GetJSON200() *AdminSeatBudgetsOut {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminListSeatBudgetsResponse) GetJSON404() *AdminBudgetErrorOut {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminListSeatBudgetsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r AdminListSeatBudgetsResponse) GetJSON503() *AdminBudgetErrorOut {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminListSeatBudgetsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminListSeatBudgetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminListSeatBudgetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminListSeatBudgetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// UsersApiAdminRateLimitsGetRateLimitsResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminRateLimitsGetRateLimits
+type UsersApiAdminRateLimitsGetRateLimitsResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminRateLimitsGetRateLimitsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *RateLimitsOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminRateLimitsGetRateLimitsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminRateLimitsGetRateLimitsResponse) GetJSON200() *RateLimitsOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminRateLimitsGetRateLimitsResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102677,16 +107293,30 @@ func (r UsersApiAdminRateLimitsGetRateLimitsResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminRolesGetRolesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminRolesGetRoles
+type UsersApiAdminRolesGetRolesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminRolesGetRolesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *RolesOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminRolesGetRolesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminRolesGetRolesResponse) GetJSON200() *RolesOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminRolesGetRolesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102718,6 +107348,11 @@ func (r UsersApiAdminRolesGetRolesResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminScimSyncTriggerScimSyncResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminScimSyncTriggerScimSync
+type UsersApiAdminScimSyncTriggerScimSyncResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminScimSyncTriggerScimSyncResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -102725,6 +107360,10 @@ type UsersApiAdminScimSyncTriggerScimSyncResponse struct {
 	JSON202 *AdminScimSyncTriggerOUT
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *AdminScimSyncActiveRunOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminScimSyncTriggerScimSyncResponse429Headers
 }
 
 // GetJSON202 returns the response for an HTTP 202 `application/json` response
@@ -102735,6 +107374,11 @@ func (r UsersApiAdminScimSyncTriggerScimSyncResponse) GetJSON202() *AdminScimSyn
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
 func (r UsersApiAdminScimSyncTriggerScimSyncResponse) GetJSON409() *AdminScimSyncActiveRunOUT {
 	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminScimSyncTriggerScimSyncResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102766,16 +107410,30 @@ func (r UsersApiAdminScimSyncTriggerScimSyncResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminScimSyncGetScimSyncRunResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminScimSyncGetScimSyncRun
+type UsersApiAdminScimSyncGetScimSyncRunResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminScimSyncGetScimSyncRunResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminScimSyncRunOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminScimSyncGetScimSyncRunResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminScimSyncGetScimSyncRunResponse) GetJSON200() *AdminScimSyncRunOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminScimSyncGetScimSyncRunResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102807,16 +107465,30 @@ func (r UsersApiAdminScimSyncGetScimSyncRunResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminSpendLimitsGetSpendLimitsResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminSpendLimitsGetSpendLimits
+type UsersApiAdminSpendLimitsGetSpendLimitsResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminSpendLimitsGetSpendLimitsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *LimitsOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminSpendLimitsGetSpendLimitsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminSpendLimitsGetSpendLimitsResponse) GetJSON200() *LimitsOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminSpendLimitsGetSpendLimitsResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102848,16 +107520,30 @@ func (r UsersApiAdminSpendLimitsGetSpendLimitsResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminSpendLimitsUpdateSpendLimitsResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminSpendLimitsUpdateSpendLimits
+type UsersApiAdminSpendLimitsUpdateSpendLimitsResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminSpendLimitsUpdateSpendLimitsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *LimitsOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminSpendLimitsUpdateSpendLimitsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminSpendLimitsUpdateSpendLimitsResponse) GetJSON200() *LimitsOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminSpendLimitsUpdateSpendLimitsResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -102883,6 +107569,95 @@ func (r UsersApiAdminSpendLimitsUpdateSpendLimitsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UsersApiAdminSpendLimitsUpdateSpendLimitsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminGetSpendingCapResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SpendingCapResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminGetSpendingCapResponse) GetJSON200() *SpendingCapResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminGetSpendingCapResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminGetSpendingCapResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminGetSpendingCapResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminGetSpendingCapResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminUpdateSpendingCapResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SpendingCapResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminUpdateSpendingCapResponse) GetJSON200() *SpendingCapResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminUpdateSpendingCapResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminUpdateSpendingCapResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminUpdateSpendingCapResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminUpdateSpendingCapResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminUpdateSpendingCapResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -103082,11 +107857,268 @@ func (r AdminGetAppliedSpendingLimitsResponse) ContentType() string {
 	return ""
 }
 
+type AdminListSpendingLimitExemptionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminExemptionsOut
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *AdminLimitErrorOut
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AdminLimitErrorOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminListSpendingLimitExemptionsResponse) GetJSON200() *AdminExemptionsOut {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminListSpendingLimitExemptionsResponse) GetJSON400() *AdminLimitErrorOut {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminListSpendingLimitExemptionsResponse) GetJSON404() *AdminLimitErrorOut {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminListSpendingLimitExemptionsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminListSpendingLimitExemptionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminListSpendingLimitExemptionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminListSpendingLimitExemptionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminListSpendingLimitExemptionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminCreateSpendingLimitExemptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AdminExemptionOut
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *AdminLimitErrorOut
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AdminLimitErrorOut
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AdminLimitErrorOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r AdminCreateSpendingLimitExemptionResponse) GetJSON201() *AdminExemptionOut {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminCreateSpendingLimitExemptionResponse) GetJSON400() *AdminLimitErrorOut {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminCreateSpendingLimitExemptionResponse) GetJSON404() *AdminLimitErrorOut {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AdminCreateSpendingLimitExemptionResponse) GetJSON409() *AdminLimitErrorOut {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminCreateSpendingLimitExemptionResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminCreateSpendingLimitExemptionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminCreateSpendingLimitExemptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminCreateSpendingLimitExemptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminCreateSpendingLimitExemptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminDeleteSpendingLimitExemptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *AdminLimitErrorOut
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *AdminLimitErrorOut
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AdminLimitErrorOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminDeleteSpendingLimitExemptionResponse) GetJSON400() *AdminLimitErrorOut {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminDeleteSpendingLimitExemptionResponse) GetJSON403() *AdminLimitErrorOut {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminDeleteSpendingLimitExemptionResponse) GetJSON404() *AdminLimitErrorOut {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminDeleteSpendingLimitExemptionResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminDeleteSpendingLimitExemptionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminDeleteSpendingLimitExemptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminDeleteSpendingLimitExemptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminDeleteSpendingLimitExemptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminGetSpendingLimitExemptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminExemptionOut
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *AdminLimitErrorOut
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AdminLimitErrorOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminGetSpendingLimitExemptionResponse) GetJSON200() *AdminExemptionOut {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminGetSpendingLimitExemptionResponse) GetJSON400() *AdminLimitErrorOut {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminGetSpendingLimitExemptionResponse) GetJSON404() *AdminLimitErrorOut {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminGetSpendingLimitExemptionResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminGetSpendingLimitExemptionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminGetSpendingLimitExemptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminGetSpendingLimitExemptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminGetSpendingLimitExemptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AdminDeleteSpendingLimitResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *AdminLimitErrorOut
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *AdminLimitErrorOut
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *AdminLimitErrorOut
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -103096,6 +108128,11 @@ type AdminDeleteSpendingLimitResponse struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r AdminDeleteSpendingLimitResponse) GetJSON400() *AdminLimitErrorOut {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminDeleteSpendingLimitResponse) GetJSON403() *AdminLimitErrorOut {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -103206,6 +108243,8 @@ type AdminUpdateSpendingLimitResponse struct {
 	JSON200 *AdminLimitOut
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *AdminLimitErrorOut
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *AdminLimitErrorOut
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *AdminLimitErrorOut
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -103220,6 +108259,11 @@ func (r AdminUpdateSpendingLimitResponse) GetJSON200() *AdminLimitOut {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r AdminUpdateSpendingLimitResponse) GetJSON400() *AdminLimitErrorOut {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminUpdateSpendingLimitResponse) GetJSON403() *AdminLimitErrorOut {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -103323,6 +108367,68 @@ func (r AdminGetSpendingLimitApiKeysResponse) ContentType() string {
 	return ""
 }
 
+type AdminGetSpendingLimitSpendResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminLimitSpendOut
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *AdminLimitErrorOut
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AdminLimitErrorOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminGetSpendingLimitSpendResponse) GetJSON200() *AdminLimitSpendOut {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminGetSpendingLimitSpendResponse) GetJSON400() *AdminLimitErrorOut {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminGetSpendingLimitSpendResponse) GetJSON404() *AdminLimitErrorOut {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminGetSpendingLimitSpendResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminGetSpendingLimitSpendResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminGetSpendingLimitSpendResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminGetSpendingLimitSpendResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminGetSpendingLimitSpendResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AdminGetSpendingLimitUsersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -103385,16 +108491,30 @@ func (r AdminGetSpendingLimitUsersResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsageGetUsageResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsageGetUsage
+type UsersApiAdminUsageGetUsageResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsageGetUsageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UsageOUTJSON
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsageGetUsageResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsageGetUsageResponse) GetJSON200() *UsageOUTJSON {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsageGetUsageResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103474,16 +108594,30 @@ func (r UsersApiAdminUsageQueryUsageResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUserGroupsGetUserGroupsResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsGetUserGroups
+type UsersApiAdminUserGroupsGetUserGroupsResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsGetUserGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserGroupsOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsGetUserGroupsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUserGroupsGetUserGroupsResponse) GetJSON200() *AdminUserGroupsOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsGetUserGroupsResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103515,16 +108649,30 @@ func (r UsersApiAdminUserGroupsGetUserGroupsResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUserGroupsCreateUserGroupResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsCreateUserGroup
+type UsersApiAdminUserGroupsCreateUserGroupResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsCreateUserGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserGroupOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsCreateUserGroupResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUserGroupsCreateUserGroupResponse) GetJSON200() *AdminUserGroupOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsCreateUserGroupResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103556,9 +108704,23 @@ func (r UsersApiAdminUserGroupsCreateUserGroupResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsProvisionGroupToWorkspace
+type UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103590,9 +108752,23 @@ func (r UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse) ContentType() 
 	return ""
 }
 
+// UsersApiAdminUserGroupsDeleteUserGroupResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsDeleteUserGroup
+type UsersApiAdminUserGroupsDeleteUserGroupResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsDeleteUserGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsDeleteUserGroupResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsDeleteUserGroupResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103624,16 +108800,30 @@ func (r UsersApiAdminUserGroupsDeleteUserGroupResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUserGroupsGetUserGroupResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsGetUserGroup
+type UsersApiAdminUserGroupsGetUserGroupResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsGetUserGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserGroupOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsGetUserGroupResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUserGroupsGetUserGroupResponse) GetJSON200() *AdminUserGroupOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsGetUserGroupResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103665,16 +108855,30 @@ func (r UsersApiAdminUserGroupsGetUserGroupResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUserGroupsUpdateUserGroupResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsUpdateUserGroup
+type UsersApiAdminUserGroupsUpdateUserGroupResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsUpdateUserGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserGroupOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsUpdateUserGroupResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUserGroupsUpdateUserGroupResponse) GetJSON200() *AdminUserGroupOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsUpdateUserGroupResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103706,9 +108910,23 @@ func (r UsersApiAdminUserGroupsUpdateUserGroupResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUserGroupsRemoveUsersFromGroupResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsRemoveUsersFromGroup
+type UsersApiAdminUserGroupsRemoveUsersFromGroupResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsRemoveUsersFromGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsRemoveUsersFromGroupResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsRemoveUsersFromGroupResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103740,16 +108958,30 @@ func (r UsersApiAdminUserGroupsRemoveUsersFromGroupResponse) ContentType() strin
 	return ""
 }
 
+// UsersApiAdminUserGroupsGetUserGroupMembersResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsGetUserGroupMembers
+type UsersApiAdminUserGroupsGetUserGroupMembersResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsGetUserGroupMembersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserGroupMembersOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsGetUserGroupMembersResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUserGroupsGetUserGroupMembersResponse) GetJSON200() *AdminUserGroupMembersOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsGetUserGroupMembersResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103781,9 +109013,23 @@ func (r UsersApiAdminUserGroupsGetUserGroupMembersResponse) ContentType() string
 	return ""
 }
 
+// UsersApiAdminUserGroupsAssignUsersToGroupResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsAssignUsersToGroup
+type UsersApiAdminUserGroupsAssignUsersToGroupResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsAssignUsersToGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsAssignUsersToGroupResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsAssignUsersToGroupResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103815,9 +109061,23 @@ func (r UsersApiAdminUserGroupsAssignUsersToGroupResponse) ContentType() string 
 	return ""
 }
 
+// UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse429Headers the declared response headers of an HTTP 429 response for UsersAdminUserGroupsUpdateUserGroupOrganizationRole
+type UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103849,16 +109109,30 @@ func (r UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse) ContentType
 	return ""
 }
 
+// UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse429Headers the declared response headers of an HTTP 429 response for UsersAdminUserGroupsGetGroupWorkspaceAssignments
+type UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GroupWorkspaceAssignmentsOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse) GetJSON200() *GroupWorkspaceAssignmentsOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103890,9 +109164,23 @@ func (r UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse) ContentType() 
 	return ""
 }
 
+// UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUserGroupsAssignGroupToWorkspace
+type UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103924,9 +109212,23 @@ func (r UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse) ContentType() str
 	return ""
 }
 
+// UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse429Headers the declared response headers of an HTTP 429 response for UsersAdminUserGroupsRemoveGroupFromWorkspace
+type UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103958,9 +109260,23 @@ func (r UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse) ContentType() stri
 	return ""
 }
 
+// UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse429Headers the declared response headers of an HTTP 429 response for UsersAdminUserGroupsUpdateGroupWorkspaceAssignment
+type UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -103992,16 +109308,30 @@ func (r UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse) ContentType(
 	return ""
 }
 
+// UsersApiAdminUsersGetUsersResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersGetUsers
+type UsersApiAdminUsersGetUsersResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersGetUsersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OrganizationAdminUsersOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersGetUsersResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersGetUsersResponse) GetJSON200() *OrganizationAdminUsersOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersGetUsersResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104033,16 +109363,30 @@ func (r UsersApiAdminUsersGetUsersResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersCreateUsersResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersCreateUsers
+type UsersApiAdminUsersCreateUsersResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersCreateUsersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OrganizationUsersCreateOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersCreateUsersResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersCreateUsersResponse) GetJSON200() *OrganizationUsersCreateOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersCreateUsersResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104074,16 +109418,30 @@ func (r UsersApiAdminUsersCreateUsersResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersGetInviteResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersGetInvite
+type UsersApiAdminUsersGetInviteResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersGetInviteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]OrganizationUserInviteOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersGetInviteResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersGetInviteResponse) GetJSON200() *[]OrganizationUserInviteOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersGetInviteResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104115,16 +109473,30 @@ func (r UsersApiAdminUsersGetInviteResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersInviteUsersResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersInviteUsers
+type UsersApiAdminUsersInviteUsersResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersInviteUsersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OrganizationInvitesCreateOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersInviteUsersResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersInviteUsersResponse) GetJSON200() *OrganizationInvitesCreateOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersInviteUsersResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104156,16 +109528,30 @@ func (r UsersApiAdminUsersInviteUsersResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersDeleteInviteResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersDeleteInvite
+type UsersApiAdminUsersDeleteInviteResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersDeleteInviteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DeleteInviteOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersDeleteInviteResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersDeleteInviteResponse) GetJSON200() *DeleteInviteOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersDeleteInviteResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104197,16 +109583,92 @@ func (r UsersApiAdminUsersDeleteInviteResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersCreateUserResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersCreateUser
+type UsersApiAdminUsersCreateUserResponse429Headers struct {
+	RetryAfter *int
+}
+
+type UsersApiAdminUsersCreateUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminUserOUT
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AdminUserAlreadyMemberOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersCreateUserResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsersApiAdminUsersCreateUserResponse) GetJSON200() *AdminUserOUT {
+	return r.JSON200
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UsersApiAdminUsersCreateUserResponse) GetJSON409() *AdminUserAlreadyMemberOUT {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersCreateUserResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r UsersApiAdminUsersCreateUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsersApiAdminUsersCreateUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsersApiAdminUsersCreateUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsersApiAdminUsersCreateUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// UsersApiAdminUsersDeleteUserResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersDeleteUser
+type UsersApiAdminUsersDeleteUserResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersDeleteUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DeleteOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersDeleteUserResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersDeleteUserResponse) GetJSON200() *DeleteOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersDeleteUserResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104238,16 +109700,30 @@ func (r UsersApiAdminUsersDeleteUserResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersGetUserResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersGetUser
+type UsersApiAdminUsersGetUserResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersGetUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersGetUserResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersGetUserResponse) GetJSON200() *AdminUserOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersGetUserResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104279,16 +109755,30 @@ func (r UsersApiAdminUsersGetUserResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersUpdateUserResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersUpdateUser
+type UsersApiAdminUsersUpdateUserResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersUpdateUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminOrganizationMemberOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersUpdateUserResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersUpdateUserResponse) GetJSON200() *AdminOrganizationMemberOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersUpdateUserResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104320,16 +109810,30 @@ func (r UsersApiAdminUsersUpdateUserResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersDeactivateUserResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersDeactivateUser
+type UsersApiAdminUsersDeactivateUserResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersDeactivateUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DeactivateUserOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersDeactivateUserResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersDeactivateUserResponse) GetJSON200() *DeactivateUserOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersDeactivateUserResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104361,16 +109865,30 @@ func (r UsersApiAdminUsersDeactivateUserResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersReactivateUserResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersReactivateUser
+type UsersApiAdminUsersReactivateUserResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersReactivateUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ReactivateUserOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersReactivateUserResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersReactivateUserResponse) GetJSON200() *ReactivateUserOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersReactivateUserResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104402,16 +109920,30 @@ func (r UsersApiAdminUsersReactivateUserResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminUsersGetUserWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminUsersGetUserWorkspaces
+type UsersApiAdminUsersGetUserWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminUsersGetUserWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminUserWorkspacesOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminUsersGetUserWorkspacesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminUsersGetUserWorkspacesResponse) GetJSON200() *AdminUserWorkspacesOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminUsersGetUserWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104443,16 +109975,30 @@ func (r UsersApiAdminUsersGetUserWorkspacesResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminWorkspacesGetWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesGetWorkspaces
+type UsersApiAdminWorkspacesGetWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesGetWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *WorkspacesOut
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesGetWorkspacesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesGetWorkspacesResponse) GetJSON200() *WorkspacesOut {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesGetWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104484,16 +110030,30 @@ func (r UsersApiAdminWorkspacesGetWorkspacesResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminWorkspacesCreateWorkspaceResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesCreateWorkspace
+type UsersApiAdminWorkspacesCreateWorkspaceResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesCreateWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminWorkspaceEnrichedOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesCreateWorkspaceResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesCreateWorkspaceResponse) GetJSON200() *AdminWorkspaceEnrichedOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesCreateWorkspaceResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104525,9 +110085,23 @@ func (r UsersApiAdminWorkspacesCreateWorkspaceResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminWorkspacesDeleteWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesDeleteWorkspaces
+type UsersApiAdminWorkspacesDeleteWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesDeleteWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesDeleteWorkspacesResponse429Headers
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesDeleteWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104559,16 +110133,30 @@ func (r UsersApiAdminWorkspacesDeleteWorkspacesResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminWorkspacesUpdateWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesUpdateWorkspaces
+type UsersApiAdminWorkspacesUpdateWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesUpdateWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *WorkspaceOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesUpdateWorkspacesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesUpdateWorkspacesResponse) GetJSON200() *WorkspaceOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesUpdateWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104600,16 +110188,30 @@ func (r UsersApiAdminWorkspacesUpdateWorkspacesResponse) ContentType() string {
 	return ""
 }
 
+// UsersApiAdminWorkspacesAddUsersWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesAddUsersWorkspaces
+type UsersApiAdminWorkspacesAddUsersWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesAddUsersWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AddUsersToWorkspaceOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesAddUsersWorkspacesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesAddUsersWorkspacesResponse) GetJSON200() *AddUsersToWorkspaceOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesAddUsersWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104641,16 +110243,30 @@ func (r UsersApiAdminWorkspacesAddUsersWorkspacesResponse) ContentType() string 
 	return ""
 }
 
+// UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesRemoveUsersWorkspaces
+type UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *RemoveWorkspaceMembersOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse) GetJSON200() *RemoveWorkspaceMembersOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104682,16 +110298,30 @@ func (r UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse) ContentType() stri
 	return ""
 }
 
+// UsersApiAdminWorkspacesListWorkspaceUsersResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesListWorkspaceUsers
+type UsersApiAdminWorkspacesListWorkspaceUsersResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesListWorkspaceUsersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AdminWorkspaceUsersOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesListWorkspaceUsersResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesListWorkspaceUsersResponse) GetJSON200() *AdminWorkspaceUsersOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesListWorkspaceUsersResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -104723,16 +110353,30 @@ func (r UsersApiAdminWorkspacesListWorkspaceUsersResponse) ContentType() string 
 	return ""
 }
 
+// UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse429Headers the declared response headers of an HTTP 429 response for UsersApiAdminWorkspacesAddOrUpdateUsersWorkspaces
+type UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse429Headers struct {
+	RetryAfter *int
+}
+
 type UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AddOrUpdateUsersToWorkspaceOUT
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitExceededOUT
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse) GetJSON200() *AddOrUpdateUsersToWorkspaceOUT {
 	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse) GetJSON429() *RateLimitExceededOUT {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -106585,6 +112229,47 @@ func (r BillingApiPublicGetBudgetResponse) ContentType() string {
 	return ""
 }
 
+type BillingApiPublicGetMySpendingLimitsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetMySpendingLimitsResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BillingApiPublicGetMySpendingLimitsResponse) GetJSON200() *GetMySpendingLimitsResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r BillingApiPublicGetMySpendingLimitsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingApiPublicGetMySpendingLimitsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingApiPublicGetMySpendingLimitsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BillingApiPublicGetMySpendingLimitsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type BillingApiPublicGetSubscriptionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -108008,8 +113693,10 @@ type CreateIndexV1ContextSearchIndexesPostResponse struct {
 	HTTPResponse *http.Response
 	// JSON202 the response for an HTTP 202 `application/json` response
 	JSON202 *ManagedIndexResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *IndexRefusedResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody
 	// Headers202 the parsed response headers for an HTTP 202 response
 	Headers202 *CreateIndexV1ContextSearchIndexesPostResponse202Headers
 }
@@ -108019,8 +113706,13 @@ func (r CreateIndexV1ContextSearchIndexesPostResponse) GetJSON202() *ManagedInde
 	return r.JSON202
 }
 
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateIndexV1ContextSearchIndexesPostResponse) GetJSON409() *IndexRefusedResponse {
+	return r.JSON409
+}
+
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r CreateIndexV1ContextSearchIndexesPostResponse) GetJSON422() *HTTPValidationError {
+func (r CreateIndexV1ContextSearchIndexesPostResponse) GetJSON422() *CreateIndexV1ContextSearchIndexesPost422JSONResponseBody {
 	return r.JSON422
 }
 
@@ -108328,6 +114020,61 @@ func (r IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse) Sta
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeleteDocumentsByFilterResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *[]DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) GetJSON200() *DeleteDocumentsByFilterResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) GetJSON400() *[]DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item {
+	return r.JSON400
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -112317,7 +118064,7 @@ type GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *EvaluationRunV2Response
+	JSON200 *EvaluationRunV2WithRefsResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ObservabilityError
 	// JSON404 the response for an HTTP 404 `application/json` response
@@ -112331,7 +118078,7 @@ type GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetResponse) GetJSON200() *EvaluationRunV2Response {
+func (r GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetResponse) GetJSON200() *EvaluationRunV2WithRefsResponse {
 	return r.JSON200
 }
 
@@ -114054,6 +119801,158 @@ func (r GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Ge
 	return ""
 }
 
+type ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListScorerTemplatesResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetJSON200() *ListScorerTemplatesResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScorerTemplate
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetJSON200() *ScorerTemplate {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListScorersV1ObservabilityScorersGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -114206,6 +120105,75 @@ func (r CreateScorerV1ObservabilityScorersPostResponse) ContentType() string {
 	return ""
 }
 
+type DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetScorerV1ObservabilityScorersScorerSlugGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -114352,6 +120320,82 @@ func (r EditScorerV1ObservabilityScorersScorerSlugPatchResponse) StatusCode() in
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EditScorerV1ObservabilityScorersScorerSlugPatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScorerVersion
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetJSON200() *ScorerVersion {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -116122,6 +122166,54 @@ func (r UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchResponse) Cont
 	return ""
 }
 
+type ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceAccount
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse) GetJSON200() *ServiceAccount {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -116212,6 +122304,54 @@ func (r SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutResponse)
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceAccount
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse) GetJSON200() *ServiceAccount {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -116397,6 +122537,102 @@ func (r GetTriggerV1TriggersTriggerIdGetResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetTriggerV1TriggersTriggerIdGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActivateTriggerV1TriggersTriggerIdActivatePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Trigger
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActivateTriggerV1TriggersTriggerIdActivatePostResponse) GetJSON200() *Trigger {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ActivateTriggerV1TriggersTriggerIdActivatePostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ActivateTriggerV1TriggersTriggerIdActivatePostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActivateTriggerV1TriggersTriggerIdActivatePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActivateTriggerV1TriggersTriggerIdActivatePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActivateTriggerV1TriggersTriggerIdActivatePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Trigger
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse) GetJSON200() *Trigger {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -118787,6 +125023,47 @@ func (r GetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse) ContentType() strin
 	return ""
 }
 
+type StreamRunHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r StreamRunHistoryResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r StreamRunHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StreamRunHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StreamRunHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StreamRunHistoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetSchedulesV1WorkflowsSchedulesGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -120445,15 +126722,42 @@ func (c *ClientWithResponses) UsersApiAdminApiKeysDeleteApiKeyWithResponse(ctx c
 //
 // List audit log entries for the Organization.
 //
+// **Deprecated.** Use `GET /v2/admin/audit-logs`, which pages with a cursor. Paging this route with
+// `before` or `after` skips or repeats entries that share a creation time.
+//
+// Answers 500 with error code 16003 when the query exceeds its time limit; narrow the filters and retry.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/admin/audit-logs (the `UsersApiAdminAuditLogsGetAuditLogs` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) UsersApiAdminAuditLogsGetAuditLogsWithResponse(ctx context.Context, params *UsersApiAdminAuditLogsGetAuditLogsParams, reqEditors ...RequestEditorFn) (*UsersApiAdminAuditLogsGetAuditLogsResponse, error) {
 	rsp, err := c.UsersApiAdminAuditLogsGetAuditLogs(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUsersApiAdminAuditLogsGetAuditLogsResponse(rsp)
+}
+
+// AdminListSeatBudgetsWithResponse List Seat Budgets
+//
+// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
+// cap and when it resets, largest use first.
+//
+// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
+// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
+// enforces each seat's month, the list is empty and the amounts are null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/admin/budget/seats (the `AdminListSeatBudgets` operationId).
+func (c *ClientWithResponses) AdminListSeatBudgetsWithResponse(ctx context.Context, params *AdminListSeatBudgetsParams, reqEditors ...RequestEditorFn) (*AdminListSeatBudgetsResponse, error) {
+	rsp, err := c.AdminListSeatBudgets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminListSeatBudgetsResponse(rsp)
 }
 
 // UsersApiAdminRateLimitsGetRateLimitsWithResponse Get Rate Limits
@@ -120546,12 +126850,16 @@ func (c *ClientWithResponses) UsersApiAdminScimSyncGetScimSyncRunWithResponse(ct
 //
 // Get the organization's monthly cap on what it is billed beyond its included usage, with this month's usage.
 //
+// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+//
 // The spending limits on all usage (organization, workspace, user group, user, API key) are at
 // `/v1/admin/spending-limits`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsGetSpendLimits` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) UsersApiAdminSpendLimitsGetSpendLimitsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UsersApiAdminSpendLimitsGetSpendLimitsResponse, error) {
 	rsp, err := c.UsersApiAdminSpendLimitsGetSpendLimits(ctx, reqEditors...)
 	if err != nil {
@@ -120564,12 +126872,16 @@ func (c *ClientWithResponses) UsersApiAdminSpendLimitsGetSpendLimitsWithResponse
 //
 // Set or remove the organization's monthly cap on what it is billed beyond its included usage.
 //
+// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+//
 // The spending limits on all usage (organization, workspace, user group, user, API key) are at
 // `/v1/admin/spending-limits`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) UsersApiAdminSpendLimitsUpdateSpendLimitsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersApiAdminSpendLimitsUpdateSpendLimitsResponse, error) {
 	rsp, err := c.UsersApiAdminSpendLimitsUpdateSpendLimitsWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -120582,12 +126894,15 @@ func (c *ClientWithResponses) UsersApiAdminSpendLimitsUpdateSpendLimitsWithBodyW
 //
 // Set or remove the organization's monthly cap on what it is billed beyond its included usage.
 //
+// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+//
 // The spending limits on all usage (organization, workspace, user group, user, API key) are at
 // `/v1/admin/spending-limits`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/admin/spend-limit (the `UsersApiAdminSpendLimitsUpdateSpendLimits` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) UsersApiAdminSpendLimitsUpdateSpendLimitsWithResponse(ctx context.Context, body UsersApiAdminSpendLimitsUpdateSpendLimitsJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminSpendLimitsUpdateSpendLimitsResponse, error) {
 	rsp, err := c.UsersApiAdminSpendLimitsUpdateSpendLimits(ctx, body, reqEditors...)
 	if err != nil {
@@ -120596,12 +126911,65 @@ func (c *ClientWithResponses) UsersApiAdminSpendLimitsUpdateSpendLimitsWithRespo
 	return ParseUsersApiAdminSpendLimitsUpdateSpendLimitsResponse(rsp)
 }
 
+// AdminGetSpendingCapWithResponse Get Admin Spending Cap
+//
+// Get the organization's spending cap, the monthly cap on what it is billed beyond its included usage, with
+// this month's billed usage.
+//
+// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/admin/spending-cap (the `AdminGetSpendingCap` operationId).
+func (c *ClientWithResponses) AdminGetSpendingCapWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AdminGetSpendingCapResponse, error) {
+	rsp, err := c.AdminGetSpendingCap(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminGetSpendingCapResponse(rsp)
+}
+
+// AdminUpdateSpendingCapWithBodyWithResponse Update Admin Spending Cap
+//
+// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+//
+// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+func (c *ClientWithResponses) AdminUpdateSpendingCapWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminUpdateSpendingCapResponse, error) {
+	rsp, err := c.AdminUpdateSpendingCapWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminUpdateSpendingCapResponse(rsp)
+}
+
+// AdminUpdateSpendingCapWithResponse Update Admin Spending Cap
+//
+// Set or remove the organization's spending cap, the monthly cap on what it is billed beyond its included usage.
+//
+// The spending limits, which count all usage, are at `/v1/admin/spending-limits`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/admin/spending-cap (the `AdminUpdateSpendingCap` operationId).
+func (c *ClientWithResponses) AdminUpdateSpendingCapWithResponse(ctx context.Context, body AdminUpdateSpendingCapJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminUpdateSpendingCapResponse, error) {
+	rsp, err := c.AdminUpdateSpendingCap(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminUpdateSpendingCapResponse(rsp)
+}
+
 // AdminListSpendingLimitsWithResponse List Spending Limits
 //
-// List the organization's spending limits, each with its usage in the current window.
+// List the organization's spending limits. Each one's spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
+// Exemptions are listed at `/v1/admin/spending-limits/exemptions`.
 //
 // These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-// included usage is a different limit: `/v1/admin/spend-limit`.
+// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -120619,7 +126987,10 @@ func (c *ClientWithResponses) AdminListSpendingLimitsWithResponse(ctx context.Co
 // Create a spending limit. A 409 names the limit the subject already has on that product and window.
 //
 // These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-// included usage is a different limit: `/v1/admin/spend-limit`.
+// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+//
+// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+// in place of `target`, but deprecated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -120637,7 +127008,10 @@ func (c *ClientWithResponses) AdminCreateSpendingLimitWithBodyWithResponse(ctx c
 // Create a spending limit. A 409 names the limit the subject already has on that product and window.
 //
 // These limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its
-// included usage is a different limit: `/v1/admin/spend-limit`.
+// included usage is a different limit, the spending cap: `/v1/admin/spending-cap`.
+//
+// The flat `scope`, `subject_id` and `group_kind` fields, with a null `amount` for an exemption, are still accepted
+// in place of `target`, but deprecated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -120665,9 +127039,91 @@ func (c *ClientWithResponses) AdminGetAppliedSpendingLimitsWithResponse(ctx cont
 	return ParseAdminGetAppliedSpendingLimitsResponse(rsp)
 }
 
+// AdminListSpendingLimitExemptionsWithResponse List Spending Limit Exemptions
+//
+// List the organization's exemptions: the users, API keys and user groups' members freed from the defaults.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/admin/spending-limits/exemptions (the `AdminListSpendingLimitExemptions` operationId).
+func (c *ClientWithResponses) AdminListSpendingLimitExemptionsWithResponse(ctx context.Context, params *AdminListSpendingLimitExemptionsParams, reqEditors ...RequestEditorFn) (*AdminListSpendingLimitExemptionsResponse, error) {
+	rsp, err := c.AdminListSpendingLimitExemptions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminListSpendingLimitExemptionsResponse(rsp)
+}
+
+// AdminCreateSpendingLimitExemptionWithBodyWithResponse Create Spending Limit Exemption
+//
+// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+//
+// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+func (c *ClientWithResponses) AdminCreateSpendingLimitExemptionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminCreateSpendingLimitExemptionResponse, error) {
+	rsp, err := c.AdminCreateSpendingLimitExemptionWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminCreateSpendingLimitExemptionResponse(rsp)
+}
+
+// AdminCreateSpendingLimitExemptionWithResponse Create Spending Limit Exemption
+//
+// Exempt a user or an API key from the default, or a user group's members from the default every user gets.
+//
+// A user's exemption also frees them from their groups' limits for each member. A 409 names the exemption already
+// saved, or answers `error_code` 40021 when the subject has limits of its own: delete them first.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/admin/spending-limits/exemptions (the `AdminCreateSpendingLimitExemption` operationId).
+func (c *ClientWithResponses) AdminCreateSpendingLimitExemptionWithResponse(ctx context.Context, body AdminCreateSpendingLimitExemptionJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminCreateSpendingLimitExemptionResponse, error) {
+	rsp, err := c.AdminCreateSpendingLimitExemption(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminCreateSpendingLimitExemptionResponse(rsp)
+}
+
+// AdminDeleteSpendingLimitExemptionWithResponse Delete Spending Limit Exemption
+//
+// Delete an exemption: the subject is held by the defaults again. One Mistral set (`locked`) can't be deleted:
+// 403 with `error_code` 40040.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminDeleteSpendingLimitExemption` operationId).
+func (c *ClientWithResponses) AdminDeleteSpendingLimitExemptionWithResponse(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*AdminDeleteSpendingLimitExemptionResponse, error) {
+	rsp, err := c.AdminDeleteSpendingLimitExemption(ctx, exemptionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminDeleteSpendingLimitExemptionResponse(rsp)
+}
+
+// AdminGetSpendingLimitExemptionWithResponse Get Spending Limit Exemption
+//
+// Get an exemption.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/admin/spending-limits/exemptions/{exemption_id} (the `AdminGetSpendingLimitExemption` operationId).
+func (c *ClientWithResponses) AdminGetSpendingLimitExemptionWithResponse(ctx context.Context, exemptionId string, reqEditors ...RequestEditorFn) (*AdminGetSpendingLimitExemptionResponse, error) {
+	rsp, err := c.AdminGetSpendingLimitExemption(ctx, exemptionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminGetSpendingLimitExemptionResponse(rsp)
+}
+
 // AdminDeleteSpendingLimitWithResponse Delete Spending Limit
 //
-// Delete a spending limit.
+// Delete a spending limit. A limit Mistral set (`locked`) can't be deleted: 403 with `error_code` 40040.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -120682,7 +127138,7 @@ func (c *ClientWithResponses) AdminDeleteSpendingLimitWithResponse(ctx context.C
 
 // AdminGetSpendingLimitWithResponse Get Spending Limit
 //
-// Get a spending limit with its usage in the current window.
+// Get a spending limit. Its spend is at `/v1/admin/spending-limits/{limit_id}/spend`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -120699,6 +127155,8 @@ func (c *ClientWithResponses) AdminGetSpendingLimitWithResponse(ctx context.Cont
 //
 // Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
 //
+// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/admin/spending-limits/{limit_id} (the `AdminUpdateSpendingLimit` operationId).
@@ -120713,6 +127171,8 @@ func (c *ClientWithResponses) AdminUpdateSpendingLimitWithBodyWithResponse(ctx c
 // AdminUpdateSpendingLimitWithResponse Update Spending Limit
 //
 // Change a spending limit's amount, or who gets its emails. To change its window, delete it and create another.
+//
+// A limit Mistral set (`locked`) can't be changed: 403 with `error_code` 40040.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -120738,6 +127198,24 @@ func (c *ClientWithResponses) AdminGetSpendingLimitApiKeysWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseAdminGetSpendingLimitApiKeysResponse(rsp)
+}
+
+// AdminGetSpendingLimitSpendWithResponse Get Spending Limit Spend
+//
+// Get a spending limit's spend in its current window, and when the window resets.
+//
+// For the default every user or API key gets, and a group's allowance for each member, each user or key is counted
+// on their own: `/users` and `/api-keys` list their spend.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/admin/spending-limits/{limit_id}/spend (the `AdminGetSpendingLimitSpend` operationId).
+func (c *ClientWithResponses) AdminGetSpendingLimitSpendWithResponse(ctx context.Context, limitId string, reqEditors ...RequestEditorFn) (*AdminGetSpendingLimitSpendResponse, error) {
+	rsp, err := c.AdminGetSpendingLimitSpend(ctx, limitId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminGetSpendingLimitSpendResponse(rsp)
 }
 
 // AdminGetSpendingLimitUsersWithResponse Get Spending Limit Users
@@ -121158,6 +127636,35 @@ func (c *ClientWithResponses) UsersAdminUserGroupsUpdateGroupWorkspaceAssignment
 //
 // List Organization members and pending invitations.
 //
+// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
+// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
+// `include_inactive` on every request.
+//
+// **Guarantees with a cursor.**
+//   - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
+//     unique and never change, so the order is the same on every request.
+//   - Each membership and each pending invitation is returned at most once, even if members are
+//     added, removed or deactivated while you page.
+//   - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
+//     is not returned.
+//   - A member removed and added back during the walk gets a new membership, so it can appear again
+//     under the same `uuid`. Key your export on `uuid` and ignore repeats.
+//   - A member or invitation created during the collection is returned if you reach the end of the
+//     list after it was created.
+//   - `total` is not computed (`null`), so it cannot change between pages.
+//   - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
+//     exhausted, later pages return it empty while the other continues.
+//   - A page can contain fewer than `page_size` members without being the last one: only a `null`
+//     `next_cursor` marks the end.
+//
+// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
+// returns `total`, but it will be removed in a future version. Page windows shift when the
+// organization changes between requests, so use the cursor to read a complete list. The
+// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
+// the cursor at any point.
+//
+// An invalid `cursor` returns a 400.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/admin/users (the `UsersApiAdminUsersGetUsers` operationId).
@@ -121257,6 +127764,36 @@ func (c *ClientWithResponses) UsersApiAdminUsersDeleteInviteWithResponse(ctx con
 		return nil, err
 	}
 	return ParseUsersApiAdminUsersDeleteInviteResponse(rsp)
+}
+
+// UsersApiAdminUsersCreateUserWithBodyWithResponse Create User
+//
+// Create one Organization member and return it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+func (c *ClientWithResponses) UsersApiAdminUsersCreateUserWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersCreateUserResponse, error) {
+	rsp, err := c.UsersApiAdminUsersCreateUserWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsersApiAdminUsersCreateUserResponse(rsp)
+}
+
+// UsersApiAdminUsersCreateUserWithResponse Create User
+//
+// Create one Organization member and return it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/admin/users/single (the `UsersApiAdminUsersCreateUser` operationId).
+func (c *ClientWithResponses) UsersApiAdminUsersCreateUserWithResponse(ctx context.Context, body UsersApiAdminUsersCreateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersApiAdminUsersCreateUserResponse, error) {
+	rsp, err := c.UsersApiAdminUsersCreateUser(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsersApiAdminUsersCreateUserResponse(rsp)
 }
 
 // UsersApiAdminUsersDeleteUserWithResponse Delete User
@@ -122312,9 +128849,11 @@ func (c *ClientWithResponses) JobsApiRoutesBatchCancelBatchJobWithResponse(ctx c
 
 // BillingApiPublicGetBudgetWithResponse Get Budget
 //
-// Return the organization's API and Vibe budgets for the current billing period.
+// Return the API and Vibe budgets for the current billing period.
 //
-// Requires the `see_org_inference_usage` permission.
+// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
+// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
+// seats. A user with no seat, or none to show yet, gets a 403.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -122325,6 +128864,24 @@ func (c *ClientWithResponses) BillingApiPublicGetBudgetWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseBillingApiPublicGetBudgetResponse(rsp)
+}
+
+// BillingApiPublicGetMySpendingLimitsWithResponse Get My Spending Limits
+//
+// Return the spending limits that apply to the caller, with what was spent toward each.
+//
+// With an API key: the key's limits and its owner's. Not the organization's, workspaces' or user groups' shared
+// limits, though `blocked` says when one of them refuses requests.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/billing/spending-limits/me (the `BillingApiPublicGetMySpendingLimits` operationId).
+func (c *ClientWithResponses) BillingApiPublicGetMySpendingLimitsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*BillingApiPublicGetMySpendingLimitsResponse, error) {
+	rsp, err := c.BillingApiPublicGetMySpendingLimits(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingApiPublicGetMySpendingLimitsResponse(rsp)
 }
 
 // BillingApiPublicGetSubscriptionWithResponse Get Subscription
@@ -123092,6 +129649,36 @@ func (c *ClientWithResponses) IngestDocumentsV1ContextSearchIndexesIndexNameDocu
 		return nil, err
 	}
 	return ParseIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse(rsp)
+}
+
+// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBodyWithResponse Delete the documents of a search index that match a filter
+//
+// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+func (c *ClientWithResponses) DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBodyWithResponse(ctx context.Context, indexName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse, error) {
+	rsp, err := c.DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithBody(ctx, indexName, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse(rsp)
+}
+
+// DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithResponse Delete the documents of a search index that match a filter
+//
+// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/context/search-indexes/{index_name}/documents/delete (the `DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost` operationId).
+func (c *ClientWithResponses) DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithResponse(ctx context.Context, indexName string, body DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse, error) {
+	rsp, err := c.DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost(ctx, indexName, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse(rsp)
 }
 
 // UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchWithBodyWithResponse Update a document's fields in a managed index
@@ -124111,7 +130698,7 @@ func (c *ClientWithResponses) LibrariesDocumentsGetTextContentV1WithResponse(ctx
 
 // LibrariesShareDeleteV1WithBodyWithResponse Delete an access level.
 //
-// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -124126,7 +130713,7 @@ func (c *ClientWithResponses) LibrariesShareDeleteV1WithBodyWithResponse(ctx con
 
 // LibrariesShareDeleteV1WithResponse Delete an access level.
 //
-// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+// Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -125056,6 +131643,32 @@ func (c *ClientWithResponses) GetProjectEvaluationsV2V1ObservabilityProjectsProj
 	return ParseGetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetResponse(rsp)
 }
 
+// ListScorerTemplatesV1ObservabilityScorerTemplatesGetWithResponse List Mistral scorer templates
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/scorer-templates (the `ListScorerTemplatesV1ObservabilityScorerTemplatesGet` operationId).
+func (c *ClientWithResponses) ListScorerTemplatesV1ObservabilityScorerTemplatesGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse, error) {
+	rsp, err := c.ListScorerTemplatesV1ObservabilityScorerTemplatesGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse(rsp)
+}
+
+// GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetWithResponse Get a Mistral scorer template by slug
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/scorer-templates/{slug} (the `GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet` operationId).
+func (c *ClientWithResponses) GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse, error) {
+	rsp, err := c.GetScorerTemplateV1ObservabilityScorerTemplatesSlugGet(ctx, slug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse(rsp)
+}
+
 // ListScorersV1ObservabilityScorersGetWithResponse List scorers
 //
 // Returns a wrapper object for the known response body format(s).
@@ -125095,6 +131708,19 @@ func (c *ClientWithResponses) CreateScorerV1ObservabilityScorersPostWithResponse
 	return ParseCreateScorerV1ObservabilityScorersPostResponse(rsp)
 }
 
+// DeleteScorerV1ObservabilityScorersScorerSlugDeleteWithResponse Delete a scorer
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/observability/scorers/{scorer_slug} (the `DeleteScorerV1ObservabilityScorersScorerSlugDelete` operationId).
+func (c *ClientWithResponses) DeleteScorerV1ObservabilityScorersScorerSlugDeleteWithResponse(ctx context.Context, scorerSlug string, reqEditors ...RequestEditorFn) (*DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse, error) {
+	rsp, err := c.DeleteScorerV1ObservabilityScorersScorerSlugDelete(ctx, scorerSlug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse(rsp)
+}
+
 // GetScorerV1ObservabilityScorersScorerSlugGetWithResponse Get a scorer by slug
 //
 // Returns a wrapper object for the known response body format(s).
@@ -125132,6 +131758,19 @@ func (c *ClientWithResponses) EditScorerV1ObservabilityScorersScorerSlugPatchWit
 		return nil, err
 	}
 	return ParseEditScorerV1ObservabilityScorersScorerSlugPatchResponse(rsp)
+}
+
+// GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetWithResponse Get one version of a scorer
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/scorers/{scorer_slug}/versions/{version} (the `GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet` operationId).
+func (c *ClientWithResponses) GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetWithResponse(ctx context.Context, scorerSlug string, version int, reqEditors ...RequestEditorFn) (*GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse, error) {
+	rsp, err := c.GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet(ctx, scorerSlug, version, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse(rsp)
 }
 
 // AggregateSpansV1ObservabilitySpansAggregatePostWithBodyWithResponse Aggregate spans
@@ -125631,7 +132270,8 @@ func (c *ClientWithResponses) CountInputTokensV1ResponsesInputTokensPostWithResp
 // admin (`organization_admin`) role instead.
 //
 // “q“ narrows the list to accounts whose name or description contains it. “order“
-// sorts by creation time (ascending by default).
+// sorts by creation time (ascending by default). “kind“ narrows the list to one
+// kind of service account; omitted, every kind is returned.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -125713,6 +132353,7 @@ func (c *ClientWithResponses) DeleteServiceAccountV1ServiceAccountsServiceAccoun
 // Retrieve a service account.
 //
 // Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+// Only the former returns the account's `role_ids`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -125729,6 +132370,7 @@ func (c *ClientWithResponses) GetServiceAccountV1ServiceAccountsServiceAccountId
 //
 // Update a service account.
 //
+// `role_ids`, when set, becomes the account's full set of workspace roles.
 // Requires the Workspace admin (`workspace_admin`) role.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -125746,6 +132388,7 @@ func (c *ClientWithResponses) UpdateServiceAccountV1ServiceAccountsServiceAccoun
 //
 // Update a service account.
 //
+// `role_ids`, when set, becomes the account's full set of workspace roles.
 // Requires the Workspace admin (`workspace_admin`) role.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -125757,6 +132400,23 @@ func (c *ClientWithResponses) UpdateServiceAccountV1ServiceAccountsServiceAccoun
 		return nil, err
 	}
 	return ParseUpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchResponse(rsp)
+}
+
+// ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostWithResponse Resume Service Account
+//
+// Resume a suspended service account so it can authenticate again.
+//
+// Requires the Workspace admin (`workspace_admin`) role.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/service-accounts/{service_account_id}/resume (the `ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost` operationId).
+func (c *ClientWithResponses) ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostWithResponse(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse, error) {
+	rsp, err := c.ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost(ctx, serviceAccountId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse(rsp)
 }
 
 // ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetWithResponse List Service Account Roles
@@ -125808,6 +132468,23 @@ func (c *ClientWithResponses) SetServiceAccountRolesV1ServiceAccountsServiceAcco
 		return nil, err
 	}
 	return ParseSetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutResponse(rsp)
+}
+
+// SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostWithResponse Suspend Service Account
+//
+// Suspend a service account so it can no longer authenticate, until it is resumed.
+//
+// Requires the Workspace admin (`workspace_admin`) role.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/service-accounts/{service_account_id}/suspend (the `SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost` operationId).
+func (c *ClientWithResponses) SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostWithResponse(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse, error) {
+	rsp, err := c.SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost(ctx, serviceAccountId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse(rsp)
 }
 
 // ListTriggersV1TriggersGetWithResponse List Triggers
@@ -125875,6 +132552,43 @@ func (c *ClientWithResponses) GetTriggerV1TriggersTriggerIdGetWithResponse(ctx c
 	return ParseGetTriggerV1TriggersTriggerIdGetResponse(rsp)
 }
 
+// ActivateTriggerV1TriggersTriggerIdActivatePostWithResponse Activate Trigger
+//
+// Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
+//
+// Its runs act as its creator, so only the creator restarts them.
+// A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+// active trigger is returned unchanged.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/triggers/{trigger_id}/activate (the `ActivateTriggerV1TriggersTriggerIdActivatePost` operationId).
+func (c *ClientWithResponses) ActivateTriggerV1TriggersTriggerIdActivatePostWithResponse(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ActivateTriggerV1TriggersTriggerIdActivatePostResponse, error) {
+	rsp, err := c.ActivateTriggerV1TriggersTriggerIdActivatePost(ctx, triggerId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActivateTriggerV1TriggersTriggerIdActivatePostResponse(rsp)
+}
+
+// DeactivateTriggerV1TriggersTriggerIdDeactivatePostWithResponse Deactivate Trigger
+//
+// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+//
+// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
+// including one deactivated after repeated failures.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/triggers/{trigger_id}/deactivate (the `DeactivateTriggerV1TriggersTriggerIdDeactivatePost` operationId).
+func (c *ClientWithResponses) DeactivateTriggerV1TriggersTriggerIdDeactivatePostWithResponse(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse, error) {
+	rsp, err := c.DeactivateTriggerV1TriggersTriggerIdDeactivatePost(ctx, triggerId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse(rsp)
+}
+
 // ListTriggerEventsV1TriggersTriggerIdEventsGetWithResponse List Trigger Events
 //
 // Returns a wrapper object for the known response body format(s).
@@ -125921,8 +132635,13 @@ func (c *ClientWithResponses) UsersApiListOrganizationsWithResponse(ctx context.
 
 // UsersApiListWorkspacesWithResponse List Workspaces
 //
-// List every workspace the authenticated user is a member of, across all
-// their organizations, each tagged with the organization it belongs to.
+// List every workspace the authenticated user can act in, across all their
+// organizations, each tagged with the organization it belongs to.
+//
+// Access is the same rule the auth middleware enforces on a request that
+// names a workspace: an organization admin reaches every workspace in that
+// organization, anyone else reaches the ones held directly or through a
+// group, including grants inherited from an ancestor group.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -126787,6 +133506,19 @@ func (c *ClientWithResponses) GetRunHistoryV1WorkflowsRunsRunIdHistoryGetWithRes
 		return nil, err
 	}
 	return ParseGetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse(rsp)
+}
+
+// StreamRunHistoryWithResponse Stream Run History
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/workflows/runs/{run_id}/history/stream (the `StreamRunHistory` operationId).
+func (c *ClientWithResponses) StreamRunHistoryWithResponse(ctx context.Context, runId openapi_types.UUID, params *StreamRunHistoryParams, reqEditors ...RequestEditorFn) (*StreamRunHistoryResponse, error) {
+	rsp, err := c.StreamRunHistory(ctx, runId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStreamRunHistoryResponse(rsp)
 }
 
 // GetSchedulesV1WorkflowsSchedulesGetWithResponse Get Schedules
@@ -127675,6 +134407,26 @@ func ParseUsersApiAdminApiKeysGetApiKeysResponse(rsp *http.Response) (*UsersApiA
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminApiKeysGetApiKeysResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127701,6 +134453,26 @@ func ParseUsersApiAdminApiKeysCreateApiKeyResponse(rsp *http.Response) (*UsersAp
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminApiKeysCreateApiKeyResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127727,6 +134499,26 @@ func ParseUsersApiAdminApiKeysDeleteApiKeyResponse(rsp *http.Response) (*UsersAp
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminApiKeysDeleteApiKeyResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127752,6 +134544,80 @@ func ParseUsersApiAdminAuditLogsGetAuditLogsResponse(rsp *http.Response) (*Users
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest AdminErrorOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminAuditLogsGetAuditLogsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseAdminListSeatBudgetsResponse parses an HTTP response from a AdminListSeatBudgetsWithResponse call
+func ParseAdminListSeatBudgetsResponse(rsp *http.Response) (*AdminListSeatBudgetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminListSeatBudgetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminSeatBudgetsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AdminBudgetErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest AdminBudgetErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -127779,6 +134645,26 @@ func ParseUsersApiAdminRateLimitsGetRateLimitsResponse(rsp *http.Response) (*Use
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminRateLimitsGetRateLimitsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127805,6 +134691,26 @@ func ParseUsersApiAdminRolesGetRolesResponse(rsp *http.Response) (*UsersApiAdmin
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminRolesGetRolesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127838,6 +134744,26 @@ func ParseUsersApiAdminScimSyncTriggerScimSyncResponse(rsp *http.Response) (*Use
 		}
 		response.JSON409 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminScimSyncTriggerScimSyncResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127864,6 +134790,26 @@ func ParseUsersApiAdminScimSyncGetScimSyncRunResponse(rsp *http.Response) (*User
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminScimSyncGetScimSyncRunResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127890,6 +134836,26 @@ func ParseUsersApiAdminSpendLimitsGetSpendLimitsResponse(rsp *http.Response) (*U
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminSpendLimitsGetSpendLimitsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -127915,6 +134881,85 @@ func ParseUsersApiAdminSpendLimitsUpdateSpendLimitsResponse(rsp *http.Response) 
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminSpendLimitsUpdateSpendLimitsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseAdminGetSpendingCapResponse parses an HTTP response from a AdminGetSpendingCapWithResponse call
+func ParseAdminGetSpendingCapResponse(rsp *http.Response) (*AdminGetSpendingCapResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminGetSpendingCapResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SpendingCapResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminUpdateSpendingCapResponse parses an HTTP response from a AdminUpdateSpendingCapWithResponse call
+func ParseAdminUpdateSpendingCapResponse(rsp *http.Response) (*AdminUpdateSpendingCapResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminUpdateSpendingCapResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SpendingCapResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	}
 
@@ -128069,6 +135114,204 @@ func ParseAdminGetAppliedSpendingLimitsResponse(rsp *http.Response) (*AdminGetAp
 	return response, nil
 }
 
+// ParseAdminListSpendingLimitExemptionsResponse parses an HTTP response from a AdminListSpendingLimitExemptionsWithResponse call
+func ParseAdminListSpendingLimitExemptionsResponse(rsp *http.Response) (*AdminListSpendingLimitExemptionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminListSpendingLimitExemptionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminExemptionsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminCreateSpendingLimitExemptionResponse parses an HTTP response from a AdminCreateSpendingLimitExemptionWithResponse call
+func ParseAdminCreateSpendingLimitExemptionResponse(rsp *http.Response) (*AdminCreateSpendingLimitExemptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminCreateSpendingLimitExemptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AdminExemptionOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminDeleteSpendingLimitExemptionResponse parses an HTTP response from a AdminDeleteSpendingLimitExemptionWithResponse call
+func ParseAdminDeleteSpendingLimitExemptionResponse(rsp *http.Response) (*AdminDeleteSpendingLimitExemptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminDeleteSpendingLimitExemptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminGetSpendingLimitExemptionResponse parses an HTTP response from a AdminGetSpendingLimitExemptionWithResponse call
+func ParseAdminGetSpendingLimitExemptionResponse(rsp *http.Response) (*AdminGetSpendingLimitExemptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminGetSpendingLimitExemptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminExemptionOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAdminDeleteSpendingLimitResponse parses an HTTP response from a AdminDeleteSpendingLimitWithResponse call
 func ParseAdminDeleteSpendingLimitResponse(rsp *http.Response) (*AdminDeleteSpendingLimitResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -128092,6 +135335,13 @@ func ParseAdminDeleteSpendingLimitResponse(rsp *http.Response) (*AdminDeleteSpen
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest AdminLimitErrorOut
@@ -128187,6 +135437,13 @@ func ParseAdminUpdateSpendingLimitResponse(rsp *http.Response) (*AdminUpdateSpen
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest AdminLimitErrorOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -128247,6 +135504,56 @@ func ParseAdminGetSpendingLimitApiKeysResponse(rsp *http.Response) (*AdminGetSpe
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminGetSpendingLimitSpendResponse parses an HTTP response from a AdminGetSpendingLimitSpendWithResponse call
+func ParseAdminGetSpendingLimitSpendResponse(rsp *http.Response) (*AdminGetSpendingLimitSpendResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminGetSpendingLimitSpendResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminLimitSpendOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AdminLimitErrorOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case rsp.StatusCode == 503:
+		break // No content-type
 
 	}
 
@@ -128321,6 +135628,26 @@ func ParseUsersApiAdminUsageGetUsageResponse(rsp *http.Response) (*UsersApiAdmin
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsageGetUsageResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128380,6 +135707,26 @@ func ParseUsersApiAdminUserGroupsGetUserGroupsResponse(rsp *http.Response) (*Use
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsGetUserGroupsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128406,6 +135753,26 @@ func ParseUsersApiAdminUserGroupsCreateUserGroupResponse(rsp *http.Response) (*U
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsCreateUserGroupResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128424,6 +135791,32 @@ func ParseUsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse(rsp *http.Res
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsProvisionGroupToWorkspaceResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
 	return response, nil
 }
 
@@ -128438,6 +135831,32 @@ func ParseUsersApiAdminUserGroupsDeleteUserGroupResponse(rsp *http.Response) (*U
 	response := &UsersApiAdminUserGroupsDeleteUserGroupResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsDeleteUserGroupResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128464,6 +135883,26 @@ func ParseUsersApiAdminUserGroupsGetUserGroupResponse(rsp *http.Response) (*User
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsGetUserGroupResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128490,6 +135929,26 @@ func ParseUsersApiAdminUserGroupsUpdateUserGroupResponse(rsp *http.Response) (*U
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsUpdateUserGroupResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128506,6 +135965,32 @@ func ParseUsersApiAdminUserGroupsRemoveUsersFromGroupResponse(rsp *http.Response
 	response := &UsersApiAdminUserGroupsRemoveUsersFromGroupResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsRemoveUsersFromGroupResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128532,6 +136017,26 @@ func ParseUsersApiAdminUserGroupsGetUserGroupMembersResponse(rsp *http.Response)
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsGetUserGroupMembersResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128550,6 +136055,32 @@ func ParseUsersApiAdminUserGroupsAssignUsersToGroupResponse(rsp *http.Response) 
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsAssignUsersToGroupResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
 	return response, nil
 }
 
@@ -128564,6 +136095,32 @@ func ParseUsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse(rsp *http.
 	response := &UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersAdminUserGroupsUpdateUserGroupOrganizationRoleResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128590,6 +136147,26 @@ func ParseUsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse(rsp *http.Res
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersAdminUserGroupsGetGroupWorkspaceAssignmentsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128608,6 +136185,32 @@ func ParseUsersApiAdminUserGroupsAssignGroupToWorkspaceResponse(rsp *http.Respon
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case rsp.StatusCode == 201:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUserGroupsAssignGroupToWorkspaceResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
 	return response, nil
 }
 
@@ -128624,6 +136227,32 @@ func ParseUsersAdminUserGroupsRemoveGroupFromWorkspaceResponse(rsp *http.Respons
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersAdminUserGroupsRemoveGroupFromWorkspaceResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
 	return response, nil
 }
 
@@ -128638,6 +136267,32 @@ func ParseUsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse(rsp *http.R
 	response := &UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128664,6 +136319,26 @@ func ParseUsersApiAdminUsersGetUsersResponse(rsp *http.Response) (*UsersApiAdmin
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersGetUsersResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128690,6 +136365,26 @@ func ParseUsersApiAdminUsersCreateUsersResponse(rsp *http.Response) (*UsersApiAd
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersCreateUsersResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128716,6 +136411,26 @@ func ParseUsersApiAdminUsersGetInviteResponse(rsp *http.Response) (*UsersApiAdmi
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersGetInviteResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128742,6 +136457,26 @@ func ParseUsersApiAdminUsersInviteUsersResponse(rsp *http.Response) (*UsersApiAd
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersInviteUsersResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128768,6 +136503,79 @@ func ParseUsersApiAdminUsersDeleteInviteResponse(rsp *http.Response) (*UsersApiA
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersDeleteInviteResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseUsersApiAdminUsersCreateUserResponse parses an HTTP response from a UsersApiAdminUsersCreateUserWithResponse call
+func ParseUsersApiAdminUsersCreateUserResponse(rsp *http.Response) (*UsersApiAdminUsersCreateUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsersApiAdminUsersCreateUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminUserOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AdminUserAlreadyMemberOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersCreateUserResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128794,6 +136602,26 @@ func ParseUsersApiAdminUsersDeleteUserResponse(rsp *http.Response) (*UsersApiAdm
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersDeleteUserResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128820,6 +136648,26 @@ func ParseUsersApiAdminUsersGetUserResponse(rsp *http.Response) (*UsersApiAdminU
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersGetUserResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128846,6 +136694,26 @@ func ParseUsersApiAdminUsersUpdateUserResponse(rsp *http.Response) (*UsersApiAdm
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersUpdateUserResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128872,6 +136740,26 @@ func ParseUsersApiAdminUsersDeactivateUserResponse(rsp *http.Response) (*UsersAp
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersDeactivateUserResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128898,6 +136786,26 @@ func ParseUsersApiAdminUsersReactivateUserResponse(rsp *http.Response) (*UsersAp
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersReactivateUserResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128924,6 +136832,26 @@ func ParseUsersApiAdminUsersGetUserWorkspacesResponse(rsp *http.Response) (*User
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminUsersGetUserWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128950,6 +136878,26 @@ func ParseUsersApiAdminWorkspacesGetWorkspacesResponse(rsp *http.Response) (*Use
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesGetWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128976,6 +136924,26 @@ func ParseUsersApiAdminWorkspacesCreateWorkspaceResponse(rsp *http.Response) (*U
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesCreateWorkspaceResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -128992,6 +136960,32 @@ func ParseUsersApiAdminWorkspacesDeleteWorkspacesResponse(rsp *http.Response) (*
 	response := &UsersApiAdminWorkspacesDeleteWorkspacesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesDeleteWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -129018,6 +137012,26 @@ func ParseUsersApiAdminWorkspacesUpdateWorkspacesResponse(rsp *http.Response) (*
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesUpdateWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -129044,6 +137058,26 @@ func ParseUsersApiAdminWorkspacesAddUsersWorkspacesResponse(rsp *http.Response) 
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesAddUsersWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -129070,6 +137104,26 @@ func ParseUsersApiAdminWorkspacesRemoveUsersWorkspacesResponse(rsp *http.Respons
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesRemoveUsersWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -129096,6 +137150,26 @@ func ParseUsersApiAdminWorkspacesListWorkspaceUsersResponse(rsp *http.Response) 
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesListWorkspaceUsersResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -129122,6 +137196,26 @@ func ParseUsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse(rsp *http.Re
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitExceededOUT
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UsersApiAdminWorkspacesAddOrUpdateUsersWorkspacesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -130360,6 +138454,32 @@ func ParseBillingApiPublicGetBudgetResponse(rsp *http.Response) (*BillingApiPubl
 	return response, nil
 }
 
+// ParseBillingApiPublicGetMySpendingLimitsResponse parses an HTTP response from a BillingApiPublicGetMySpendingLimitsWithResponse call
+func ParseBillingApiPublicGetMySpendingLimitsResponse(rsp *http.Response) (*BillingApiPublicGetMySpendingLimitsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingApiPublicGetMySpendingLimitsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetMySpendingLimitsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseBillingApiPublicGetSubscriptionResponse parses an HTTP response from a BillingApiPublicGetSubscriptionWithResponse call
 func ParseBillingApiPublicGetSubscriptionResponse(rsp *http.Response) (*BillingApiPublicGetSubscriptionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -131329,6 +139449,9 @@ func ParseListIndexesV1ContextSearchIndexesGetResponse(rsp *http.Response) (*Lis
 		}
 		response.JSON200 = &dest
 
+	case rsp.StatusCode == 400:
+		break // No content-type
+
 	case rsp.StatusCode == 403:
 		break // No content-type
 
@@ -131371,11 +139494,15 @@ func ParseCreateIndexV1ContextSearchIndexesPostResponse(rsp *http.Response) (*Cr
 	case rsp.StatusCode == 403:
 		break // No content-type
 
-	case rsp.StatusCode == 409:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest IndexRefusedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest CreateIndexV1ContextSearchIndexesPost422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -131643,6 +139770,58 @@ func ParseIngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostResponse(rs
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse parses an HTTP response from a DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostWithResponse call
+func ParseDeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse(rsp *http.Response) (*DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeleteDocumentsByFilterResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest []DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost400JSONResponseBody_Item
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case rsp.StatusCode == 403:
 		break // No content-type
@@ -131993,6 +140172,9 @@ func ParseGenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryF
 	case rsp.StatusCode == 404:
 		break // No content-type
 
+	case rsp.StatusCode == 409:
+		break // No content-type
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -132039,6 +140221,9 @@ func ParseSetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLangu
 		break // No content-type
 
 	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
@@ -134702,7 +142887,7 @@ func ParseGetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetResponse(rsp 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest EvaluationRunV2Response
+		var dest EvaluationRunV2WithRefsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -136086,6 +144271,128 @@ func ParseGetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2
 	return response, nil
 }
 
+// ParseListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse parses an HTTP response from a ListScorerTemplatesV1ObservabilityScorerTemplatesGetWithResponse call
+func ParseListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse(rsp *http.Response) (*ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScorerTemplatesV1ObservabilityScorerTemplatesGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListScorerTemplatesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse parses an HTTP response from a GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetWithResponse call
+func ParseGetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse(rsp *http.Response) (*GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScorerTemplate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListScorersV1ObservabilityScorersGetResponse parses an HTTP response from a ListScorersV1ObservabilityScorersGetWithResponse call
 func ParseListScorersV1ObservabilityScorersGetResponse(rsp *http.Response) (*ListScorersV1ObservabilityScorersGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -136208,6 +144515,63 @@ func ParseCreateScorerV1ObservabilityScorersPostResponse(rsp *http.Response) (*C
 	return response, nil
 }
 
+// ParseDeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse parses an HTTP response from a DeleteScorerV1ObservabilityScorersScorerSlugDeleteWithResponse call
+func ParseDeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse(rsp *http.Response) (*DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteScorerV1ObservabilityScorersScorerSlugDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetScorerV1ObservabilityScorersScorerSlugGetResponse parses an HTTP response from a GetScorerV1ObservabilityScorersScorerSlugGetWithResponse call
 func ParseGetScorerV1ObservabilityScorersScorerSlugGetResponse(rsp *http.Response) (*GetScorerV1ObservabilityScorersScorerSlugGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -136285,6 +144649,67 @@ func ParseEditScorerV1ObservabilityScorersScorerSlugPatchResponse(rsp *http.Resp
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Scorer
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse parses an HTTP response from a GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetWithResponse call
+func ParseGetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse(rsp *http.Response) (*GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScorerVersion
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -137419,6 +145844,9 @@ func ParseUpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutResponse(
 		}
 		response.JSON200 = &dest
 
+	case rsp.StatusCode == 404:
+		break // No content-type
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -137680,6 +146108,39 @@ func ParseUpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchResponse(rsp
 	return response, nil
 }
 
+// ParseResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse parses an HTTP response from a ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostWithResponse call
+func ParseResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse(rsp *http.Response) (*ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceAccount
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetResponse parses an HTTP response from a ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetWithResponse call
 func ParseListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetResponse(rsp *http.Response) (*ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -137729,6 +146190,39 @@ func ParseSetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ListServiceAccountRolesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse parses an HTTP response from a SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostWithResponse call
+func ParseSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse(rsp *http.Response) (*SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceAccount
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -137850,6 +146344,78 @@ func ParseGetTriggerV1TriggersTriggerIdGetResponse(rsp *http.Response) (*GetTrig
 	}
 
 	response := &GetTriggerV1TriggersTriggerIdGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Trigger
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActivateTriggerV1TriggersTriggerIdActivatePostResponse parses an HTTP response from a ActivateTriggerV1TriggersTriggerIdActivatePostWithResponse call
+func ParseActivateTriggerV1TriggersTriggerIdActivatePostResponse(rsp *http.Response) (*ActivateTriggerV1TriggersTriggerIdActivatePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActivateTriggerV1TriggersTriggerIdActivatePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Trigger
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse parses an HTTP response from a DeactivateTriggerV1TriggersTriggerIdDeactivatePostWithResponse call
+func ParseDeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse(rsp *http.Response) (*DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeactivateTriggerV1TriggersTriggerIdDeactivatePostResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -138085,6 +146651,9 @@ func ParseDeleteWebhookV1WebhooksWebhookIdDeleteResponse(rsp *http.Response) (*D
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
@@ -139496,6 +148065,41 @@ func ParseGetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse(rsp *http.Response
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStreamRunHistoryResponse parses an HTTP response from a StreamRunHistoryWithResponse call
+func ParseStreamRunHistoryResponse(rsp *http.Response) (*StreamRunHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StreamRunHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case rsp.StatusCode == 429:
+		break // No content-type
 
 	}
 

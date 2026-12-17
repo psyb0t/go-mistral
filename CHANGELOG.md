@@ -2,6 +2,40 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.2, 2026-12-17
+
+- Regenerated the generated code (1 file changed, 9387 insertions(+), 783 deletions(-)).
+- `(*Equal_Value).FromEqualValue0`: changed from func(EqualValue0) error to func(EqualValue0) error.
+- `(*Equal_Value).FromEqualValue1`: changed from func(EqualValue1) error to func(EqualValue1) error.
+- `(*Equal_Value).FromEqualValue2`: changed from func(EqualValue2) error to func(EqualValue2) error.
+- `(*Equal_Value).FromEqualValue3`: changed from func(EqualValue3) error to func(EqualValue3) error.
+- `(*Equal_Value).MergeEqualValue0`: changed from func(EqualValue0) error to func(EqualValue0) error.
+- `(*Equal_Value).MergeEqualValue1`: changed from func(EqualValue1) error to func(EqualValue1) error.
+- `(*Equal_Value).MergeEqualValue2`: changed from func(EqualValue2) error to func(EqualValue2) error.
+- `(*Equal_Value).MergeEqualValue3`: changed from func(EqualValue3) error to func(EqualValue3) error.
+- `(*In_Values_Item).FromInValues0`: changed from func(InValues0) error to func(InValues0) error.
+- `(*In_Values_Item).FromInValues1`: changed from func(InValues1) error to func(InValues1) error.
+- `(*In_Values_Item).FromInValues2`: changed from func(InValues2) error to func(InValues2) error.
+- `(*In_Values_Item).FromInValues3`: changed from func(InValues3) error to func(InValues3) error.
+- `(*In_Values_Item).MergeInValues0`: changed from func(InValues0) error to func(InValues0) error.
+- `(*In_Values_Item).MergeInValues1`: changed from func(InValues1) error to func(InValues1) error.
+- `(*In_Values_Item).MergeInValues2`: changed from func(InValues2) error to func(InValues2) error.
+- `(*In_Values_Item).MergeInValues3`: changed from func(InValues3) error to func(InValues3) error.
+- `AdminLimitIn.Amount`: changed from *int to int.
+- `AdminLimitIn.GroupKind`: removed.
+- `AdminLimitIn.Scope`: removed.
+- `AdminLimitIn.SubjectId`: removed.
+- `AppliedLimitsOut.Limits`: changed from []AdminLimitOut to []AdminAppliedLimitOut.
+- `ClientInterface.ActivateTriggerV1TriggersTriggerIdActivatePost`: added.
+- `ClientInterface.AdminCreateSpendingLimitExemption`: added.
+- `ClientInterface.AdminCreateSpendingLimitExemptionWithBody`: added.
+- `ClientInterface.AdminDeleteSpendingLimitExemption`: added.
+- `ClientInterface.AdminGetSpendingCap`: added.
+- `ClientInterface.AdminGetSpendingLimitExemption`: added.
+- `ClientInterface.AdminGetSpendingLimitSpend`: added.
+- `ClientInterface.AdminListSeatBudgets`: added.
+- `ClientInterface.AdminListSpendingLimitExemptions`: added.
+
 ## v0.6.1, 2026-12-11
 
 - No exported API changes. The generated client is unchanged.
