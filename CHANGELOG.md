@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.0, 2026-12-29
+
+- Added observability destination endpoints: `CreateDestinationV1ObservabilityDestinationsPost`, `ListDestinationsV1ObservabilityDestinationsGet`, `GetDestinationV1ObservabilityDestinationsDestinationIdGet`, `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` and `DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete`, with `WithResponse` variants, on `Client`, `ClientWithResponses` and both interfaces.
+- Added the types `Destination`, `DestinationsResponse`, `CreateDestinationRequest`, `UpdateDestinationRequest` and `PaginatedResultDestination`.
+- Changed the 422 response field `JSON422` (and `GetJSON422`) on the response types from `*HTTPValidationError` to `*RequestValidationErrorResponse`. Added `ValidationErrorDetail`.
+- Changed `AdminUserGroupOut.Description` from `*string` to `string` and `SeatBudgetJSON.UserId` from `*string` to `string`.
+- Removed `AmazonConnectContact.CalledNumber`, `AmazonConnectContact.CallerNumber`, `VoiceAgentCustomConnector.Authorization`, and `Age` and `Color` from `VoiceCreateRequest`, `VoiceResponse` and `VoiceUpdateRequest` (`Age` only on `VoiceUpdateRequest`).
+- Removed the `TargetType` constants `TargetTypeApiKey`, `TargetTypeEveryApiKey`, `TargetTypeEveryUser`, `TargetTypeOrganization`, `TargetTypeUser`, `TargetTypeUserGroup` and `TargetTypeWorkspace`. Added `LimitTargetType` with equivalent values. Added `TargetTypeGITREPOSITORY` and `TargetTypeEXTERNALPROVIDERPRICES`.
+- Added many `AuditLogEventTypeGitServer*` constants.
+- Added `ModerationContentChunks` and `ModerationRequestInput3` input variants on `ModerationRequest_Input`.
+- Added `AudioTranscriptionRequest.Languages` and `ReturnLanguage`, `BaseModelCard.MaxImages` and `ReasoningEfforts`, `BudgetWindow.Included`, `GetBudgetResponse.Merged`, and run progress fields on `EvaluationRunV2Response`.
+
 ## v0.6.2, 2026-12-17
 
 - Regenerated the generated code (1 file changed, 9387 insertions(+), 783 deletions(-)).

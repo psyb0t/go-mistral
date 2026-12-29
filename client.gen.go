@@ -152,6 +152,7 @@ func (e ActivityTaskStartedResponseEventType) Valid() bool {
 const (
 	ActorTypeADMINAPIKEY    ActorType = "ADMIN_API_KEY"
 	ActorTypeAPIKEY         ActorType = "API_KEY"
+	ActorTypeAPP            ActorType = "APP"
 	ActorTypeHUMAN          ActorType = "HUMAN"
 	ActorTypeOTHER          ActorType = "OTHER"
 	ActorTypeSERVICEACCOUNT ActorType = "SERVICE_ACCOUNT"
@@ -163,6 +164,8 @@ func (e ActorType) Valid() bool {
 	case ActorTypeADMINAPIKEY:
 		return true
 	case ActorTypeAPIKEY:
+		return true
+	case ActorTypeAPP:
 		return true
 	case ActorTypeHUMAN:
 		return true
@@ -1050,15 +1053,18 @@ func (e ApiObjectType) Valid() bool {
 
 // Defines values for ApiZone.
 const (
-	ApiZoneEu     ApiZone = "eu"
-	ApiZoneGlobal ApiZone = "global"
-	ApiZoneUs     ApiZone = "us"
+	ApiZoneEu        ApiZone = "eu"
+	ApiZoneEuMistral ApiZone = "eu_mistral"
+	ApiZoneGlobal    ApiZone = "global"
+	ApiZoneUs        ApiZone = "us"
 )
 
 // Valid indicates whether the value is a known member of the ApiZone enum.
 func (e ApiZone) Valid() bool {
 	switch e {
 	case ApiZoneEu:
+		return true
+	case ApiZoneEuMistral:
 		return true
 	case ApiZoneGlobal:
 		return true
@@ -1283,6 +1289,7 @@ const (
 	AuditLogEventTypeBillingAutoRechargeUpdated                              AuditLogEventType = "billing.auto_recharge.updated"
 	AuditLogEventTypeBillingCreditCouponUsed                                 AuditLogEventType = "billing.credit_coupon.used"
 	AuditLogEventTypeBillingCreditsAdded                                     AuditLogEventType = "billing.credits.added"
+	AuditLogEventTypeBillingExternalProviderPricesSet                        AuditLogEventType = "billing.external_provider_prices.set"
 	AuditLogEventTypeBillingGiftCodeUsed                                     AuditLogEventType = "billing.gift_code.used"
 	AuditLogEventTypeBillingInformationUpdated                               AuditLogEventType = "billing.information.updated"
 	AuditLogEventTypeBillingInvoiceRetried                                   AuditLogEventType = "billing.invoice.retried"
@@ -1366,6 +1373,63 @@ const (
 	AuditLogEventTypeFeaturePermissionOverrideDeleted                        AuditLogEventType = "feature_permission.override.deleted"
 	AuditLogEventTypeFineTuningJobCancel                                     AuditLogEventType = "fine_tuning_job.cancel"
 	AuditLogEventTypeFineTuningJobCreate                                     AuditLogEventType = "fine_tuning_job.create"
+	AuditLogEventTypeGitServerBranchCreate                                   AuditLogEventType = "git_server.branch.create"
+	AuditLogEventTypeGitServerBranchRulesSet                                 AuditLogEventType = "git_server.branch_rules.set"
+	AuditLogEventTypeGitServerBranchUpdate                                   AuditLogEventType = "git_server.branch.update"
+	AuditLogEventTypeGitServerBypassActorsSet                                AuditLogEventType = "git_server.bypass_actors.set"
+	AuditLogEventTypeGitServerCheckSet                                       AuditLogEventType = "git_server.check.set"
+	AuditLogEventTypeGitServerCiConnect                                      AuditLogEventType = "git_server.ci.connect"
+	AuditLogEventTypeGitServerCiSecretDelete                                 AuditLogEventType = "git_server.ci_secret.delete"
+	AuditLogEventTypeGitServerCiSecretRelease                                AuditLogEventType = "git_server.ci_secret.release"
+	AuditLogEventTypeGitServerCiSecretSet                                    AuditLogEventType = "git_server.ci_secret.set"
+	AuditLogEventTypeGitServerCloneSettingsSet                               AuditLogEventType = "git_server.clone_settings.set"
+	AuditLogEventTypeGitServerDeployKeyAdd                                   AuditLogEventType = "git_server.deploy_key.add"
+	AuditLogEventTypeGitServerDeployKeyRevoke                                AuditLogEventType = "git_server.deploy_key.revoke"
+	AuditLogEventTypeGitServerDeploySet                                      AuditLogEventType = "git_server.deploy.set"
+	AuditLogEventTypeGitServerFetchTokenMint                                 AuditLogEventType = "git_server.fetch_token.mint"
+	AuditLogEventTypeGitServerFetchTokenRevoke                               AuditLogEventType = "git_server.fetch_token.revoke"
+	AuditLogEventTypeGitServerMergeDefaultsSet                               AuditLogEventType = "git_server.merge_defaults.set"
+	AuditLogEventTypeGitServerMergeOnlyBranchesSet                           AuditLogEventType = "git_server.merge_only_branches.set"
+	AuditLogEventTypeGitServerMergeRequestApprove                            AuditLogEventType = "git_server.merge_request.approve"
+	AuditLogEventTypeGitServerMergeRequestClose                              AuditLogEventType = "git_server.merge_request.close"
+	AuditLogEventTypeGitServerMergeRequestEdit                               AuditLogEventType = "git_server.merge_request.edit"
+	AuditLogEventTypeGitServerMergeRequestMerge                              AuditLogEventType = "git_server.merge_request.merge"
+	AuditLogEventTypeGitServerMergeRequestOpen                               AuditLogEventType = "git_server.merge_request.open"
+	AuditLogEventTypeGitServerMergeRequestReopen                             AuditLogEventType = "git_server.merge_request.reopen"
+	AuditLogEventTypeGitServerMergeRequestRequestChanges                     AuditLogEventType = "git_server.merge_request.request_changes"
+	AuditLogEventTypeGitServerMergeRequestUnapprove                          AuditLogEventType = "git_server.merge_request.unapprove"
+	AuditLogEventTypeGitServerMergeStrategiesSet                             AuditLogEventType = "git_server.merge_strategies.set"
+	AuditLogEventTypeGitServerMirrorCreate                                   AuditLogEventType = "git_server.mirror.create"
+	AuditLogEventTypeGitServerMirrorDelete                                   AuditLogEventType = "git_server.mirror.delete"
+	AuditLogEventTypeGitServerOwnerSettingsSet                               AuditLogEventType = "git_server.owner_settings.set"
+	AuditLogEventTypeGitServerPullMirrorDelete                               AuditLogEventType = "git_server.pull_mirror.delete"
+	AuditLogEventTypeGitServerPullMirrorSet                                  AuditLogEventType = "git_server.pull_mirror.set"
+	AuditLogEventTypeGitServerPush                                           AuditLogEventType = "git_server.push"
+	AuditLogEventTypeGitServerRepoBulkDelete                                 AuditLogEventType = "git_server.repo.bulk_delete"
+	AuditLogEventTypeGitServerRepoCreate                                     AuditLogEventType = "git_server.repo.create"
+	AuditLogEventTypeGitServerRepoDelete                                     AuditLogEventType = "git_server.repo.delete"
+	AuditLogEventTypeGitServerRepoFork                                       AuditLogEventType = "git_server.repo.fork"
+	AuditLogEventTypeGitServerRepoImport                                     AuditLogEventType = "git_server.repo.import"
+	AuditLogEventTypeGitServerRepoManagedBy                                  AuditLogEventType = "git_server.repo.managed_by"
+	AuditLogEventTypeGitServerRepoPrivate                                    AuditLogEventType = "git_server.repo.private"
+	AuditLogEventTypeGitServerRepoRestore                                    AuditLogEventType = "git_server.repo.restore"
+	AuditLogEventTypeGitServerRepoRoleDelete                                 AuditLogEventType = "git_server.repo_role.delete"
+	AuditLogEventTypeGitServerRepoRoleSet                                    AuditLogEventType = "git_server.repo_role.set"
+	AuditLogEventTypeGitServerRequiredApprovalsSet                           AuditLogEventType = "git_server.required_approvals.set"
+	AuditLogEventTypeGitServerRequiredChecksSet                              AuditLogEventType = "git_server.required_checks.set"
+	AuditLogEventTypeGitServerReviewComment                                  AuditLogEventType = "git_server.review.comment"
+	AuditLogEventTypeGitServerReviewResolve                                  AuditLogEventType = "git_server.review.resolve"
+	AuditLogEventTypeGitServerSigningKeyAdd                                  AuditLogEventType = "git_server.signing_key.add"
+	AuditLogEventTypeGitServerSigningKeyDelete                               AuditLogEventType = "git_server.signing_key.delete"
+	AuditLogEventTypeGitServerSshDeployKeyAdd                                AuditLogEventType = "git_server.ssh_deploy_key.add"
+	AuditLogEventTypeGitServerSshDeployKeyRevoke                             AuditLogEventType = "git_server.ssh_deploy_key.revoke"
+	AuditLogEventTypeGitServerSshKeyAdd                                      AuditLogEventType = "git_server.ssh_key.add"
+	AuditLogEventTypeGitServerSshKeyRevoke                                   AuditLogEventType = "git_server.ssh_key.revoke"
+	AuditLogEventTypeGitServerTagCreate                                      AuditLogEventType = "git_server.tag.create"
+	AuditLogEventTypeGitServerTokenRevoke                                    AuditLogEventType = "git_server.token.revoke"
+	AuditLogEventTypeGitServerVerifiedSignaturesSet                          AuditLogEventType = "git_server.verified_signatures.set"
+	AuditLogEventTypeGitServerWebhookCreate                                  AuditLogEventType = "git_server.webhook.create"
+	AuditLogEventTypeGitServerWebhookDelete                                  AuditLogEventType = "git_server.webhook.delete"
 	AuditLogEventTypeIndexingDeleted                                         AuditLogEventType = "indexing.deleted"
 	AuditLogEventTypeIndexingWorkflowCompleted                               AuditLogEventType = "indexing.workflow.completed"
 	AuditLogEventTypeIntegrationActivatedForOrg                              AuditLogEventType = "integration.activated_for_org"
@@ -1602,6 +1666,8 @@ func (e AuditLogEventType) Valid() bool {
 		return true
 	case AuditLogEventTypeBillingCreditsAdded:
 		return true
+	case AuditLogEventTypeBillingExternalProviderPricesSet:
+		return true
 	case AuditLogEventTypeBillingGiftCodeUsed:
 		return true
 	case AuditLogEventTypeBillingInformationUpdated:
@@ -1767,6 +1833,120 @@ func (e AuditLogEventType) Valid() bool {
 	case AuditLogEventTypeFineTuningJobCancel:
 		return true
 	case AuditLogEventTypeFineTuningJobCreate:
+		return true
+	case AuditLogEventTypeGitServerBranchCreate:
+		return true
+	case AuditLogEventTypeGitServerBranchRulesSet:
+		return true
+	case AuditLogEventTypeGitServerBranchUpdate:
+		return true
+	case AuditLogEventTypeGitServerBypassActorsSet:
+		return true
+	case AuditLogEventTypeGitServerCheckSet:
+		return true
+	case AuditLogEventTypeGitServerCiConnect:
+		return true
+	case AuditLogEventTypeGitServerCiSecretDelete:
+		return true
+	case AuditLogEventTypeGitServerCiSecretRelease:
+		return true
+	case AuditLogEventTypeGitServerCiSecretSet:
+		return true
+	case AuditLogEventTypeGitServerCloneSettingsSet:
+		return true
+	case AuditLogEventTypeGitServerDeployKeyAdd:
+		return true
+	case AuditLogEventTypeGitServerDeployKeyRevoke:
+		return true
+	case AuditLogEventTypeGitServerDeploySet:
+		return true
+	case AuditLogEventTypeGitServerFetchTokenMint:
+		return true
+	case AuditLogEventTypeGitServerFetchTokenRevoke:
+		return true
+	case AuditLogEventTypeGitServerMergeDefaultsSet:
+		return true
+	case AuditLogEventTypeGitServerMergeOnlyBranchesSet:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestApprove:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestClose:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestEdit:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestMerge:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestOpen:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestReopen:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestRequestChanges:
+		return true
+	case AuditLogEventTypeGitServerMergeRequestUnapprove:
+		return true
+	case AuditLogEventTypeGitServerMergeStrategiesSet:
+		return true
+	case AuditLogEventTypeGitServerMirrorCreate:
+		return true
+	case AuditLogEventTypeGitServerMirrorDelete:
+		return true
+	case AuditLogEventTypeGitServerOwnerSettingsSet:
+		return true
+	case AuditLogEventTypeGitServerPullMirrorDelete:
+		return true
+	case AuditLogEventTypeGitServerPullMirrorSet:
+		return true
+	case AuditLogEventTypeGitServerPush:
+		return true
+	case AuditLogEventTypeGitServerRepoBulkDelete:
+		return true
+	case AuditLogEventTypeGitServerRepoCreate:
+		return true
+	case AuditLogEventTypeGitServerRepoDelete:
+		return true
+	case AuditLogEventTypeGitServerRepoFork:
+		return true
+	case AuditLogEventTypeGitServerRepoImport:
+		return true
+	case AuditLogEventTypeGitServerRepoManagedBy:
+		return true
+	case AuditLogEventTypeGitServerRepoPrivate:
+		return true
+	case AuditLogEventTypeGitServerRepoRestore:
+		return true
+	case AuditLogEventTypeGitServerRepoRoleDelete:
+		return true
+	case AuditLogEventTypeGitServerRepoRoleSet:
+		return true
+	case AuditLogEventTypeGitServerRequiredApprovalsSet:
+		return true
+	case AuditLogEventTypeGitServerRequiredChecksSet:
+		return true
+	case AuditLogEventTypeGitServerReviewComment:
+		return true
+	case AuditLogEventTypeGitServerReviewResolve:
+		return true
+	case AuditLogEventTypeGitServerSigningKeyAdd:
+		return true
+	case AuditLogEventTypeGitServerSigningKeyDelete:
+		return true
+	case AuditLogEventTypeGitServerSshDeployKeyAdd:
+		return true
+	case AuditLogEventTypeGitServerSshDeployKeyRevoke:
+		return true
+	case AuditLogEventTypeGitServerSshKeyAdd:
+		return true
+	case AuditLogEventTypeGitServerSshKeyRevoke:
+		return true
+	case AuditLogEventTypeGitServerTagCreate:
+		return true
+	case AuditLogEventTypeGitServerTokenRevoke:
+		return true
+	case AuditLogEventTypeGitServerVerifiedSignaturesSet:
+		return true
+	case AuditLogEventTypeGitServerWebhookCreate:
+		return true
+	case AuditLogEventTypeGitServerWebhookDelete:
 		return true
 	case AuditLogEventTypeIndexingDeleted:
 		return true
@@ -2192,6 +2372,7 @@ func (e AuthStatus) Valid() bool {
 const (
 	AuthenticationTypeBearer    AuthenticationType = "bearer"
 	AuthenticationTypeGithubApp AuthenticationType = "github_app"
+	AuthenticationTypeLinearApp AuthenticationType = "linear_app"
 	AuthenticationTypeNone      AuthenticationType = "none"
 	AuthenticationTypeOauth2    AuthenticationType = "oauth2"
 	AuthenticationTypeSlackApp  AuthenticationType = "slack_app"
@@ -2203,6 +2384,8 @@ func (e AuthenticationType) Valid() bool {
 	case AuthenticationTypeBearer:
 		return true
 	case AuthenticationTypeGithubApp:
+		return true
+	case AuthenticationTypeLinearApp:
 		return true
 	case AuthenticationTypeNone:
 		return true
@@ -2703,14 +2886,16 @@ func (e CompletionResponseStreamChoiceFinishReason) Valid() bool {
 
 // Defines values for ConnectorErrorCode.
 const (
-	ConnectorErrorCodeConnectionInAnotherWorkspace  ConnectorErrorCode = "connection_in_another_workspace"
-	ConnectorErrorCodeConnectorInAnotherWorkspace   ConnectorErrorCode = "connector_in_another_workspace"
-	ConnectorErrorCodeConnectorsCountLimitReached   ConnectorErrorCode = "connectors_count_limit_reached"
-	ConnectorErrorCodeCredentialsRejected           ConnectorErrorCode = "credentials_rejected"
-	ConnectorErrorCodeCustomConnectorsDisabled      ConnectorErrorCode = "custom_connectors_disabled"
-	ConnectorErrorCodeOauthClientRegistrationFailed ConnectorErrorCode = "oauth_client_registration_failed"
-	ConnectorErrorCodeServerUnreachable             ConnectorErrorCode = "server_unreachable"
-	ConnectorErrorCodeSharedConnectorUrlsLocked     ConnectorErrorCode = "shared_connector_urls_locked"
+	ConnectorErrorCodeConnectionInAnotherWorkspace    ConnectorErrorCode = "connection_in_another_workspace"
+	ConnectorErrorCodeConnectorInAnotherWorkspace     ConnectorErrorCode = "connector_in_another_workspace"
+	ConnectorErrorCodeConnectorsCountLimitReached     ConnectorErrorCode = "connectors_count_limit_reached"
+	ConnectorErrorCodeCredentialsRejected             ConnectorErrorCode = "credentials_rejected"
+	ConnectorErrorCodeCustomConnectorsDisabled        ConnectorErrorCode = "custom_connectors_disabled"
+	ConnectorErrorCodeOauthClientRegistrationFailed   ConnectorErrorCode = "oauth_client_registration_failed"
+	ConnectorErrorCodeServerUnreachable               ConnectorErrorCode = "server_unreachable"
+	ConnectorErrorCodeServiceAccountShareNotSupported ConnectorErrorCode = "service_account_share_not_supported"
+	ConnectorErrorCodeSharedConnectorUrlsLocked       ConnectorErrorCode = "shared_connector_urls_locked"
+	ConnectorErrorCodeSharedCredentialsAmbiguous      ConnectorErrorCode = "shared_credentials_ambiguous"
 )
 
 // Valid indicates whether the value is a known member of the ConnectorErrorCode enum.
@@ -2730,7 +2915,11 @@ func (e ConnectorErrorCode) Valid() bool {
 		return true
 	case ConnectorErrorCodeServerUnreachable:
 		return true
+	case ConnectorErrorCodeServiceAccountShareNotSupported:
+		return true
 	case ConnectorErrorCodeSharedConnectorUrlsLocked:
+		return true
+	case ConnectorErrorCodeSharedCredentialsAmbiguous:
 		return true
 	default:
 		return false
@@ -3190,6 +3379,27 @@ func (e CreateDatasetRecordsItemSource) Valid() bool {
 	}
 }
 
+// Defines values for CreateDestinationRequestProtocol.
+const (
+	CreateDestinationRequestProtocolGrpc         CreateDestinationRequestProtocol = "grpc"
+	CreateDestinationRequestProtocolHttpjson     CreateDestinationRequestProtocol = "http/json"
+	CreateDestinationRequestProtocolHttpprotobuf CreateDestinationRequestProtocol = "http/protobuf"
+)
+
+// Valid indicates whether the value is a known member of the CreateDestinationRequestProtocol enum.
+func (e CreateDestinationRequestProtocol) Valid() bool {
+	switch e {
+	case CreateDestinationRequestProtocolGrpc:
+		return true
+	case CreateDestinationRequestProtocolHttpjson:
+		return true
+	case CreateDestinationRequestProtocolHttpprotobuf:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateHTTPConnectorRequestProtocol.
 const (
 	CreateHTTPConnectorRequestProtocolHttp CreateHTTPConnectorRequestProtocol = "http"
@@ -3433,6 +3643,24 @@ func (e CreateResponseResponseTruncation) Valid() bool {
 	case CreateResponseResponseTruncationAuto:
 		return true
 	case CreateResponseResponseTruncationDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatorType.
+const (
+	CreatorTypeServiceAccount CreatorType = "service_account"
+	CreatorTypeUser           CreatorType = "user"
+)
+
+// Valid indicates whether the value is a known member of the CreatorType enum.
+func (e CreatorType) Valid() bool {
+	switch e {
+	case CreatorTypeServiceAccount:
+		return true
+	case CreatorTypeUser:
 		return true
 	default:
 		return false
@@ -3730,6 +3958,45 @@ func (e DeploymentMistralCloudBackendSpecType) Valid() bool {
 	}
 }
 
+// Defines values for DestinationProtocol.
+const (
+	DestinationProtocolGrpc         DestinationProtocol = "grpc"
+	DestinationProtocolHttpjson     DestinationProtocol = "http/json"
+	DestinationProtocolHttpprotobuf DestinationProtocol = "http/protobuf"
+)
+
+// Valid indicates whether the value is a known member of the DestinationProtocol enum.
+func (e DestinationProtocol) Valid() bool {
+	switch e {
+	case DestinationProtocolGrpc:
+		return true
+	case DestinationProtocolHttpjson:
+		return true
+	case DestinationProtocolHttpprotobuf:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DestinationsResponseScope.
+const (
+	DestinationsResponseScopeOrganization DestinationsResponseScope = "organization"
+	DestinationsResponseScopeWorkspace    DestinationsResponseScope = "workspace"
+)
+
+// Valid indicates whether the value is a known member of the DestinationsResponseScope enum.
+func (e DestinationsResponseScope) Valid() bool {
+	switch e {
+	case DestinationsResponseScopeOrganization:
+		return true
+	case DestinationsResponseScopeWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DetectionResponseMetadataValid.
 const (
 	DetectionResponseMetadataValidFalse DetectionResponseMetadataValid = "false"
@@ -3832,6 +4099,21 @@ const (
 func (e DocumentNotFoundResponseType) Valid() bool {
 	switch e {
 	case DocumentNotFoundResponseTypeDocumentNotFound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DocumentProcessErrorCode.
+const (
+	DocumentProcessErrorCodeBillingRefused DocumentProcessErrorCode = "billing_refused"
+)
+
+// Valid indicates whether the value is a known member of the DocumentProcessErrorCode enum.
+func (e DocumentProcessErrorCode) Valid() bool {
+	switch e {
+	case DocumentProcessErrorCodeBillingRefused:
 		return true
 	default:
 		return false
@@ -5602,6 +5884,39 @@ func (e LimitSource) Valid() bool {
 	case LimitSourceGroup:
 		return true
 	case LimitSourceOverride:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LimitTargetType.
+const (
+	LimitTargetTypeApiKey       LimitTargetType = "api_key"
+	LimitTargetTypeEveryApiKey  LimitTargetType = "every_api_key"
+	LimitTargetTypeEveryUser    LimitTargetType = "every_user"
+	LimitTargetTypeOrganization LimitTargetType = "organization"
+	LimitTargetTypeUser         LimitTargetType = "user"
+	LimitTargetTypeUserGroup    LimitTargetType = "user_group"
+	LimitTargetTypeWorkspace    LimitTargetType = "workspace"
+)
+
+// Valid indicates whether the value is a known member of the LimitTargetType enum.
+func (e LimitTargetType) Valid() bool {
+	switch e {
+	case LimitTargetTypeApiKey:
+		return true
+	case LimitTargetTypeEveryApiKey:
+		return true
+	case LimitTargetTypeEveryUser:
+		return true
+	case LimitTargetTypeOrganization:
+		return true
+	case LimitTargetTypeUser:
+		return true
+	case LimitTargetTypeUserGroup:
+		return true
+	case LimitTargetTypeWorkspace:
 		return true
 	default:
 		return false
@@ -7723,6 +8038,30 @@ func (e ReasoningEffort) Valid() bool {
 	}
 }
 
+// Defines values for RecordExecutionStatus.
+const (
+	RecordExecutionStatusCompleted  RecordExecutionStatus = "completed"
+	RecordExecutionStatusFailed     RecordExecutionStatus = "failed"
+	RecordExecutionStatusInProgress RecordExecutionStatus = "in_progress"
+	RecordExecutionStatusWaiting    RecordExecutionStatus = "waiting"
+)
+
+// Valid indicates whether the value is a known member of the RecordExecutionStatus enum.
+func (e RecordExecutionStatus) Valid() bool {
+	switch e {
+	case RecordExecutionStatusCompleted:
+		return true
+	case RecordExecutionStatusFailed:
+		return true
+	case RecordExecutionStatusInProgress:
+		return true
+	case RecordExecutionStatusWaiting:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RecordSortField.
 const (
 	RecordSortFieldCreatedAt RecordSortField = "created_at"
@@ -9526,6 +9865,7 @@ func (e ScorerKind) Valid() bool {
 // Defines values for ServiceAccountKind.
 const (
 	ServiceAccountKindAgent   ServiceAccountKind = "agent"
+	ServiceAccountKindApp     ServiceAccountKind = "app"
 	ServiceAccountKindService ServiceAccountKind = "service"
 )
 
@@ -9533,6 +9873,8 @@ const (
 func (e ServiceAccountKind) Valid() bool {
 	switch e {
 	case ServiceAccountKindAgent:
+		return true
+	case ServiceAccountKindApp:
 		return true
 	case ServiceAccountKindService:
 		return true
@@ -10062,7 +10404,6 @@ const (
 	TargetTypeAPIKEYPOLICY             TargetType = "API_KEY_POLICY"
 	TargetTypeAPP                      TargetType = "APP"
 	TargetTypeAUTORECHARGE             TargetType = "AUTO_RECHARGE"
-	TargetTypeApiKey                   TargetType = "api_key"
 	TargetTypeBATCHJOB                 TargetType = "BATCH_JOB"
 	TargetTypeBILLINGINFO              TargetType = "BILLING_INFO"
 	TargetTypeCAPABILITY               TargetType = "CAPABILITY"
@@ -10076,10 +10417,10 @@ const (
 	TargetTypeDEPLOYMENT               TargetType = "DEPLOYMENT"
 	TargetTypeDOMAIN                   TargetType = "DOMAIN"
 	TargetTypeENTERPRISEACCOUNT        TargetType = "ENTERPRISE_ACCOUNT"
-	TargetTypeEveryApiKey              TargetType = "every_api_key"
-	TargetTypeEveryUser                TargetType = "every_user"
+	TargetTypeEXTERNALPROVIDERPRICES   TargetType = "EXTERNAL_PROVIDER_PRICES"
 	TargetTypeFEATUREPERMISSION        TargetType = "FEATURE_PERMISSION"
 	TargetTypeFINETUNINGJOB            TargetType = "FINE_TUNING_JOB"
+	TargetTypeGITREPOSITORY            TargetType = "GIT_REPOSITORY"
 	TargetTypeINTEGRATION              TargetType = "INTEGRATION"
 	TargetTypeINVOICE                  TargetType = "INVOICE"
 	TargetTypeKNOWLEDGEBASE            TargetType = "KNOWLEDGE_BASE"
@@ -10093,7 +10434,6 @@ const (
 	TargetTypeMONTHLYLIMIT             TargetType = "MONTHLY_LIMIT"
 	TargetTypeOBSERVABILITYDESTINATION TargetType = "OBSERVABILITY_DESTINATION"
 	TargetTypeORGANIZATION             TargetType = "ORGANIZATION"
-	TargetTypeOrganization             TargetType = "organization"
 	TargetTypePAYMENTMETHOD            TargetType = "PAYMENT_METHOD"
 	TargetTypePERSISTENTVOLUME         TargetType = "PERSISTENT_VOLUME"
 	TargetTypePLUGIN                   TargetType = "PLUGIN"
@@ -10112,8 +10452,6 @@ const (
 	TargetTypeTRUSTEDISSUER            TargetType = "TRUSTED_ISSUER"
 	TargetTypeUSER                     TargetType = "USER"
 	TargetTypeUSERGROUP                TargetType = "USER_GROUP"
-	TargetTypeUser                     TargetType = "user"
-	TargetTypeUserGroup                TargetType = "user_group"
 	TargetTypeWALLET                   TargetType = "WALLET"
 	TargetTypeWEBFILTERS               TargetType = "WEB_FILTERS"
 	TargetTypeWEBHOOKENDPOINT          TargetType = "WEBHOOK_ENDPOINT"
@@ -10121,7 +10459,6 @@ const (
 	TargetTypeWORKFLOW                 TargetType = "WORKFLOW"
 	TargetTypeWORKSPACE                TargetType = "WORKSPACE"
 	TargetTypeWORKSPACEMONTHLYLIMIT    TargetType = "WORKSPACE_MONTHLY_LIMIT"
-	TargetTypeWorkspace                TargetType = "workspace"
 )
 
 // Valid indicates whether the value is a known member of the TargetType enum.
@@ -10138,8 +10475,6 @@ func (e TargetType) Valid() bool {
 	case TargetTypeAPP:
 		return true
 	case TargetTypeAUTORECHARGE:
-		return true
-	case TargetTypeApiKey:
 		return true
 	case TargetTypeBATCHJOB:
 		return true
@@ -10167,13 +10502,13 @@ func (e TargetType) Valid() bool {
 		return true
 	case TargetTypeENTERPRISEACCOUNT:
 		return true
-	case TargetTypeEveryApiKey:
-		return true
-	case TargetTypeEveryUser:
+	case TargetTypeEXTERNALPROVIDERPRICES:
 		return true
 	case TargetTypeFEATUREPERMISSION:
 		return true
 	case TargetTypeFINETUNINGJOB:
+		return true
+	case TargetTypeGITREPOSITORY:
 		return true
 	case TargetTypeINTEGRATION:
 		return true
@@ -10200,8 +10535,6 @@ func (e TargetType) Valid() bool {
 	case TargetTypeOBSERVABILITYDESTINATION:
 		return true
 	case TargetTypeORGANIZATION:
-		return true
-	case TargetTypeOrganization:
 		return true
 	case TargetTypePAYMENTMETHOD:
 		return true
@@ -10239,10 +10572,6 @@ func (e TargetType) Valid() bool {
 		return true
 	case TargetTypeUSERGROUP:
 		return true
-	case TargetTypeUser:
-		return true
-	case TargetTypeUserGroup:
-		return true
 	case TargetTypeWALLET:
 		return true
 	case TargetTypeWEBFILTERS:
@@ -10256,8 +10585,6 @@ func (e TargetType) Valid() bool {
 	case TargetTypeWORKSPACE:
 		return true
 	case TargetTypeWORKSPACEMONTHLYLIMIT:
-		return true
-	case TargetTypeWorkspace:
 		return true
 	default:
 		return false
@@ -10838,6 +11165,7 @@ func (e TriggerHandler) Valid() bool {
 const (
 	TriggerStateActive                           TriggerState = "active"
 	TriggerStateDeactivatedAfterRepeatedFailures TriggerState = "deactivated_after_repeated_failures"
+	TriggerStateDeactivatedByMistral             TriggerState = "deactivated_by_mistral"
 	TriggerStateDeactivatedByUser                TriggerState = "deactivated_by_user"
 )
 
@@ -10847,6 +11175,8 @@ func (e TriggerState) Valid() bool {
 	case TriggerStateActive:
 		return true
 	case TriggerStateDeactivatedAfterRepeatedFailures:
+		return true
+	case TriggerStateDeactivatedByMistral:
 		return true
 	case TriggerStateDeactivatedByUser:
 		return true
@@ -11002,6 +11332,27 @@ const (
 func (e UnsupportedStatisticsType) Valid() bool {
 	switch e {
 	case UnsupportedStatisticsTypeUnsupported:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateDestinationRequestProtocol.
+const (
+	UpdateDestinationRequestProtocolGrpc         UpdateDestinationRequestProtocol = "grpc"
+	UpdateDestinationRequestProtocolHttpjson     UpdateDestinationRequestProtocol = "http/json"
+	UpdateDestinationRequestProtocolHttpprotobuf UpdateDestinationRequestProtocol = "http/protobuf"
+)
+
+// Valid indicates whether the value is a known member of the UpdateDestinationRequestProtocol enum.
+func (e UpdateDestinationRequestProtocol) Valid() bool {
+	switch e {
+	case UpdateDestinationRequestProtocolGrpc:
+		return true
+	case UpdateDestinationRequestProtocolHttpjson:
+		return true
+	case UpdateDestinationRequestProtocolHttpprotobuf:
 		return true
 	default:
 		return false
@@ -12564,6 +12915,15 @@ type AcceptedDocumentResponse struct {
 // AcceptedDocumentResponseStatus defines model for AcceptedDocumentResponse.Status.
 type AcceptedDocumentResponseStatus string
 
+// ActiveRecordProgress Per-record live generation counters reported on heartbeats while a record is in flight.
+type ActiveRecordProgress struct {
+	CompletedGenerations *int               `json:"completed_generations,omitempty"`
+	FailedGenerations    *int               `json:"failed_generations,omitempty"`
+	InputRecordId        openapi_types.UUID `json:"input_record_id"`
+	RunningGenerations   *int               `json:"running_generations,omitempty"`
+	TotalGenerations     *int               `json:"total_generations,omitempty"`
+}
+
 // ActivityTaskCompletedAttributesResponse Attributes for activity task completed events.
 type ActivityTaskCompletedAttributesResponse struct {
 	// ActivityName The registered name of the activity being executed.
@@ -13802,7 +14162,7 @@ type AdminScimSyncTriggerOUT struct {
 
 // AdminSeatBudgetsOut defines model for AdminSeatBudgetsOut.
 type AdminSeatBudgetsOut struct {
-	// ApiAmount What the API budget pays at most for each seat in its month, the same for every seat, in the budget currency. Null when the plan gives no month per seat on the API budget, or doesn't enforce it yet.
+	// ApiAmount What the API budget pays at most for each member in their month, the same for every member, in the budget currency. Null when the plan gives no month per member on the API budget, or doesn't enforce it yet.
 	//
 	// Examples: 30
 	ApiAmount *float32 `json:"api_amount"`
@@ -13812,38 +14172,43 @@ type AdminSeatBudgetsOut struct {
 	// Examples: EUR
 	Currency string `json:"currency"`
 
+	// Merged Whether API and Vibe usage draw one budget in this billing period. When true, each seat's month is on that one budget, which `api` and `vibe` (and `api_amount` and `vibe_amount`) both report: show it once, and don't add the two.
+	//
+	// Examples: false
+	Merged *bool `json:"merged,omitempty"`
+
 	// Page The page returned.
 	//
 	// Examples: 1
 	Page int `json:"page"`
 
-	// PageSize The most seats on a page.
+	// PageSize The most members on a page.
 	//
 	// Examples: 25
 	PageSize int `json:"page_size"`
 
-	// RemovedSeatsUsed What seats removed since used of their months this period, in no row: the rows and this add up to the organization's seat use (a seat two users hold counts in each of their rows). Before Dashboard sends the organization's seats, also what seats no one holds used, as those aren't rows then. Null when no month per seat applies.
+	// RemovedSeatsUsed What users who no longer hold a seat used of their months this period, in no row: the rows and this add up to the members' use. Null when no month per member applies.
 	RemovedSeatsUsed *SeatsUseJSON `json:"removed_seats_used"`
 
-	// ResetsAt When every seat's month resets: the end of the organization's billing period.
+	// ResetsAt When every member's month resets: the end of the organization's billing period.
 	//
 	// Examples: 2027-01-01T00:00:00Z
 	ResetsAt time.Time `json:"resets_at"`
 
-	// Seats This page of the organization's seats, $0 used included: held ones with their holder (a seat two users hold has a row for each), empty ones with a null `user_id` and what they used before their holder left; largest use first, in the budget currency on both budgets.
+	// Seats This page of the organization's members who hold a seat, each with their own month, $0 used included (a seat two users hold has a row for each); largest use first, in the budget currency on both budgets.
 	Seats []SeatBudgetJSON `json:"seats"`
 
-	// Total How many seats there are to list, the `user_id` filter applied.
+	// Total How many members there are to list, the `user_id` filter applied.
 	//
 	// Examples: 3
 	Total int `json:"total"`
 
-	// UnassignedSeats How many of the organization's seats are empty: the rows with a null `user_id`, all pages and no filter. Before Dashboard sends the organization's seats, the seats less the held ones, with no row of their own. Null when no month per seat applies.
+	// UnassignedSeats How many of the organization's seats no one holds, which have no row: all pages and no filter. Before Dashboard sends the organization's seats, the seats less the held ones. Null when no month per member applies.
 	//
 	// Examples: 2
 	UnassignedSeats *int `json:"unassigned_seats"`
 
-	// VibeAmount What the Vibe budget pays at most for each seat in its month, as `api_amount` for the API budget.
+	// VibeAmount What the Vibe budget pays at most for each member in their month, as `api_amount` for the API budget.
 	//
 	// Examples: 300
 	VibeAmount *float32 `json:"vibe_amount"`
@@ -14087,10 +14452,10 @@ type AdminUserGroupMembersOut struct {
 
 // AdminUserGroupOut defines model for AdminUserGroupOut.
 type AdminUserGroupOut struct {
-	// Description Optional description of the user group.
+	// Description Description of the user group; `""` when it has none.
 	//
 	// Examples: Members of the platform engineering team
-	Description *string `json:"description"`
+	Description string `json:"description"`
 
 	// ExternallyManaged Whether the group is managed by an external system.
 	ExternallyManaged *bool `json:"externally_managed,omitempty"`
@@ -14839,11 +15204,9 @@ type AliasList struct {
 
 // AmazonConnectContact Contact metadata recorded when Amazon Connect starts a session.
 type AmazonConnectContact struct {
-	CalledNumber *string `json:"called_number,omitempty"`
-	CallerNumber *string `json:"caller_number,omitempty"`
-	Channel      *string `json:"channel,omitempty"`
-	ContactArn   *string `json:"contact_arn,omitempty"`
-	ContactId    *string `json:"contact_id,omitempty"`
+	Channel    *string `json:"channel,omitempty"`
+	ContactArn *string `json:"contact_arn,omitempty"`
+	ContactId  *string `json:"contact_id,omitempty"`
 
 	// ContextId Amazon Connect session context ID.
 	ContextId   string                   `json:"context_id"`
@@ -15337,55 +15700,85 @@ type AudioTranscriptionCapabilities struct {
 
 // AudioTranscriptionRequest defines model for AudioTranscriptionRequest.
 type AudioTranscriptionRequest struct {
+	// ContextBias Words or phrases likely to appear in the audio, such as names or technical terms, to help the model transcribe them. In a multipart request, repeat the field for each item: a single field is split on commas. Some models accept only single words, without spaces or commas. Not all models support it. See [Bias context and vocabulary](https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary).
 	ContextBias *[]string `json:"context_bias,omitempty"`
-	Diarize     *bool     `json:"diarize,omitempty"`
-	File        *File     `json:"file,omitempty"`
 
-	// FileId ID of a file uploaded to /v1/files
+	// Diarize Whether to identify the speakers and label each segment with its `speaker_id`. Requires `timestamp_granularities` set to `["segment"]`. Not all models support it.
+	Diarize *bool `json:"diarize,omitempty"`
+
+	// File Audio file to transcribe. Provide exactly one of `file`, `file_url` or `file_id`.
+	File *File `json:"file,omitempty"`
+
+	// FileId ID of an audio file uploaded with the [Files API](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file). Provide exactly one of `file`, `file_url` or `file_id`.
 	FileId *string `json:"file_id,omitempty"`
 
-	// FileUrl Url of a file to be transcribed
+	// FileUrl URL of the audio file to transcribe, which the server downloads. Provide exactly one of `file`, `file_url` or `file_id`.
 	FileUrl *string `json:"file_url,omitempty"`
 
-	// Language Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+	// Language Language of the audio, as a BCP 47 language tag such as `en`. Providing it can improve accuracy. Each model supports its own [languages](https://docs.mistral.ai/studio/audio/specs-and-limits/languages), and some accept only two-letter codes. Cannot be combined with `languages` or `return_language`.
 	Language *string `json:"language,omitempty"`
 
-	// Model ID of the model to be used.
-	//
-	// Examples: voxtral-mini-latest, voxtral-mini-2507
+	// Languages Distinct candidate languages of the audio, as BCP 47 language tags, when the audio is known to be in one of them. With `return_language`, the model returns the one it detects; otherwise the candidates guide the transcription. Cannot be combined with `language`. Not all models support it.
+	Languages *[]string `json:"languages,omitempty"`
+
+	// Model ID of the model to use. Realtime transcription models are not accepted: use the [realtime endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime) for them.
 	Model string `json:"model"`
 
-	// SpeakerReferences Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
-	SpeakerReferences *map[string]string `json:"speaker_references,omitempty"`
-	Stream            *bool              `json:"stream,omitempty"`
-	Temperature       *float32           `json:"temperature,omitempty"`
+	// ReturnLanguage Whether to detect the language of the audio and return it in `language`, and in a `transcription.language` event when streaming. Cannot be combined with `language`.
+	ReturnLanguage *bool `json:"return_language,omitempty"`
 
-	// TimestampGranularities Granularities of timestamps to include in the response.
+	// SpeakerReferences Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as `speaker_id`. In a multipart request, send one field per speaker, such as `speaker_references[alice]`, or one field holding a JSON object. Requires `diarize`. Not all models support it.
+	SpeakerReferences *map[string]string `json:"speaker_references,omitempty"`
+
+	// Stream Whether to stream the transcription as server-sent events while the audio is transcribed. In the SDKs, call `transcriptions.stream` to stream.
+	Stream *bool `json:"stream,omitempty"`
+
+	// Temperature Sampling temperature, from 0 to 1.5. Lower values make the output more deterministic. Leave it unset to use the model's default.
+	Temperature *float32 `json:"temperature,omitempty"`
+
+	// TimestampGranularities Timestamps to add to the response, as a list: `["segment"]` for timestamped segments of the transcript, or `["word"]` for one segment per word. Not all models support `word`. Realtime transcription has no timestamps.
 	TimestampGranularities *[]TimestampGranularity `json:"timestamp_granularities,omitempty"`
 }
 
 // AudioTranscriptionRequestStream defines model for AudioTranscriptionRequestStream.
 type AudioTranscriptionRequestStream struct {
+	// ContextBias Words or phrases likely to appear in the audio, such as names or technical terms, to help the model transcribe them. In a multipart request, repeat the field for each item: a single field is split on commas. Some models accept only single words, without spaces or commas. Not all models support it. See [Bias context and vocabulary](https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary).
 	ContextBias *[]string `json:"context_bias,omitempty"`
-	Diarize     *bool     `json:"diarize,omitempty"`
-	File        *File     `json:"file,omitempty"`
 
-	// FileId ID of a file uploaded to /v1/files
+	// Diarize Whether to identify the speakers and label each segment with its `speaker_id`. Requires `timestamp_granularities` set to `["segment"]`. Not all models support it.
+	Diarize *bool `json:"diarize,omitempty"`
+
+	// File Audio file to transcribe. Provide exactly one of `file`, `file_url` or `file_id`.
+	File *File `json:"file,omitempty"`
+
+	// FileId ID of an audio file uploaded with the [Files API](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file). Provide exactly one of `file`, `file_url` or `file_id`.
 	FileId *string `json:"file_id,omitempty"`
 
-	// FileUrl Url of a file to be transcribed
+	// FileUrl URL of the audio file to transcribe, which the server downloads. Provide exactly one of `file`, `file_url` or `file_id`.
 	FileUrl *string `json:"file_url,omitempty"`
 
-	// Language Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+	// Language Language of the audio, as a BCP 47 language tag such as `en`. Providing it can improve accuracy. Each model supports its own [languages](https://docs.mistral.ai/studio/audio/specs-and-limits/languages), and some accept only two-letter codes. Cannot be combined with `languages` or `return_language`.
 	Language *string `json:"language,omitempty"`
-	Model    string  `json:"model"`
 
-	// SpeakerReferences Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+	// Languages Distinct candidate languages of the audio, as BCP 47 language tags, when the audio is known to be in one of them. With `return_language`, the model returns the one it detects; otherwise the candidates guide the transcription. Cannot be combined with `language`. Not all models support it.
+	Languages *[]string `json:"languages,omitempty"`
+
+	// Model ID of the model to use. Realtime transcription models are not accepted: use the [realtime endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime) for them.
+	Model string `json:"model"`
+
+	// ReturnLanguage Whether to detect the language of the audio and return it in `language`, and in a `transcription.language` event when streaming. Cannot be combined with `language`.
+	ReturnLanguage *bool `json:"return_language,omitempty"`
+
+	// SpeakerReferences Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as `speaker_id`. In a multipart request, send one field per speaker, such as `speaker_references[alice]`, or one field holding a JSON object. Requires `diarize`. Not all models support it.
 	SpeakerReferences *map[string]string `json:"speaker_references,omitempty"`
-	Stream            *bool              `json:"stream,omitempty"`
-	Temperature       *float32           `json:"temperature,omitempty"`
 
-	// TimestampGranularities Granularities of timestamps to include in the response.
+	// Stream Whether to stream the transcription as server-sent events while the audio is transcribed. In the SDKs, call `transcriptions.stream` to stream.
+	Stream *bool `json:"stream,omitempty"`
+
+	// Temperature Sampling temperature, from 0 to 1.5. Lower values make the output more deterministic. Leave it unset to use the model's default.
+	Temperature *float32 `json:"temperature,omitempty"`
+
+	// TimestampGranularities Timestamps to add to the response, as a list: `["segment"]` for timestamped segments of the transcript, or `["word"]` for one segment per word. Not all models support `word`. Realtime transcription has no timestamps.
 	TimestampGranularities *[]TimestampGranularity `json:"timestamp_granularities,omitempty"`
 }
 
@@ -15476,8 +15869,11 @@ type AuthenticationConfiguration struct {
 	IsDefault          *bool               `json:"is_default,omitempty"`
 	Name               string              `json:"name"`
 	Scope              ConsumerType        `json:"scope"`
-	Status             *CredentialsStatus  `json:"status,omitempty"`
-	Title              *string             `json:"title,omitempty"`
+
+	// ScopesOutdated The connector now requests OAuth2 scopes these credentials were not obtained with. Reconnecting obtains credentials for the current scopes.
+	ScopesOutdated *bool              `json:"scopes_outdated,omitempty"`
+	Status         *CredentialsStatus `json:"status,omitempty"`
+	Title          *string            `json:"title,omitempty"`
 }
 
 // AuthenticationMethodCreateOrUpdateRequest defines model for AuthenticationMethodCreateOrUpdateRequest.
@@ -15510,20 +15906,26 @@ type BaseModelCard struct {
 
 	// Capabilities This is populated by Harmattan, but some fields have a name
 	// that we don't want to expose in the API.
-	Capabilities                ModelCapabilities   `json:"capabilities"`
-	Created                     *int                `json:"created,omitempty"`
-	DefaultModelTemperature     *float32            `json:"default_model_temperature,omitempty"`
-	Deprecation                 *time.Time          `json:"deprecation,omitempty"`
-	DeprecationReplacementModel *string             `json:"deprecation_replacement_model,omitempty"`
-	Description                 *string             `json:"description,omitempty"`
-	Id                          string              `json:"id"`
-	Internal                    *bool               `json:"internal,omitempty"`
-	MaxContextLength            *int                `json:"max_context_length,omitempty"`
-	Name                        *string             `json:"name,omitempty"`
-	Object                      *string             `json:"object,omitempty"`
-	OwnedBy                     *string             `json:"owned_by,omitempty"`
-	ReleasedAt                  *openapi_types.Date `json:"released_at,omitempty"`
-	Type                        *BaseModelCardType  `json:"type,omitempty"`
+	Capabilities                ModelCapabilities `json:"capabilities"`
+	Created                     *int              `json:"created,omitempty"`
+	DefaultModelTemperature     *float32          `json:"default_model_temperature,omitempty"`
+	Deprecation                 *time.Time        `json:"deprecation,omitempty"`
+	DeprecationReplacementModel *string           `json:"deprecation_replacement_model,omitempty"`
+	Description                 *string           `json:"description,omitempty"`
+	Id                          string            `json:"id"`
+	Internal                    *bool             `json:"internal,omitempty"`
+	MaxContextLength            *int              `json:"max_context_length,omitempty"`
+
+	// MaxImages The most images one request may hold; null when the model takes no images or its limit is unknown.
+	MaxImages *int    `json:"max_images,omitempty"`
+	Name      *string `json:"name,omitempty"`
+	Object    *string `json:"object,omitempty"`
+	OwnedBy   *string `json:"owned_by,omitempty"`
+
+	// ReasoningEfforts API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort.
+	ReasoningEfforts *[]string           `json:"reasoning_efforts,omitempty"`
+	ReleasedAt       *openapi_types.Date `json:"released_at,omitempty"`
+	Type             *BaseModelCardType  `json:"type,omitempty"`
 }
 
 // BaseModelCardType defines model for BaseModelCard.Type.
@@ -15658,9 +16060,15 @@ type BudgetDetail struct {
 	// Examples: EUR
 	Currency *string `json:"currency,omitempty"`
 
-	// InitialBudget Initial budget allocated for the billing period, expressed in the budget currency.
+	// Included Whether the plan includes the budget: `initial_budget`, its month's amount, is more than 0. False when it includes none: for the organization, no budget, not 0% used; for a member's own month, a cap of 0, used up from the start.
+	//
+	// Examples: true
+	Included bool `json:"included"`
+
+	// InitialBudget Deprecated, to be removed: read `included` and `usage_percentage`. Initial budget allocated for the billing period, expressed in the budget currency.
 	//
 	// Examples: 300
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	InitialBudget float32 `json:"initial_budget"`
 
 	// PaygEnabled Whether pay-as-you-go overage is enabled for this budget type. Only meaningful for the Vibe budget.
@@ -15678,23 +16086,68 @@ type BudgetDetail struct {
 	// Examples: 42.5
 	UsagePercentage float32 `json:"usage_percentage"`
 
-	// Windows The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`).
+	// Windows The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`). When `merged`, both budgets list the merged budget's.
 	Windows *[]BudgetWindow `json:"windows,omitempty"`
 }
 
 // BudgetWindow defines model for BudgetWindow.
 type BudgetWindow struct {
+	// Amount Deprecated, to be removed: read `included` and `usage_percentage`. What the budget pays at most in the window, in the budget currency.
+	//
+	// Examples: 300
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Amount *float32 `json:"amount"`
+
+	// CountsFor Whose usage the window counts: `customer` (the organization), `member` (one member's own usage while they hold a seat, on a plan with seats: the user asking, or the member listed) or `user` (the user asking, alone).
+	//
+	// Examples: user
+	CountsFor string `json:"counts_for"`
+
+	// Included Whether the plan includes an amount in the window: more than 0, shown or not. False when it includes none: on the organization's month, no budget, not 0% used; on a member's or user's own window, a cap of 0, used up from the start.
+	//
+	// Examples: true
+	Included bool `json:"included"`
+
+	// Name The window: `month` for the budget's billing period (a member's own month included, there), `member_month` for a member's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
+	//
+	// Examples: week
+	Name string `json:"name"`
+
+	// ResetsAt When the window resets. Null for a user's window that starts with their next request.
+	//
+	// Examples: 2026-12-14T09:00:00Z
+	ResetsAt *time.Time `json:"resets_at"`
+
+	// UsagePercentage Percentage of the window's amount used (0-100).
+	//
+	// Examples: 40
+	UsagePercentage float32 `json:"usage_percentage"`
+
+	// Used Deprecated, to be removed: read `included` and `usage_percentage`. What the budget has paid in the window, in the budget currency.
+	//
+	// Examples: 120
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Used *float32 `json:"used"`
+}
+
+// BudgetWindowJSON defines model for BudgetWindowJSON.
+type BudgetWindowJSON struct {
 	// Amount What the budget pays at most in the window, in the budget currency.
 	//
 	// Examples: 300
 	Amount *float32 `json:"amount"`
 
-	// CountsFor Whose usage the window counts: `customer` (the organization), `seat` (one seat, on a plan with seats: the seat the user asking holds, or the seat listed) or `user` (the user asking, alone).
+	// CountsFor Whose usage the window counts: `customer` (the organization), `member` (one member's own usage while they hold a seat, on a plan with seats: the user asking, or the member listed) or `user` (the user asking, alone).
 	//
 	// Examples: user
 	CountsFor string `json:"counts_for"`
 
-	// Name The window: `month` for the budget's billing period (a member's seat month included, there), `seat_month` for a seat's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
+	// Included Whether the plan includes an amount in the window: more than 0, shown or not. False when it includes none: on the organization's month, no budget, not 0% used; on a member's or user's own window, a cap of 0, used up from the start.
+	//
+	// Examples: true
+	Included bool `json:"included"`
+
+	// Name The window: `month` for the budget's billing period (a member's own month included, there), `member_month` for a member's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
 	//
 	// Examples: week
 	Name string `json:"name"`
@@ -16918,6 +17371,25 @@ type CreateDeploymentRequest struct {
 	Spec      DeploymentWorkerSpecInput `json:"spec"`
 }
 
+// CreateDestinationRequest defines model for CreateDestinationRequest.
+type CreateDestinationRequest struct {
+	Enabled   *bool                            `json:"enabled,omitempty"`
+	Endpoint  string                           `json:"endpoint"`
+	Headers   *map[string]string               `json:"headers,omitempty"`
+	Insecure  *bool                            `json:"insecure,omitempty"`
+	Name      string                           `json:"name"`
+	Protocol  CreateDestinationRequestProtocol `json:"protocol"`
+	Sampling  *PipelineConfigSampling          `json:"sampling,omitempty"`
+	Selectors []PipelineConfigSelector         `json:"selectors"`
+	Slug      string                           `json:"slug"`
+
+	// WorkspaceId Workspace to create the destination in: one of the caller's organization where the caller can manage destinations. Defaults to the workspace of the API key or session.
+	WorkspaceId *openapi_types.UUID `json:"workspace_id,omitempty"`
+}
+
+// CreateDestinationRequestProtocol defines model for CreateDestinationRequest.Protocol.
+type CreateDestinationRequestProtocol string
+
 // CreateFileResponse defines model for CreateFileResponse.
 type CreateFileResponse struct {
 	// Bytes The size of the file, in bytes.
@@ -17244,7 +17716,7 @@ type CreateScorerRequest struct {
 type CreateServiceAccountRequest struct {
 	Description *string `json:"description,omitempty"`
 
-	// Name Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
+	// Name Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` and `app-` prefixes are reserved for agent and app service accounts, so new service accounts of another kind cannot use them.
 	Name string `json:"name"`
 
 	// RoleIds Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
@@ -17360,6 +17832,9 @@ type CreateWebhook struct {
 	// ValidityPeriodSecond Maximum allowed drift in seconds between the signed timestamp and reception time, eg 300
 	ValidityPeriodSecond *int `json:"validity_period_second,omitempty"`
 }
+
+// CreatorType The kind of principal that `creator_id` names.
+type CreatorType string
 
 // CredentialsCreateOrUpdate Request to create or update credentials for a connector.
 type CredentialsCreateOrUpdate struct {
@@ -18407,6 +18882,37 @@ type DeploymentWorkerSpecResponse_BackendSpec struct {
 	union json.RawMessage
 }
 
+// Destination defines model for Destination.
+type Destination struct {
+	CreatedAt   time.Time                `json:"created_at"`
+	Enabled     bool                     `json:"enabled"`
+	Endpoint    string                   `json:"endpoint"`
+	HeaderNames []string                 `json:"header_names"`
+	Id          openapi_types.UUID       `json:"id"`
+	Insecure    bool                     `json:"insecure"`
+	Name        string                   `json:"name"`
+	Protocol    DestinationProtocol      `json:"protocol"`
+	Sampling    *PipelineConfigSampling  `json:"sampling"`
+	Selectors   []PipelineConfigSelector `json:"selectors"`
+	Slug        string                   `json:"slug"`
+	UpdatedAt   time.Time                `json:"updated_at"`
+	WorkspaceId openapi_types.UUID       `json:"workspace_id"`
+}
+
+// DestinationProtocol defines model for Destination.Protocol.
+type DestinationProtocol string
+
+// DestinationsResponse defines model for DestinationsResponse.
+type DestinationsResponse struct {
+	Destinations PaginatedResultDestination `json:"destinations"`
+
+	// Scope Which destinations are listed: those of every workspace of the organization, or those of the session's workspace.
+	Scope DestinationsResponseScope `json:"scope"`
+}
+
+// DestinationsResponseScope Which destinations are listed: those of every workspace of the organization, or those of the session's workspace.
+type DestinationsResponseScope string
+
 // DetectionDefinitionV1 defines model for DetectionDefinitionV1.
 type DetectionDefinitionV1 struct {
 	Patterns         []DetectionPattern `json:"patterns"`
@@ -18481,6 +18987,9 @@ type Document struct {
 	Name            string             `json:"name"`
 	NumberOfPages   *int               `json:"number_of_pages,omitempty"`
 
+	// ProcessErrorCode Why processing failed, when the cause is outside the document. Set only when `process_status` is `error`.
+	ProcessErrorCode *DocumentProcessErrorCode `json:"process_error_code,omitempty"`
+
 	// ProcessStatus Processing status of the document.
 	ProcessStatus ProcessStatus `json:"process_status"`
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -18534,6 +19043,14 @@ type DocumentNotFoundResponse struct {
 
 // DocumentNotFoundResponseType defines model for DocumentNotFoundResponse.Type.
 type DocumentNotFoundResponseType string
+
+// DocumentProcessErrorCode Why a document's processing failed, when the cause is outside the document itself.
+//
+// Values:
+//
+//	BILLING_REFUSED: the organization's billing refused the model calls processing needs (failed payment,
+//	    pending API tier or exhausted budget).
+type DocumentProcessErrorCode string
 
 // DocumentTextContent defines model for DocumentTextContent.
 type DocumentTextContent struct {
@@ -18813,6 +19330,9 @@ type EvaluationRunRecordFilterInput struct {
 	Sort          *struct {
 		union json.RawMessage
 	} `json:"sort,omitempty"`
+
+	// Statuses Keep records whose execution status is one of these values.
+	Statuses *[]RecordExecutionStatus `json:"statuses,omitempty"`
 }
 
 // EvaluationRunRecordV2Response defines model for EvaluationRunRecordV2Response.
@@ -18869,11 +19389,20 @@ type EvaluationRunV2Response struct {
 	FailedRecordCount *int                   `json:"failed_record_count,omitempty"`
 	GoalResults       *map[string]GoalResult `json:"goal_results,omitempty"`
 	Id                openapi_types.UUID     `json:"id"`
-	Metadata          map[string]JsonValue   `json:"metadata_"`
-	Name              string                 `json:"name"`
-	NumGenerations    int                    `json:"num_generations"`
-	Optimization      *RunOptimizationRef    `json:"optimization,omitempty"`
-	Passed            *bool                  `json:"passed,omitempty"`
+
+	// InputRecordCount Expected total number of input records in this run. Null for runs created before this counter existed.
+	InputRecordCount *int `json:"input_record_count,omitempty"`
+
+	// LastHeartbeatAt Timestamp of the most recent liveness heartbeat while the run is in flight. Null when the client never sent a heartbeat.
+	LastHeartbeatAt *time.Time           `json:"last_heartbeat_at,omitempty"`
+	Metadata        map[string]JsonValue `json:"metadata_"`
+	Name            string               `json:"name"`
+	NumGenerations  int                  `json:"num_generations"`
+	Optimization    *RunOptimizationRef  `json:"optimization,omitempty"`
+	Passed          *bool                `json:"passed,omitempty"`
+
+	// ProgressSnapshot Ephemeral live progress snapshot reported by the running worker (generation counters and up to 50 currently active records). Cleared once the run reaches a terminal status.
+	ProgressSnapshot *RunProgressSnapshot `json:"progress_snapshot,omitempty"`
 
 	// RecordCount Records whose results were uploaded so far, failed or not. Null for runs created before this counter existed.
 	RecordCount   *int                                `json:"record_count,omitempty"`
@@ -18882,9 +19411,12 @@ type EvaluationRunV2Response struct {
 	RunScores     *map[string]EvaluationRunRunScoreV2 `json:"run_scores,omitempty"`
 	Statistics    *map[string]EvaluatorStatistics     `json:"statistics,omitempty"`
 	Status        *string                             `json:"status,omitempty"`
-	System        *SystemV2                           `json:"system,omitempty"`
-	Tags          []string                            `json:"tags"`
-	UpdatedAt     time.Time                           `json:"updated_at"`
+
+	// StatusReason Short machine-readable reason when a run settled abnormally (for example 'heartbeat_timeout' when cancelled by the staleness reaper).
+	StatusReason *string   `json:"status_reason,omitempty"`
+	System       *SystemV2 `json:"system,omitempty"`
+	Tags         []string  `json:"tags"`
+	UpdatedAt    time.Time `json:"updated_at"`
 }
 
 // EvaluationRunV2WithRefsResponse defines model for EvaluationRunV2WithRefsResponse.
@@ -18904,13 +19436,22 @@ type EvaluationRunV2WithRefsResponse struct {
 	FailedRecordCount *int                   `json:"failed_record_count,omitempty"`
 	GoalResults       *map[string]GoalResult `json:"goal_results,omitempty"`
 	Id                openapi_types.UUID     `json:"id"`
-	Metadata          map[string]JsonValue   `json:"metadata_"`
-	Name              string                 `json:"name"`
-	NumGenerations    int                    `json:"num_generations"`
-	Optimization      *RunOptimizationRef    `json:"optimization,omitempty"`
-	OrganizationId    *string                `json:"organization_id,omitempty"`
-	Passed            *bool                  `json:"passed,omitempty"`
-	Project           *RunProjectSummary     `json:"project,omitempty"`
+
+	// InputRecordCount Expected total number of input records in this run. Null for runs created before this counter existed.
+	InputRecordCount *int `json:"input_record_count,omitempty"`
+
+	// LastHeartbeatAt Timestamp of the most recent liveness heartbeat while the run is in flight. Null when the client never sent a heartbeat.
+	LastHeartbeatAt *time.Time           `json:"last_heartbeat_at,omitempty"`
+	Metadata        map[string]JsonValue `json:"metadata_"`
+	Name            string               `json:"name"`
+	NumGenerations  int                  `json:"num_generations"`
+	Optimization    *RunOptimizationRef  `json:"optimization,omitempty"`
+	OrganizationId  *string              `json:"organization_id,omitempty"`
+	Passed          *bool                `json:"passed,omitempty"`
+
+	// ProgressSnapshot Ephemeral live progress snapshot reported by the running worker (generation counters and up to 50 currently active records). Cleared once the run reaches a terminal status.
+	ProgressSnapshot *RunProgressSnapshot `json:"progress_snapshot,omitempty"`
+	Project          *RunProjectSummary   `json:"project,omitempty"`
 
 	// RecordCount Records whose results were uploaded so far, failed or not. Null for runs created before this counter existed.
 	RecordCount   *int                                `json:"record_count,omitempty"`
@@ -18919,10 +19460,13 @@ type EvaluationRunV2WithRefsResponse struct {
 	RunScores     *map[string]EvaluationRunRunScoreV2 `json:"run_scores,omitempty"`
 	Statistics    *map[string]EvaluatorStatistics     `json:"statistics,omitempty"`
 	Status        *string                             `json:"status,omitempty"`
-	System        *SystemV2                           `json:"system,omitempty"`
-	Tags          []string                            `json:"tags"`
-	UpdatedAt     time.Time                           `json:"updated_at"`
-	WorkspaceId   *string                             `json:"workspace_id,omitempty"`
+
+	// StatusReason Short machine-readable reason when a run settled abnormally (for example 'heartbeat_timeout' when cancelled by the staleness reaper).
+	StatusReason *string   `json:"status_reason,omitempty"`
+	System       *SystemV2 `json:"system,omitempty"`
+	Tags         []string  `json:"tags"`
+	UpdatedAt    time.Time `json:"updated_at"`
+	WorkspaceId  *string   `json:"workspace_id,omitempty"`
 }
 
 // EvaluationV2 defines model for EvaluationV2.
@@ -19177,11 +19721,17 @@ type FTModelCard struct {
 	Internal                    *bool             `json:"internal,omitempty"`
 	Job                         string            `json:"job"`
 	MaxContextLength            *int              `json:"max_context_length,omitempty"`
-	Name                        *string           `json:"name,omitempty"`
-	Object                      *string           `json:"object,omitempty"`
-	OwnedBy                     *string           `json:"owned_by,omitempty"`
-	Root                        string            `json:"root"`
-	Type                        *FTModelCardType  `json:"type,omitempty"`
+
+	// MaxImages The most images one request may hold; null when the model takes no images or its limit is unknown.
+	MaxImages *int    `json:"max_images,omitempty"`
+	Name      *string `json:"name,omitempty"`
+	Object    *string `json:"object,omitempty"`
+	OwnedBy   *string `json:"owned_by,omitempty"`
+
+	// ReasoningEfforts API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort.
+	ReasoningEfforts *[]string        `json:"reasoning_efforts,omitempty"`
+	Root             string           `json:"root"`
+	Type             *FTModelCardType `json:"type,omitempty"`
 }
 
 // FTModelCardType defines model for FTModelCard.Type.
@@ -19497,6 +20047,11 @@ type GeneratedToolFillerType string
 type GetBudgetResponse struct {
 	// ApiBudget API budget usage details.
 	ApiBudget BudgetDetail `json:"api_budget"`
+
+	// Merged Whether API and Vibe usage draw one budget in this billing period. When true, the API and Vibe fields both report that one budget, windows included: show it once, and don't add the two.
+	//
+	// Examples: false
+	Merged *bool `json:"merged,omitempty"`
 
 	// VibeBudget Vibe-specific budget usage details.
 	VibeBudget BudgetDetail `json:"vibe_budget"`
@@ -20488,6 +21043,31 @@ type LimitAnchor string
 // LimitErrorCode What the Admin API's `error_code` says went wrong, so a script can rely on it when the message changes.
 //
 // Billing's own range on `/v1/admin`, apart from Dashboard's `ErrorCode`. Never reuse or renumber one.
+//
+//   - `40001` `INVALID_SUBJECT`: The subject's id (`target.id` or `subject_id`) doesn't fit: an id that isn't one, a
+//     subject the scope doesn't take.
+//   - `40002` `INVALID_GROUP_KIND`: A user group's limit needs a `group_kind`, and no other limit takes one.
+//   - `40003` `INVALID_EXEMPTION`: Only a user, an API key or a group's allowance for each member can be exempt, on all
+//     usage with period none; an exemption can't be given an amount.
+//   - `40004` `INVALID_PRODUCT`: The default every API key gets is on API usage only.
+//   - `40005` `INVALID_AMOUNT`: The amount is negative, over the maximum, or not a whole amount.
+//   - `40006` `INVALID_WINDOW`: `period_count` out of its range, or a window on a fixed amount.
+//   - `40007` `INVALID_ANCHOR`: `anchor_at` is missing with the `start` anchor, given with another anchor, or outside
+//     the years it takes.
+//   - `40008` `INVALID_EMAIL`: Only a user's limit, or a group's allowance for each member, can email the user.
+//   - `40009` `NOTHING_TO_CHANGE`: The update changes nothing: give an amount, `email_user` or `email_admins`.
+//   - `40010` `NOT_COUNTED_PER_SUBJECT`: Per-subject usage is read only for a default, or for a group's allowance for
+//     each member that isn't an exemption.
+//   - `40011` `UNSUPPORTED_CURRENCY`: The organization's currency isn't one spending limits support.
+//   - `40012` `INVALID_ID`: A limit or customer id that isn't a UUID.
+//   - `40013` `INVALID_LOCK`: Mistral can lock neither a workspace's limit nor a group's allowance for each member:
+//     admins pick a group's members, and a workspace's limits are read unlocked.
+//   - `40020` `LIMIT_EXISTS`: The subject already has a limit, or an exemption, on that product and window: `limit_id`
+//     names it.
+//   - `40021` `EXEMPTION_CONFLICT`: A subject has an exemption and limits can't be added, or the other way round.
+//   - `40030` `LIMIT_NOT_FOUND`: No such limit or exemption in the organization.
+//   - `40031` `SUBJECT_NOT_FOUND`: The workspace, user, user group or API key isn't the organization's.
+//   - `40040` `LIMIT_LOCKED`: Mistral set the limit (locked): the organization's admins can't change or delete it.
 type LimitErrorCode int
 
 // LimitPeriod The unit of a limit's window, in UTC: the window is period_count of them (six hours are hour×6, a quarter
@@ -20518,8 +21098,11 @@ type LimitTarget struct {
 	// Type What the limit applies to: `organization`, a `workspace`, a `user_group`, a `user` or an `api_key`, or the default `every_user` or `every_api_key` gets (each user or key without a limit of their own; the default every API key gets is on `api` usage only).
 	//
 	// Examples: user
-	Type TargetType `json:"type"`
+	Type LimitTargetType `json:"type"`
 }
+
+// LimitTargetType defines model for LimitTargetType.
+type LimitTargetType string
 
 // LimitsContext defines model for LimitsContext.
 type LimitsContext struct {
@@ -21416,6 +21999,14 @@ type ModelList_Data_Item struct {
 	union json.RawMessage
 }
 
+// ModerationContentChunk defines model for ModerationContentChunk.
+type ModerationContentChunk struct {
+	union json.RawMessage
+}
+
+// ModerationContentChunks defines model for ModerationContentChunks.
+type ModerationContentChunks = []ModerationContentChunk
+
 // ModerationDefinitionV1 defines model for ModerationDefinitionV1.
 type ModerationDefinitionV1 struct {
 	Model            *string   `json:"model,omitempty"`
@@ -21490,7 +22081,7 @@ type ModerationObject struct {
 
 // ModerationRequest defines model for ModerationRequest.
 type ModerationRequest struct {
-	// Input Text to moderate.
+	// Input Text or content chunks to moderate: one input, or a batch of inputs.
 	Input    ModerationRequest_Input `json:"input"`
 	Metadata *map[string]interface{} `json:"metadata,omitempty"`
 
@@ -21509,7 +22100,10 @@ type ModerationRequestInput0 = string
 // ModerationRequestInput1 defines model for ModerationRequest.Input.1.
 type ModerationRequestInput1 = []string
 
-// ModerationRequest_Input Text to moderate.
+// ModerationRequestInput3 defines model for ModerationRequest.Input.3.
+type ModerationRequestInput3 = []ModerationContentChunks
+
+// ModerationRequest_Input Text or content chunks to moderate: one input, or a batch of inputs.
 type ModerationRequest_Input struct {
 	union json.RawMessage
 }
@@ -22460,7 +23054,7 @@ type OrganizationAdminUsersOUT struct {
 	// Members Organization members on this page.
 	Members []AdminOrganizationMemberOUT `json:"members"`
 
-	// NextCursor Opaque token to pass as `cursor` to get the next page. `null` when there are no more members and invitations. Members and invitations are each ordered by a stable, unique key, so following the cursor returns each membership and each invitation at most once even if the organization changes between requests. Rows removed before the walk reaches them are not returned, and a member removed and added back during the walk can appear again under the same `uuid`: key on `uuid` and ignore repeats.
+	// NextCursor Opaque token to pass as `cursor` to get the next page. `null` when there are no more members and invitations.
 	//
 	// Examples: eyJtIjo0MiwiaSI6bnVsbH0
 	NextCursor *string `json:"next_cursor,omitempty"`
@@ -22729,6 +23323,14 @@ type PaginatedResultDatasetRecord struct {
 	Next     *string          `json:"next,omitempty"`
 	Previous *string          `json:"previous,omitempty"`
 	Results  *[]DatasetRecord `json:"results,omitempty"`
+}
+
+// PaginatedResultDestination defines model for PaginatedResultDestination.
+type PaginatedResultDestination struct {
+	Count    int            `json:"count"`
+	Next     *string        `json:"next,omitempty"`
+	Previous *string        `json:"previous,omitempty"`
+	Results  *[]Destination `json:"results,omitempty"`
 }
 
 // PaginatedResultEvaluationRunRecordV2Response defines model for PaginatedResultEvaluationRunRecordV2Response.
@@ -23064,6 +23666,9 @@ type ProcessStatus string
 type ProcessingStatus struct {
 	DocumentId openapi_types.UUID `json:"document_id"`
 
+	// ProcessErrorCode Why processing failed, when the cause is outside the document. Set only when `process_status` is `error`.
+	ProcessErrorCode *DocumentProcessErrorCode `json:"process_error_code,omitempty"`
+
 	// ProcessStatus Processing status of the document.
 	ProcessStatus ProcessStatus `json:"process_status"`
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -23161,9 +23766,12 @@ type PromptDefinition struct {
 	Variables *[]PromptVariable `json:"variables,omitempty"`
 }
 
-// PromptTokensDetails Token usage details for the prompt.
+// PromptTokensDetails Details of the input tokens: how many came from the cache, and how many audio tokens the input had.
 type PromptTokensDetails struct {
-	AudioTokens  *int `json:"audio_tokens,omitempty"`
+	// AudioTokens Number of tokens for the audio in the input. They are not counted in `prompt_tokens`.
+	AudioTokens *int `json:"audio_tokens,omitempty"`
+
+	// CachedTokens Number of `prompt_tokens` read from the cache. Cached audio tokens are not counted.
 	CachedTokens *int `json:"cached_tokens,omitempty"`
 }
 
@@ -23412,6 +24020,9 @@ type ReadRequest struct {
 // ReasoningEffort defines model for ReasoningEffort.
 type ReasoningEffort string
 
+// RecordExecutionStatus defines model for RecordExecutionStatus.
+type RecordExecutionStatus string
+
 // RecordSortField defines model for RecordSortField.
 type RecordSortField string
 
@@ -23467,6 +24078,19 @@ type RemoveWorkspaceMembersOUT struct {
 
 // RequestSource defines model for RequestSource.
 type RequestSource string
+
+// RequestValidationErrorResponse The body of a 422 for a request that fails validation.
+//
+// `param` is the field of the first error. `detail` lists every error with its location, as FastAPI does, but leaves
+// out the values (`input`, `ctx`): they echo the request back.
+type RequestValidationErrorResponse struct {
+	Code    int                     `json:"code"`
+	Detail  []ValidationErrorDetail `json:"detail"`
+	Message string                  `json:"message"`
+	Object  *string                 `json:"object,omitempty"`
+	Param   *string                 `json:"param,omitempty"`
+	Type    string                  `json:"type"`
+}
 
 // RequestedServiceTier defines model for RequestedServiceTier.
 type RequestedServiceTier string
@@ -24640,6 +25264,19 @@ type RunOwnershipFilter struct {
 	StarredByMe *bool                 `json:"starred_by_me,omitempty"`
 }
 
+// RunProgressSnapshot Ephemeral live progress snapshot reported by a running client on heartbeats.
+//
+// Cleared when the run reaches a terminal status. Older clients omit it; the UI falls back to
+// run-level record counters.
+type RunProgressSnapshot struct {
+	ActiveRecords        *[]ActiveRecordProgress `json:"active_records,omitempty"`
+	ActiveRecordsTotal   *int                    `json:"active_records_total,omitempty"`
+	CompletedGenerations *int                    `json:"completed_generations,omitempty"`
+	FailedGenerations    *int                    `json:"failed_generations,omitempty"`
+	RunningGenerations   *int                    `json:"running_generations,omitempty"`
+	TotalGenerations     *int                    `json:"total_generations,omitempty"`
+}
+
 // RunProjectSummary defines model for RunProjectSummary.
 type RunProjectSummary struct {
 	Id   openapi_types.UUID `json:"id"`
@@ -25107,26 +25744,26 @@ type SearchResponse struct {
 
 // SeatBudgetJSON defines model for SeatBudgetJSON.
 type SeatBudgetJSON struct {
-	// Api The seat's month on the budget, the organization's billing period: `name` is `seat_month`, `counts_for` is `seat`. It counts the usage of whoever holds the seat. Null when the plan gives no month per seat on this budget.
-	Api *BudgetWindow `json:"api"`
+	// Api The member's month on the budget, the organization's billing period: `name` is `member_month`, `counts_for` is `member`. It counts their own usage while they hold a seat, whichever seat: a member given a seat another used starts from what they used this period. Null when the plan gives no month per member on this budget.
+	Api *BudgetWindowJSON `json:"api"`
 
-	// SeatUuid The seat.
+	// SeatUuid The seat the member holds now.
 	//
 	// Examples: 0b5d9e7a-3f1c-4c2e-8a6b-2d4f6e8a0c13
 	SeatUuid string `json:"seat_uuid"`
 
-	// UserId The user who holds the seat now. Null for an empty seat.
+	// UserId The member, a user who holds a seat.
 	//
 	// Examples: 6e1f1d2c-0b8a-4b7e-9d1c-3c5f0a9e7b21
-	UserId *string `json:"user_id"`
+	UserId string `json:"user_id"`
 
-	// Vibe The seat's month on the budget, the organization's billing period: `name` is `seat_month`, `counts_for` is `seat`. It counts the usage of whoever holds the seat. Null when the plan gives no month per seat on this budget.
-	Vibe *BudgetWindow `json:"vibe"`
+	// Vibe The member's month on the budget, the organization's billing period: `name` is `member_month`, `counts_for` is `member`. It counts their own usage while they hold a seat, whichever seat: a member given a seat another used starts from what they used this period. Null when the plan gives no month per member on this budget.
+	Vibe *BudgetWindowJSON `json:"vibe"`
 }
 
 // SeatsUseJSON defines model for SeatsUseJSON.
 type SeatsUseJSON struct {
-	// Api On the API budget, in the budget currency. Null when the plan gives no month per seat on it.
+	// Api On the API budget, in the budget currency. Null when the plan gives no month per member on it.
 	//
 	// Examples: 12.5
 	Api *float32 `json:"api"`
@@ -25504,14 +26141,14 @@ type SpeechRequest struct {
 	PhonemeHints   *map[string][]IPAPhoneme `json:"phoneme_hints,omitempty"`
 	PromptCacheKey *string                  `json:"prompt_cache_key,omitempty"`
 
-	// RefAudio The audio reference for generating the speech.
+	// RefAudio The audio reference for generating the speech. Cannot be combined with voice_id.
 	RefAudio *SpeechRequest_RefAudio `json:"ref_audio,omitempty"`
 
 	// ResponseFormat Output audio format. Defaults to mp3.
 	ResponseFormat *SpeechOutputFormat `json:"response_format,omitempty"`
 	Stream         *bool               `json:"stream,omitempty"`
 
-	// VoiceId The preset or custom voice to use for generating the speech.
+	// VoiceId The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
 	VoiceId *string `json:"voice_id,omitempty"`
 
 	// VoiceLocale Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
@@ -25533,27 +26170,39 @@ type SpeechRequestRefAudio0 = string
 // SpeechRequestRefAudio1 defines model for SpeechRequest.RefAudio.1.
 type SpeechRequestRefAudio1 = openapi_types.File
 
-// SpeechRequest_RefAudio The audio reference for generating the speech.
+// SpeechRequest_RefAudio The audio reference for generating the speech. Cannot be combined with voice_id.
 type SpeechRequest_RefAudio struct {
 	union json.RawMessage
 }
 
-// SpeechStreamAudioDelta defines model for SpeechStreamAudioDelta.
+// SpeechStreamAudioDelta A chunk of the generated audio.
 type SpeechStreamAudioDelta struct {
-	AudioData string                      `json:"audio_data"`
-	Type      *SpeechStreamAudioDeltaType `json:"type,omitempty"`
+	// AudioData Next chunk of the generated audio in the requested `response_format`, base64-encoded. Decode the chunks and concatenate them in order to get the full audio. With `pcm`, each chunk holds 32-bit float little-endian samples.
+	AudioData string `json:"audio_data"`
+
+	// Type Type of the event, always `speech.audio.delta`.
+	Type *SpeechStreamAudioDeltaType `json:"type,omitempty"`
 }
 
-// SpeechStreamAudioDeltaType defines model for SpeechStreamAudioDelta.Type.
+// SpeechStreamAudioDeltaType Type of the event, always `speech.audio.delta`.
 type SpeechStreamAudioDeltaType string
 
-// SpeechStreamDone defines model for SpeechStreamDone.
+// SpeechStreamDone Last event of the stream, sent after the last audio chunk, with the usage of the request.
+//
+// For speech, `usage` counts audio samples, not tokens:
+// - `completion_tokens` is the number of audio samples generated.
+// - `total_tokens` is `prompt_tokens` plus `completion_tokens`.
+//
+// Speech is billed by the number of characters in `input`, not by these counts.
 type SpeechStreamDone struct {
-	Type  *SpeechStreamDoneType `json:"type,omitempty"`
-	Usage UsageInfo             `json:"usage"`
+	// Type Type of the event, always `speech.audio.done`.
+	Type *SpeechStreamDoneType `json:"type,omitempty"`
+
+	// Usage Usage of the request.
+	Usage UsageInfo `json:"usage"`
 }
 
-// SpeechStreamDoneType defines model for SpeechStreamDone.Type.
+// SpeechStreamDoneType Type of the event, always `speech.audio.done`.
 type SpeechStreamDoneType string
 
 // SpeechStreamEventTypes defines model for SpeechStreamEventTypes.
@@ -26120,7 +26769,6 @@ type TextResourceContents struct {
 
 // ThinkChunk defines model for ThinkChunk.
 type ThinkChunk struct {
-	// Closed Whether the thinking chunk is closed or not. Currently only used for prefixing.
 	Closed *bool `json:"closed,omitempty"`
 
 	// Signature Signature to replay some reasoning blocks across turns.
@@ -26460,39 +27108,94 @@ type TracesRequest struct {
 	SearchExpression *string `json:"search_expression,omitempty"`
 }
 
-// TranscriptionResponse defines model for TranscriptionResponse.
+// TranscriptionResponse Transcription of the input audio.
 type TranscriptionResponse struct {
-	Language *string                      `json:"language"`
-	Model    string                       `json:"model"`
+	// Language Language detected in the audio, as a BCP 47 language tag. Null if the language was not detected: set `return_language` to detect it.
+	//
+	// Examples: en
+	Language *string `json:"language"`
+
+	// Model Model that transcribed the audio.
+	//
+	// Examples: voxtral-mini-transcribe-3
+	Model string `json:"model"`
+
+	// Segments Segments of the transcript. Empty unless timestamps or diarization are requested.
+	//
+	// Examples: [{"end":1.2,"speaker_id":"speaker_1","start":0,"text":"Thank you for calling Mistral.","type":"transcription_segment"},{"end":5.2,"speaker_id":"speaker_1","start":1.6,"text":" I understand you’re having difficulty logging into AI Studio.","type":"transcription_segment"}]
 	Segments *[]TranscriptionSegmentChunk `json:"segments,omitempty"`
-	Text     string                       `json:"text"`
-	Usage    UsageInfo                    `json:"usage"`
+
+	// Text Full transcript of the audio.
+	//
+	// Examples: Thank you for calling Mistral. I understand you’re having difficulty logging into AI Studio. Can I confirm your email address?
+	Text string `json:"text"`
+
+	// Usage Usage of the request.
+	Usage UsageInfo `json:"usage"`
 }
 
 // TranscriptionSegmentChunk defines model for TranscriptionSegmentChunk.
 type TranscriptionSegmentChunk struct {
-	End       *float32                       `json:"end"`
-	Score     *float32                       `json:"score,omitempty"`
-	SpeakerId *string                        `json:"speaker_id,omitempty"`
-	Start     *float32                       `json:"start"`
-	Text      string                         `json:"text"`
-	Type      *TranscriptionSegmentChunkType `json:"type,omitempty"`
+	// End End time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
+	//
+	// Examples: 1.2
+	End *float32 `json:"end"`
+
+	// Score Confidence score of the segment. Transcription responses do not set it.
+	Score *float32 `json:"score,omitempty"`
+
+	// SpeakerId Speaker of the segment when the audio is diarized: `speaker_1`, `speaker_2` and so on, the name given in `speaker_references` for a matching speaker, or `unknown`. Null without diarization.
+	//
+	// Examples: speaker_1
+	SpeakerId *string `json:"speaker_id,omitempty"`
+
+	// Start Start time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
+	//
+	// Examples: 0
+	Start *float32 `json:"start"`
+
+	// Text Text of the segment, with its leading space if it has one: concatenate the segments in order to get the full transcript.
+	//
+	// Examples: Thank you for calling Mistral.
+	Text string `json:"text"`
+
+	// Type Type of the chunk, always `transcription_segment`.
+	Type *TranscriptionSegmentChunkType `json:"type,omitempty"`
 }
 
-// TranscriptionSegmentChunkType defines model for TranscriptionSegmentChunk.Type.
+// TranscriptionSegmentChunkType Type of the chunk, always `transcription_segment`.
 type TranscriptionSegmentChunkType string
 
-// TranscriptionStreamDone defines model for TranscriptionStreamDone.
+// TranscriptionStreamDone Last event of the stream, with the full transcription and the usage of the request.
 type TranscriptionStreamDone struct {
-	Language *string                      `json:"language"`
-	Model    string                       `json:"model"`
+	// Language Language detected in the audio, as a BCP 47 language tag. Null if the language was not detected: set `return_language` to detect it.
+	//
+	// Examples: en
+	Language *string `json:"language"`
+
+	// Model Model that transcribed the audio.
+	//
+	// Examples: voxtral-mini-transcribe-3
+	Model string `json:"model"`
+
+	// Segments Segments of the transcript. Empty unless timestamps or diarization are requested.
+	//
+	// Examples: [{"end":1.2,"speaker_id":"speaker_1","start":0,"text":"Thank you for calling Mistral.","type":"transcription_segment"},{"end":5.2,"speaker_id":"speaker_1","start":1.6,"text":" I understand you’re having difficulty logging into AI Studio.","type":"transcription_segment"}]
 	Segments *[]TranscriptionSegmentChunk `json:"segments,omitempty"`
-	Text     string                       `json:"text"`
-	Type     *TranscriptionStreamDoneType `json:"type,omitempty"`
-	Usage    UsageInfo                    `json:"usage"`
+
+	// Text Full transcript of the audio.
+	//
+	// Examples: Thank you for calling Mistral. I understand you’re having difficulty logging into AI Studio. Can I confirm your email address?
+	Text string `json:"text"`
+
+	// Type Type of the event, always `transcription.done`.
+	Type *TranscriptionStreamDoneType `json:"type,omitempty"`
+
+	// Usage Usage of the request.
+	Usage UsageInfo `json:"usage"`
 }
 
-// TranscriptionStreamDoneType defines model for TranscriptionStreamDone.Type.
+// TranscriptionStreamDoneType Type of the event, always `transcription.done`.
 type TranscriptionStreamDoneType string
 
 // TranscriptionStreamEventTypes defines model for TranscriptionStreamEventTypes.
@@ -26500,11 +27203,16 @@ type TranscriptionStreamEventTypes string
 
 // TranscriptionStreamEvents defines model for TranscriptionStreamEvents.
 type TranscriptionStreamEvents struct {
-	Data  TranscriptionStreamEvents_Data `json:"data"`
-	Event TranscriptionStreamEventTypes  `json:"event"`
+	// Data Payload of the event.
+	Data TranscriptionStreamEvents_Data `json:"data"`
+
+	// Event Name of the event, the same as the `type` of its data.
+	//
+	// Examples: transcription.text.delta
+	Event TranscriptionStreamEventTypes `json:"event"`
 }
 
-// TranscriptionStreamEvents_Data defines model for TranscriptionStreamEvents.Data.
+// TranscriptionStreamEvents_Data Payload of the event.
 type TranscriptionStreamEvents_Data struct {
 	union json.RawMessage
 }
@@ -26517,34 +27225,61 @@ type TranscriptionStreamFlushDone struct {
 // TranscriptionStreamFlushDoneType defines model for TranscriptionStreamFlushDone.Type.
 type TranscriptionStreamFlushDoneType string
 
-// TranscriptionStreamLanguage defines model for TranscriptionStreamLanguage.
+// TranscriptionStreamLanguage Language detected in the audio.
 type TranscriptionStreamLanguage struct {
-	AudioLanguage string                           `json:"audio_language"`
-	Type          *TranscriptionStreamLanguageType `json:"type,omitempty"`
+	// AudioLanguage Language detected in the audio, as a BCP 47 language tag.
+	//
+	// Examples: en
+	AudioLanguage string `json:"audio_language"`
+
+	// Type Type of the event, always `transcription.language`.
+	Type *TranscriptionStreamLanguageType `json:"type,omitempty"`
 }
 
-// TranscriptionStreamLanguageType defines model for TranscriptionStreamLanguage.Type.
+// TranscriptionStreamLanguageType Type of the event, always `transcription.language`.
 type TranscriptionStreamLanguageType string
 
-// TranscriptionStreamSegmentDelta defines model for TranscriptionStreamSegmentDelta.
+// TranscriptionStreamSegmentDelta A segment of the transcript, sent instead of text deltas when timestamps or diarization are requested.
 type TranscriptionStreamSegmentDelta struct {
-	End       *float32                             `json:"end"`
-	SpeakerId *string                              `json:"speaker_id,omitempty"`
-	Start     *float32                             `json:"start"`
-	Text      string                               `json:"text"`
-	Type      *TranscriptionStreamSegmentDeltaType `json:"type,omitempty"`
+	// End End time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
+	//
+	// Examples: 5.2
+	End *float32 `json:"end"`
+
+	// SpeakerId Speaker of the segment when the audio is diarized: `speaker_1`, `speaker_2` and so on, the name given in `speaker_references` for a matching speaker, or `unknown`. Null without diarization.
+	//
+	// Examples: speaker_1
+	SpeakerId *string `json:"speaker_id,omitempty"`
+
+	// Start Start time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
+	//
+	// Examples: 1.6
+	Start *float32 `json:"start"`
+
+	// Text Text of the segment, with its leading space if it has one: concatenate the segments in order to get the full transcript.
+	//
+	// Examples:  I understand you’re having difficulty logging into AI Studio.
+	Text string `json:"text"`
+
+	// Type Type of the event, always `transcription.segment`.
+	Type *TranscriptionStreamSegmentDeltaType `json:"type,omitempty"`
 }
 
-// TranscriptionStreamSegmentDeltaType defines model for TranscriptionStreamSegmentDelta.Type.
+// TranscriptionStreamSegmentDeltaType Type of the event, always `transcription.segment`.
 type TranscriptionStreamSegmentDeltaType string
 
-// TranscriptionStreamTextDelta defines model for TranscriptionStreamTextDelta.
+// TranscriptionStreamTextDelta A piece of the transcript, sent as soon as it is generated.
 type TranscriptionStreamTextDelta struct {
-	Text string                            `json:"text"`
+	// Text Next piece of the transcript. Concatenate the pieces in order to get the full transcript.
+	//
+	// Examples:  calling
+	Text string `json:"text"`
+
+	// Type Type of the event, always `transcription.text.delta`.
 	Type *TranscriptionStreamTextDeltaType `json:"type,omitempty"`
 }
 
-// TranscriptionStreamTextDeltaType defines model for TranscriptionStreamTextDelta.Type.
+// TranscriptionStreamTextDeltaType Type of the event, always `transcription.text.delta`.
 type TranscriptionStreamTextDeltaType string
 
 // TransferCallTool defines model for TransferCallTool.
@@ -26576,9 +27311,12 @@ type TransferTarget_Destination struct {
 
 // Trigger defines model for Trigger.
 type Trigger struct {
-	Action     TriggerAction      `json:"action"`
-	CreatorId  openapi_types.UUID `json:"creator_id"`
-	CustomerId openapi_types.UUID `json:"customer_id"`
+	Action    TriggerAction      `json:"action"`
+	CreatorId openapi_types.UUID `json:"creator_id"`
+
+	// CreatorType Whether `creator_id` is a user or a service account.
+	CreatorType *CreatorType       `json:"creator_type,omitempty"`
+	CustomerId  openapi_types.UUID `json:"customer_id"`
 
 	// DeactivatedAt When the trigger was deactivated. Null while it is active
 	DeactivatedAt *time.Time `json:"deactivated_at,omitempty"`
@@ -26789,6 +27527,22 @@ type UpdateDeploymentRequest struct {
 	Spec      *WorkflowsWorkerSpecUpdate      `json:"spec,omitempty"`
 }
 
+// UpdateDestinationRequest defines model for UpdateDestinationRequest.
+type UpdateDestinationRequest struct {
+	Enabled   bool                             `json:"enabled"`
+	Endpoint  string                           `json:"endpoint"`
+	Headers   *map[string]string               `json:"headers,omitempty"`
+	Insecure  bool                             `json:"insecure"`
+	Name      string                           `json:"name"`
+	Protocol  UpdateDestinationRequestProtocol `json:"protocol"`
+	Sampling  *PipelineConfigSampling          `json:"sampling,omitempty"`
+	Selectors []PipelineConfigSelector         `json:"selectors"`
+	Slug      string                           `json:"slug"`
+}
+
+// UpdateDestinationRequestProtocol defines model for UpdateDestinationRequest.Protocol.
+type UpdateDestinationRequestProtocol string
+
 // UpdateDocumentRequest defines model for UpdateDocumentRequest.
 type UpdateDocumentRequest struct {
 	Attributes *map[string]UpdateDocumentRequest_Attributes_AdditionalProperties `json:"attributes,omitempty"`
@@ -26997,14 +27751,21 @@ type UrlElicitationCapability = map[string]interface{}
 
 // UsageInfo defines model for UsageInfo.
 type UsageInfo struct {
-	CompletionTokens    int                  `json:"completion_tokens"`
-	PromptAudioSeconds  *int                 `json:"prompt_audio_seconds,omitempty"`
+	// CompletionTokens Number of tokens the model generated.
+	CompletionTokens int `json:"completion_tokens"`
+
+	// PromptAudioSeconds Duration of the input audio, in whole seconds rounded down.
+	PromptAudioSeconds *int `json:"prompt_audio_seconds,omitempty"`
+
+	// PromptTokens Number of tokens in the input, not counting audio tokens, which `prompt_tokens_details.audio_tokens` counts.
 	PromptTokens        int                  `json:"prompt_tokens"`
 	PromptTokensDetails *PromptTokensDetails `json:"prompt_tokens_details,omitempty"`
 
 	// ServiceTier The service tier at which the request was processed: standard or priority.
 	ServiceTier *string `json:"service_tier,omitempty"`
-	TotalTokens int     `json:"total_tokens"`
+
+	// TotalTokens Total number of tokens the request used.
+	TotalTokens int `json:"total_tokens"`
 }
 
 // UsageLimits defines model for UsageLimits.
@@ -27606,6 +28367,24 @@ type ValidationError_Loc_Item struct {
 	union json.RawMessage
 }
 
+// ValidationErrorDetail defines model for ValidationErrorDetail.
+type ValidationErrorDetail struct {
+	Loc  []ValidationErrorDetail_Loc_Item `json:"loc"`
+	Msg  string                           `json:"msg"`
+	Type string                           `json:"type"`
+}
+
+// ValidationErrorDetailLoc0 defines model for ValidationErrorDetail.Loc.0.
+type ValidationErrorDetailLoc0 = string
+
+// ValidationErrorDetailLoc1 defines model for ValidationErrorDetail.Loc.1.
+type ValidationErrorDetailLoc1 = int
+
+// ValidationErrorDetail_Loc_Item defines model for ValidationErrorDetail.loc.Item.
+type ValidationErrorDetail_Loc_Item struct {
+	union json.RawMessage
+}
+
 // ValueOutOfRangeResponse defines model for ValueOutOfRangeResponse.
 type ValueOutOfRangeResponse struct {
 	Max  ValueOutOfRangeResponse_Max  `json:"max"`
@@ -28014,15 +28793,13 @@ type VibeWorkspaceStatsOUT struct {
 
 // VoiceAgentCustomConnector defines model for VoiceAgentCustomConnector.
 type VoiceAgentCustomConnector struct {
-	// Authorization Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	Authorization *struct {
-		union json.RawMessage
-	} `json:"authorization,omitempty"`
 	ConnectorId string `json:"connector_id"`
 	Filler      *struct {
 		union json.RawMessage
 	} `json:"filler,omitempty"`
+
+	// TimeoutMs Maximum time in milliseconds the agent waits for each tool call on this connector. Applies to all tools of the connector. Defaults to 30000 when unset. Between 5000 and 60000.
+	TimeoutMs         *int                           `json:"timeout_ms,omitempty"`
 	ToolConfiguration *ToolConfiguration             `json:"tool_configuration,omitempty"`
 	Type              *VoiceAgentCustomConnectorType `json:"type,omitempty"`
 }
@@ -28085,8 +28862,6 @@ type VoiceAgentWebSearchToolType string
 
 // VoiceCreateRequest Request model for creating a new voice with base64 audio.
 type VoiceCreateRequest struct {
-	Age             *int         `json:"age,omitempty"`
-	Color           *string      `json:"color,omitempty"`
 	Description     *string      `json:"description,omitempty"`
 	Gender          *VoiceGender `json:"gender,omitempty"`
 	Languages       *[]string    `json:"languages,omitempty"`
@@ -28126,23 +28901,23 @@ type VoiceListResponse struct {
 
 // VoiceResponse Schema for voice response
 type VoiceResponse struct {
-	Age         *int               `json:"age,omitempty"`
-	Color       *string            `json:"color,omitempty"`
 	CreatedAt   time.Time          `json:"created_at"`
 	Description *string            `json:"description,omitempty"`
 	Gender      *string            `json:"gender,omitempty"`
 	Id          openapi_types.UUID `json:"id"`
 
 	// Kind Cloning technology behind the voice: ivc for instant cloning, pvc for professional cloning.
-	Kind            *VoiceKind         `json:"kind,omitempty"`
-	Languages       *[]string          `json:"languages,omitempty"`
-	Name            string             `json:"name"`
-	RetentionNotice *int               `json:"retention_notice,omitempty"`
-	Slug            *string            `json:"slug,omitempty"`
-	Tags            *[]string          `json:"tags,omitempty"`
-	TrimmedSeconds  *float32           `json:"trimmed_seconds,omitempty"`
-	Type            *VoiceResponseType `json:"type,omitempty"`
-	UserId          *string            `json:"user_id"`
+	Kind            *VoiceKind `json:"kind,omitempty"`
+	Languages       *[]string  `json:"languages,omitempty"`
+	Name            string     `json:"name"`
+	RetentionNotice *int       `json:"retention_notice,omitempty"`
+	Slug            *string    `json:"slug,omitempty"`
+	Tags            *[]string  `json:"tags,omitempty"`
+
+	// TrimmedSeconds Seconds cut from the end of the uploaded sample to fit the maximum reference duration. Only set in the create response. Null when nothing was cut, or when the upload does not state its duration.
+	TrimmedSeconds *float32           `json:"trimmed_seconds,omitempty"`
+	Type           *VoiceResponseType `json:"type,omitempty"`
+	UserId         *string            `json:"user_id"`
 }
 
 // VoiceResponseType defines model for VoiceResponse.Type.
@@ -28150,7 +28925,6 @@ type VoiceResponseType string
 
 // VoiceUpdateRequest Request model for partially updating voice metadata.
 type VoiceUpdateRequest struct {
-	Age             *int         `json:"age,omitempty"`
 	Description     *string      `json:"description,omitempty"`
 	Gender          *VoiceGender `json:"gender,omitempty"`
 	Languages       *[]string    `json:"languages,omitempty"`
@@ -28179,10 +28953,13 @@ type WebSearchToolType string
 
 // Webhook defines model for Webhook.
 type Webhook struct {
-	CreatedAt      time.Time          `json:"created_at"`
-	CreatorId      openapi_types.UUID `json:"creator_id"`
-	Description    *string            `json:"description,omitempty"`
-	EventIdPattern *string            `json:"event_id_pattern,omitempty"`
+	CreatedAt time.Time          `json:"created_at"`
+	CreatorId openapi_types.UUID `json:"creator_id"`
+
+	// CreatorType Whether `creator_id` is a user or a service account.
+	CreatorType    *CreatorType `json:"creator_type,omitempty"`
+	Description    *string      `json:"description,omitempty"`
+	EventIdPattern *string      `json:"event_id_pattern,omitempty"`
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	EventTypePath           *string                        `json:"event_type_path,omitempty"`
 	EventTypePattern        *string                        `json:"event_type_pattern,omitempty"`
@@ -29827,7 +30604,7 @@ type UsersApiAdminAuditLogsGetAuditLogsParamsSort string
 
 // AdminListSeatBudgetsParams defines parameters for AdminListSeatBudgets.
 type AdminListSeatBudgetsParams struct {
-	// UserId Only the seats these users hold (up to 100).
+	// UserId Only these members (up to 100).
 	UserId *[]string `form:"user_id,omitempty" json:"user_id,omitempty"`
 
 	// Page The page to return.
@@ -29911,7 +30688,7 @@ type UsersApiAdminUserGroupsGetUserGroupsParams struct {
 	// Page Page number to return.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Maximum number of results per page.
+	// PageSize Maximum number of results per page, from 1 to 100.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 
 	// Search Search term used to filter user groups by name.
@@ -29932,7 +30709,7 @@ type UsersApiAdminUserGroupsGetUserGroupMembersParams struct {
 	// Page Page number to return.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Maximum number of results per page.
+	// PageSize Maximum number of results per page, from 1 to 100.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
@@ -29947,14 +30724,14 @@ type UsersAdminUserGroupsGetGroupWorkspaceAssignmentsParams struct {
 
 // UsersApiAdminUsersGetUsersParams defines parameters for UsersApiAdminUsersGetUsers.
 type UsersApiAdminUsersGetUsersParams struct {
-	// Page Deprecated: use `cursor` instead. Page number to return. Page windows shift when members change between requests, so a full list read with `page` can miss or repeat rows.
+	// Page Deprecated: use `cursor` instead. Page number to return.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Maximum number of results per page.
+	// PageSize Maximum number of results per page, from 1 to 100.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 
-	// Cursor Continuation token from the `next_cursor` of a previous response. When set, the deprecated `page` is ignored and the response has no `total`. Prefer it over `page` to read a full, consistent list.
+	// Cursor Continuation token from the `next_cursor` of a previous response. When set, the deprecated `page` is ignored and the response has no `total`.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// Email Email address to filter users and invitations.
@@ -29972,7 +30749,7 @@ type UsersApiAdminUsersGetUserWorkspacesParams struct {
 	// Page Page number to return.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Maximum number of results per page.
+	// PageSize Maximum number of results per page, from 1 to 100.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
@@ -29981,7 +30758,7 @@ type UsersApiAdminWorkspacesGetWorkspacesParams struct {
 	// Page Page number to return.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Maximum number of results per page.
+	// PageSize Maximum number of results per page, from 1 to 100.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 
 	// IsArchived Whether to include archived Workspaces.
@@ -29996,7 +30773,7 @@ type UsersApiAdminWorkspacesListWorkspaceUsersParams struct {
 	// Page Page number to return.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Maximum number of results per page.
+	// PageSize Maximum number of results per page, from 1 to 100.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 
 	// IncludeInactive Whether to include deactivated and blocked members.
@@ -30527,6 +31304,13 @@ type GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetParams struct 
 	Page     *int `form:"page,omitempty" json:"page,omitempty"`
 }
 
+// ListDestinationsV1ObservabilityDestinationsGetParams defines parameters for ListDestinationsV1ObservabilityDestinationsGet.
+type ListDestinationsV1ObservabilityDestinationsGetParams struct {
+	PageSize *int    `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Page     *int    `form:"page,omitempty" json:"page,omitempty"`
+	Q        *string `form:"q,omitempty" json:"q,omitempty"`
+}
+
 // SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostJSONBody defines parameters for SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPost.
 type SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostJSONBody = EvaluationRunFilterInput
 
@@ -30879,10 +31663,10 @@ type ListDeploymentsV1WorkflowsDeploymentsGetParams struct {
 	// Search Filter deployments by name or ID prefix
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
-	// OrderBy Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping.
+	// OrderBy Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping.
 	OrderBy *ListDeploymentsV1WorkflowsDeploymentsGetParamsOrderBy `form:"order_by,omitempty" json:"order_by,omitempty"`
 
-	// Order Sort direction. Applied to order_by when set, or within each activity group when omitted.
+	// Order Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`.
 	Order *ListDeploymentsV1WorkflowsDeploymentsGetParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Limit Maximum number of deployments to return
@@ -31706,6 +32490,12 @@ type CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostJSONRequestBo
 
 // CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostJSONRequestBody defines body for CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPost for application/json ContentType.
 type CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostJSONRequestBody = CreateDatasetRecordsRequest
+
+// CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody defines body for CreateDestinationV1ObservabilityDestinationsPost for application/json ContentType.
+type CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody = CreateDestinationRequest
+
+// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody defines body for UpdateDestinationV1ObservabilityDestinationsDestinationIdPut for application/json ContentType.
+type UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody = UpdateDestinationRequest
 
 // SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostJSONRequestBody defines body for SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPost for application/json ContentType.
 type SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostJSONRequestBody = SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostJSONBody
@@ -57034,6 +57824,107 @@ func (t *ModelList_Data_Item) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsTextChunk returns the union data inside the ModerationContentChunk as a TextChunk
+func (t ModerationContentChunk) AsTextChunk() (TextChunk, error) {
+	var body TextChunk
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextChunk overwrites any union data inside the ModerationContentChunk as the provided TextChunk
+func (t *ModerationContentChunk) FromTextChunk(v TextChunk) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextChunk performs a merge with any union data inside the ModerationContentChunk, using the provided TextChunk
+func (t *ModerationContentChunk) MergeTextChunk(v TextChunk) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsImageURLChunk returns the union data inside the ModerationContentChunk as a ImageURLChunk
+func (t ModerationContentChunk) AsImageURLChunk() (ImageURLChunk, error) {
+	var body ImageURLChunk
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromImageURLChunk overwrites any union data inside the ModerationContentChunk as the provided ImageURLChunk
+func (t *ModerationContentChunk) FromImageURLChunk(v ImageURLChunk) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"image_url"}`))
+	t.union = b
+	return err
+}
+
+// MergeImageURLChunk performs a merge with any union data inside the ModerationContentChunk, using the provided ImageURLChunk
+func (t *ModerationContentChunk) MergeImageURLChunk(v ImageURLChunk) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"image_url"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ModerationContentChunk) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ModerationContentChunk) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "image_url":
+		return t.AsImageURLChunk()
+	case "text":
+		return t.AsTextChunk()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ModerationContentChunk) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ModerationContentChunk) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsModerationRequestInput0 returns the union data inside the ModerationRequest_Input as a ModerationRequestInput0
 func (t ModerationRequest_Input) AsModerationRequestInput0() (ModerationRequestInput0, error) {
 	var body ModerationRequestInput0
@@ -57076,6 +57967,58 @@ func (t *ModerationRequest_Input) FromModerationRequestInput1(v ModerationReques
 
 // MergeModerationRequestInput1 performs a merge with any union data inside the ModerationRequest_Input, using the provided ModerationRequestInput1
 func (t *ModerationRequest_Input) MergeModerationRequestInput1(v ModerationRequestInput1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsModerationContentChunks returns the union data inside the ModerationRequest_Input as a ModerationContentChunks
+func (t ModerationRequest_Input) AsModerationContentChunks() (ModerationContentChunks, error) {
+	var body ModerationContentChunks
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromModerationContentChunks overwrites any union data inside the ModerationRequest_Input as the provided ModerationContentChunks
+func (t *ModerationRequest_Input) FromModerationContentChunks(v ModerationContentChunks) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeModerationContentChunks performs a merge with any union data inside the ModerationRequest_Input, using the provided ModerationContentChunks
+func (t *ModerationRequest_Input) MergeModerationContentChunks(v ModerationContentChunks) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsModerationRequestInput3 returns the union data inside the ModerationRequest_Input as a ModerationRequestInput3
+func (t ModerationRequest_Input) AsModerationRequestInput3() (ModerationRequestInput3, error) {
+	var body ModerationRequestInput3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromModerationRequestInput3 overwrites any union data inside the ModerationRequest_Input as the provided ModerationRequestInput3
+func (t *ModerationRequest_Input) FromModerationRequestInput3(v ModerationRequestInput3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeModerationRequestInput3 performs a merge with any union data inside the ModerationRequest_Input, using the provided ModerationRequestInput3
+func (t *ModerationRequest_Input) MergeModerationRequestInput3(v ModerationRequestInput3) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -66038,6 +66981,68 @@ func (t *ValidationError_Loc_Item) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsValidationErrorDetailLoc0 returns the union data inside the ValidationErrorDetail_Loc_Item as a ValidationErrorDetailLoc0
+func (t ValidationErrorDetail_Loc_Item) AsValidationErrorDetailLoc0() (ValidationErrorDetailLoc0, error) {
+	var body ValidationErrorDetailLoc0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorDetailLoc0 overwrites any union data inside the ValidationErrorDetail_Loc_Item as the provided ValidationErrorDetailLoc0
+func (t *ValidationErrorDetail_Loc_Item) FromValidationErrorDetailLoc0(v ValidationErrorDetailLoc0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorDetailLoc0 performs a merge with any union data inside the ValidationErrorDetail_Loc_Item, using the provided ValidationErrorDetailLoc0
+func (t *ValidationErrorDetail_Loc_Item) MergeValidationErrorDetailLoc0(v ValidationErrorDetailLoc0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsValidationErrorDetailLoc1 returns the union data inside the ValidationErrorDetail_Loc_Item as a ValidationErrorDetailLoc1
+func (t ValidationErrorDetail_Loc_Item) AsValidationErrorDetailLoc1() (ValidationErrorDetailLoc1, error) {
+	var body ValidationErrorDetailLoc1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorDetailLoc1 overwrites any union data inside the ValidationErrorDetail_Loc_Item as the provided ValidationErrorDetailLoc1
+func (t *ValidationErrorDetail_Loc_Item) FromValidationErrorDetailLoc1(v ValidationErrorDetailLoc1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorDetailLoc1 performs a merge with any union data inside the ValidationErrorDetail_Loc_Item, using the provided ValidationErrorDetailLoc1
+func (t *ValidationErrorDetail_Loc_Item) MergeValidationErrorDetailLoc1(v ValidationErrorDetailLoc1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ValidationErrorDetail_Loc_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ValidationErrorDetail_Loc_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsValueOutOfRangeResponseMax0 returns the union data inside the ValueOutOfRangeResponse_Max as a ValueOutOfRangeResponseMax0
 func (t ValueOutOfRangeResponse_Max) AsValueOutOfRangeResponseMax0() (ValueOutOfRangeResponseMax0, error) {
 	var body ValueOutOfRangeResponseMax0
@@ -68219,12 +69224,12 @@ type ClientInterface interface {
 
 	// AdminListSeatBudgets List Seat Budgets
 	//
-	// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
-	// cap and when it resets, largest use first.
+	// List the organization's members who hold a seat, with each one's month on the API and Vibe budgets: what they
+	// used, its cap and when it resets, largest use first.
 	//
-	// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
-	// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
-	// enforces each seat's month, the list is empty and the amounts are null.
+	// On a plan with seats (Team). Every member who holds a seat is listed, $0 used included; `unassigned_seats` counts
+	// the seats no one holds. What users who no longer hold a seat used is in `removed_seats_used`. Before the plan
+	// enforces each member's month, the list is empty and the amounts are null.
 	//
 	// Corresponds with GET /v1/admin/budget/seats (the `AdminListSeatBudgets` operationId).
 	AdminListSeatBudgets(ctx context.Context, params *AdminListSeatBudgetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -68751,34 +69756,17 @@ type ClientInterface interface {
 	//
 	// List Organization members and pending invitations.
 	//
-	// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-	// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-	// `include_inactive` on every request.
+	// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+	// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
 	//
-	// **Guarantees with a cursor.**
-	// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-	//   unique and never change, so the order is the same on every request.
-	// - Each membership and each pending invitation is returned at most once, even if members are
-	//   added, removed or deactivated while you page.
-	// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-	//   is not returned.
-	// - A member removed and added back during the walk gets a new membership, so it can appear again
-	//   under the same `uuid`. Key your export on `uuid` and ignore repeats.
-	// - A member or invitation created during the collection is returned if you reach the end of the
-	//   list after it was created.
-	// - `total` is not computed (`null`), so it cannot change between pages.
-	// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-	//   exhausted, later pages return it empty while the other continues.
-	// - A page can contain fewer than `page_size` members without being the last one: only a `null`
-	//   `next_cursor` marks the end.
+	// - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+	//   exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+	//   the end.
+	// - Each membership and each invitation is returned at most once. A member removed and added back
+	//   during the walk can appear again under the same `uuid`.
+	// - `total` is `null` when paginating with a cursor.
 	//
-	// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-	// returns `total`, but it will be removed in a future version. Page windows shift when the
-	// organization changes between requests, so use the cursor to read a complete list. The
-	// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-	// the cursor at any point.
-	//
-	// An invalid `cursor` returns a 400.
+	// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
 	//
 	// Corresponds with GET /v1/admin/users (the `UsersApiAdminUsersGetUsers` operationId).
 	UsersApiAdminUsersGetUsers(ctx context.Context, params *UsersApiAdminUsersGetUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69286,7 +70274,9 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/audio/speech (the `SpeechV1AudioSpeechPost` operationId).
 	SpeechV1AudioSpeechPost(ctx context.Context, body SpeechV1AudioSpeechPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AudioApiV1TranscriptionsPostWithBody Create Transcription
+	// AudioApiV1TranscriptionsPostWithBody Create transcription
+	//
+	// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -69294,6 +70284,8 @@ type ClientInterface interface {
 	AudioApiV1TranscriptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AudioApiV1TranscriptionsPostStreamWithBody Create Streaming Transcription (SSE)
+	//
+	// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -69341,7 +70333,7 @@ type ClientInterface interface {
 
 	// UpdateVoiceV1AudioVoicesVoiceIdPatchWithBody Update voice metadata
 	//
-	// Update voice metadata (name, gender, languages, age, tags, retention notice).
+	// Update voice metadata (name, gender, languages, tags, description, retention notice).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -69350,7 +70342,7 @@ type ClientInterface interface {
 
 	// UpdateVoiceV1AudioVoicesVoiceIdPatch Update voice metadata
 	//
-	// Update voice metadata (name, gender, languages, age, tags, retention notice).
+	// Update voice metadata (name, gender, languages, tags, description, retention notice).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -69418,8 +70410,8 @@ type ClientInterface interface {
 	// Return the API and Vibe budgets for the current billing period.
 	//
 	// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
-	// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
-	// seats. A user with no seat, or none to show yet, gets a 403.
+	// with seats, once each member's month applies: each budget is their own month while they hold a seat, as on a plan
+	// without seats. A user with no seat, or none to show yet, gets a 403.
 	//
 	// Corresponds with GET /v1/billing/budget (the `BillingApiPublicGetBudget` operationId).
 	BillingApiPublicGetBudget(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69499,7 +70491,7 @@ type ClientInterface interface {
 
 	// CreateClientSessionV1ClientSessionsPostWithBody Create Client Session
 	//
-	// Create a client session. Requires the `create_client_session` permission.
+	// Create a client session. Requires the `client_sessions.create` permission.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -69508,7 +70500,7 @@ type ClientInterface interface {
 
 	// CreateClientSessionV1ClientSessionsPost Create Client Session
 	//
-	// Create a client session. Requires the `create_client_session` permission.
+	// Create a client session. Requires the `client_sessions.create` permission.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -70712,6 +71704,55 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/observability/datasets/{dataset_id}/tasks/{task_id} (the `GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGet` operationId).
 	GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGet(ctx context.Context, datasetId string, taskId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDestinationsV1ObservabilityDestinationsGet List destinations
+	//
+	// List destinations, newest first. A user holding the organization-level destinations permission, signed in without an API key, gets the destinations of every workspace of the organization (scope 'organization'); everyone else gets those of the session's workspace (scope 'workspace'). Each destination carries its workspace_id. `q` searches destination names in both scopes.
+	//
+	// Corresponds with GET /v1/observability/destinations (the `ListDestinationsV1ObservabilityDestinationsGet` operationId).
+	ListDestinationsV1ObservabilityDestinationsGet(ctx context.Context, params *ListDestinationsV1ObservabilityDestinationsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDestinationV1ObservabilityDestinationsPostWithBody Create a destination
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+	CreateDestinationV1ObservabilityDestinationsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDestinationV1ObservabilityDestinationsPost Create a destination
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+	CreateDestinationV1ObservabilityDestinationsPost(ctx context.Context, body CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete Delete a destination
+	//
+	// Corresponds with DELETE /v1/observability/destinations/{destination_id} (the `DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete` operationId).
+	DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDestinationV1ObservabilityDestinationsDestinationIdGet Get a destination
+	//
+	// Corresponds with GET /v1/observability/destinations/{destination_id} (the `GetDestinationV1ObservabilityDestinationsDestinationIdGet` operationId).
+	GetDestinationV1ObservabilityDestinationsDestinationIdGet(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBody Update a destination
+	//
+	// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+	UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBody(ctx context.Context, destinationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDestinationV1ObservabilityDestinationsDestinationIdPut Update a destination
+	//
+	// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+	UpdateDestinationV1ObservabilityDestinationsDestinationIdPut(ctx context.Context, destinationId openapi_types.UUID, body UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostWithBody Search evaluation runs across all evaluations
 	//
 	// Takes any type of body and a specified content type.
@@ -71281,8 +72322,8 @@ type ClientInterface interface {
 	//
 	// Retrieve a service account.
 	//
-	// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
-	// Only the former returns the account's `role_ids`.
+	// To see `role_ids`, you need `service_accounts.get_any` on the account's workspace or its parent organization.
+	// Callers with limited read access receive `role_ids: null`.
 	//
 	// Corresponds with GET /v1/service-accounts/{service_account_id} (the `GetServiceAccountV1ServiceAccountsServiceAccountIdGet` operationId).
 	GetServiceAccountV1ServiceAccountsServiceAccountIdGet(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -71404,8 +72445,8 @@ type ClientInterface interface {
 	//
 	// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 	//
-	// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
-	// including one deactivated after repeated failures.
+	// Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
+	// A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 	//
 	// Corresponds with POST /v1/triggers/{trigger_id}/deactivate (the `DeactivateTriggerV1TriggersTriggerIdDeactivatePost` operationId).
 	DeactivateTriggerV1TriggersTriggerIdDeactivatePost(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -72399,12 +73440,12 @@ func (c *Client) UsersApiAdminAuditLogsGetAuditLogs(ctx context.Context, params 
 
 // AdminListSeatBudgets List Seat Budgets
 //
-// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
-// cap and when it resets, largest use first.
+// List the organization's members who hold a seat, with each one's month on the API and Vibe budgets: what they
+// used, its cap and when it resets, largest use first.
 //
-// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
-// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
-// enforces each seat's month, the list is empty and the amounts are null.
+// On a plan with seats (Team). Every member who holds a seat is listed, $0 used included; `unassigned_seats` counts
+// the seats no one holds. What users who no longer hold a seat used is in `removed_seats_used`. Before the plan
+// enforces each member's month, the list is empty and the amounts are null.
 //
 // Corresponds with GET /v1/admin/budget/seats (the `AdminListSeatBudgets` operationId).
 func (c *Client) AdminListSeatBudgets(ctx context.Context, params *AdminListSeatBudgetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73456,34 +74497,17 @@ func (c *Client) UsersAdminUserGroupsUpdateGroupWorkspaceAssignment(ctx context.
 //
 // List Organization members and pending invitations.
 //
-// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-// `include_inactive` on every request.
+// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
 //
-// **Guarantees with a cursor.**
-//   - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-//     unique and never change, so the order is the same on every request.
-//   - Each membership and each pending invitation is returned at most once, even if members are
-//     added, removed or deactivated while you page.
-//   - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-//     is not returned.
-//   - A member removed and added back during the walk gets a new membership, so it can appear again
-//     under the same `uuid`. Key your export on `uuid` and ignore repeats.
-//   - A member or invitation created during the collection is returned if you reach the end of the
-//     list after it was created.
-//   - `total` is not computed (`null`), so it cannot change between pages.
-//   - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-//     exhausted, later pages return it empty while the other continues.
-//   - A page can contain fewer than `page_size` members without being the last one: only a `null`
-//     `next_cursor` marks the end.
+//   - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+//     exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+//     the end.
+//   - Each membership and each invitation is returned at most once. A member removed and added back
+//     during the walk can appear again under the same `uuid`.
+//   - `total` is `null` when paginating with a cursor.
 //
-// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-// returns `total`, but it will be removed in a future version. Page windows shift when the
-// organization changes between requests, so use the cursor to read a complete list. The
-// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-// the cursor at any point.
-//
-// An invalid `cursor` returns a 400.
+// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
 //
 // Corresponds with GET /v1/admin/users (the `UsersApiAdminUsersGetUsers` operationId).
 func (c *Client) UsersApiAdminUsersGetUsers(ctx context.Context, params *UsersApiAdminUsersGetUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -74619,7 +75643,9 @@ func (c *Client) SpeechV1AudioSpeechPost(ctx context.Context, body SpeechV1Audio
 	return c.Client.Do(req)
 }
 
-// AudioApiV1TranscriptionsPostWithBody Create Transcription
+// AudioApiV1TranscriptionsPostWithBody Create transcription
+//
+// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 //
 // Takes any type of body and a specified content type.
 //
@@ -74637,6 +75663,8 @@ func (c *Client) AudioApiV1TranscriptionsPostWithBody(ctx context.Context, conte
 }
 
 // AudioApiV1TranscriptionsPostStreamWithBody Create Streaming Transcription (SSE)
+//
+// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 //
 // Takes any type of body and a specified content type.
 //
@@ -74743,7 +75771,7 @@ func (c *Client) GetVoiceV1AudioVoicesVoiceIdGet(ctx context.Context, voiceId st
 
 // UpdateVoiceV1AudioVoicesVoiceIdPatchWithBody Update voice metadata
 //
-// Update voice metadata (name, gender, languages, age, tags, retention notice).
+// Update voice metadata (name, gender, languages, tags, description, retention notice).
 //
 // Takes any type of body and a specified content type.
 //
@@ -74762,7 +75790,7 @@ func (c *Client) UpdateVoiceV1AudioVoicesVoiceIdPatchWithBody(ctx context.Contex
 
 // UpdateVoiceV1AudioVoicesVoiceIdPatch Update voice metadata
 //
-// Update voice metadata (name, gender, languages, age, tags, retention notice).
+// Update voice metadata (name, gender, languages, tags, description, retention notice).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -74911,8 +75939,8 @@ func (c *Client) JobsApiRoutesBatchCancelBatchJob(ctx context.Context, jobId ope
 // Return the API and Vibe budgets for the current billing period.
 //
 // With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
-// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
-// seats. A user with no seat, or none to show yet, gets a 403.
+// with seats, once each member's month applies: each budget is their own month while they hold a seat, as on a plan
+// without seats. A user with no seat, or none to show yet, gets a 403.
 //
 // Corresponds with GET /v1/billing/budget (the `BillingApiPublicGetBudget` operationId).
 func (c *Client) BillingApiPublicGetBudget(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75102,7 +76130,7 @@ func (c *Client) ClassificationsV1ClassificationsPost(ctx context.Context, body 
 
 // CreateClientSessionV1ClientSessionsPostWithBody Create Client Session
 //
-// Create a client session. Requires the `create_client_session` permission.
+// Create a client session. Requires the `client_sessions.create` permission.
 //
 // Takes any type of body and a specified content type.
 //
@@ -75121,7 +76149,7 @@ func (c *Client) CreateClientSessionV1ClientSessionsPostWithBody(ctx context.Con
 
 // CreateClientSessionV1ClientSessionsPost Create Client Session
 //
-// Create a client session. Requires the `create_client_session` permission.
+// Create a client session. Requires the `client_sessions.create` permission.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -77799,6 +78827,125 @@ func (c *Client) GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskId
 	return c.Client.Do(req)
 }
 
+// ListDestinationsV1ObservabilityDestinationsGet List destinations
+//
+// List destinations, newest first. A user holding the organization-level destinations permission, signed in without an API key, gets the destinations of every workspace of the organization (scope 'organization'); everyone else gets those of the session's workspace (scope 'workspace'). Each destination carries its workspace_id. `q` searches destination names in both scopes.
+//
+// Corresponds with GET /v1/observability/destinations (the `ListDestinationsV1ObservabilityDestinationsGet` operationId).
+func (c *Client) ListDestinationsV1ObservabilityDestinationsGet(ctx context.Context, params *ListDestinationsV1ObservabilityDestinationsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDestinationsV1ObservabilityDestinationsGetRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDestinationV1ObservabilityDestinationsPostWithBody Create a destination
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+func (c *Client) CreateDestinationV1ObservabilityDestinationsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDestinationV1ObservabilityDestinationsPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDestinationV1ObservabilityDestinationsPost Create a destination
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+func (c *Client) CreateDestinationV1ObservabilityDestinationsPost(ctx context.Context, body CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDestinationV1ObservabilityDestinationsPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete Delete a destination
+//
+// Corresponds with DELETE /v1/observability/destinations/{destination_id} (the `DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete` operationId).
+func (c *Client) DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteRequest(c.Server, destinationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDestinationV1ObservabilityDestinationsDestinationIdGet Get a destination
+//
+// Corresponds with GET /v1/observability/destinations/{destination_id} (the `GetDestinationV1ObservabilityDestinationsDestinationIdGet` operationId).
+func (c *Client) GetDestinationV1ObservabilityDestinationsDestinationIdGet(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDestinationV1ObservabilityDestinationsDestinationIdGetRequest(c.Server, destinationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBody Update a destination
+//
+// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+func (c *Client) UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBody(ctx context.Context, destinationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequestWithBody(c.Server, destinationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDestinationV1ObservabilityDestinationsDestinationIdPut Update a destination
+//
+// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+func (c *Client) UpdateDestinationV1ObservabilityDestinationsDestinationIdPut(ctx context.Context, destinationId openapi_types.UUID, body UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequest(c.Server, destinationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostWithBody Search evaluation runs across all evaluations
 //
 // Takes any type of body and a specified content type.
@@ -79178,8 +80325,8 @@ func (c *Client) DeleteServiceAccountV1ServiceAccountsServiceAccountIdDelete(ctx
 //
 // Retrieve a service account.
 //
-// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
-// Only the former returns the account's `role_ids`.
+// To see `role_ids`, you need `service_accounts.get_any` on the account's workspace or its parent organization.
+// Callers with limited read access receive `role_ids: null`.
 //
 // Corresponds with GET /v1/service-accounts/{service_account_id} (the `GetServiceAccountV1ServiceAccountsServiceAccountIdGet` operationId).
 func (c *Client) GetServiceAccountV1ServiceAccountsServiceAccountIdGet(ctx context.Context, serviceAccountId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -79441,8 +80588,8 @@ func (c *Client) ActivateTriggerV1TriggersTriggerIdActivatePost(ctx context.Cont
 //
 // Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 //
-// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
-// including one deactivated after repeated failures.
+// Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
+// A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 //
 // Corresponds with POST /v1/triggers/{trigger_id}/deactivate (the `DeactivateTriggerV1TriggersTriggerIdDeactivatePost` operationId).
 func (c *Client) DeactivateTriggerV1TriggersTriggerIdDeactivatePost(ctx context.Context, triggerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -92497,6 +93644,239 @@ func NewGetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetReques
 	return req, nil
 }
 
+// NewListDestinationsV1ObservabilityDestinationsGetRequest constructs an http.Request for the ListDestinationsV1ObservabilityDestinationsGet method
+func NewListDestinationsV1ObservabilityDestinationsGetRequest(server string, params *ListDestinationsV1ObservabilityDestinationsGetParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/destinations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDestinationV1ObservabilityDestinationsPostRequest calls the generic CreateDestinationV1ObservabilityDestinationsPost builder with application/json body
+func NewCreateDestinationV1ObservabilityDestinationsPostRequest(server string, body CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDestinationV1ObservabilityDestinationsPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateDestinationV1ObservabilityDestinationsPostRequestWithBody constructs an http.Request for the CreateDestinationV1ObservabilityDestinationsPost method, with any body, and a specified content type
+func NewCreateDestinationV1ObservabilityDestinationsPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/destinations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteRequest constructs an http.Request for the DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete method
+func NewDeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteRequest(server string, destinationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "destination_id", destinationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/destinations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDestinationV1ObservabilityDestinationsDestinationIdGetRequest constructs an http.Request for the GetDestinationV1ObservabilityDestinationsDestinationIdGet method
+func NewGetDestinationV1ObservabilityDestinationsDestinationIdGetRequest(server string, destinationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "destination_id", destinationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/destinations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequest calls the generic UpdateDestinationV1ObservabilityDestinationsDestinationIdPut builder with application/json body
+func NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequest(server string, destinationId openapi_types.UUID, body UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequestWithBody(server, destinationId, "application/json", bodyReader)
+}
+
+// NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequestWithBody constructs an http.Request for the UpdateDestinationV1ObservabilityDestinationsDestinationIdPut method, with any body, and a specified content type
+func NewUpdateDestinationV1ObservabilityDestinationsDestinationIdPutRequestWithBody(server string, destinationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "destination_id", destinationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/observability/destinations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewSearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest calls the generic SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPost builder with application/json body
 func NewSearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest(server string, params *SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostParams, body SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -102263,12 +103643,12 @@ type ClientWithResponsesInterface interface {
 
 	// AdminListSeatBudgetsWithResponse List Seat Budgets
 	//
-	// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
-	// cap and when it resets, largest use first.
+	// List the organization's members who hold a seat, with each one's month on the API and Vibe budgets: what they
+	// used, its cap and when it resets, largest use first.
 	//
-	// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
-	// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
-	// enforces each seat's month, the list is empty and the amounts are null.
+	// On a plan with seats (Team). Every member who holds a seat is listed, $0 used included; `unassigned_seats` counts
+	// the seats no one holds. What users who no longer hold a seat used is in `removed_seats_used`. Before the plan
+	// enforces each member's month, the list is empty and the amounts are null.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -102841,34 +104221,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// List Organization members and pending invitations.
 	//
-	// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-	// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-	// `include_inactive` on every request.
+	// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+	// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
 	//
-	// **Guarantees with a cursor.**
-	// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-	//   unique and never change, so the order is the same on every request.
-	// - Each membership and each pending invitation is returned at most once, even if members are
-	//   added, removed or deactivated while you page.
-	// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-	//   is not returned.
-	// - A member removed and added back during the walk gets a new membership, so it can appear again
-	//   under the same `uuid`. Key your export on `uuid` and ignore repeats.
-	// - A member or invitation created during the collection is returned if you reach the end of the
-	//   list after it was created.
-	// - `total` is not computed (`null`), so it cannot change between pages.
-	// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-	//   exhausted, later pages return it empty while the other continues.
-	// - A page can contain fewer than `page_size` members without being the last one: only a `null`
-	//   `next_cursor` marks the end.
+	// - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+	//   exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+	//   the end.
+	// - Each membership and each invitation is returned at most once. A member removed and added back
+	//   during the walk can appear again under the same `uuid`.
+	// - `total` is `null` when paginating with a cursor.
 	//
-	// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-	// returns `total`, but it will be removed in a future version. Page windows shift when the
-	// organization changes between requests, so use the cursor to read a complete list. The
-	// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-	// the cursor at any point.
-	//
-	// An invalid `cursor` returns a 400.
+	// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -103434,7 +104797,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/audio/speech (the `SpeechV1AudioSpeechPost` operationId).
 	SpeechV1AudioSpeechPostWithResponse(ctx context.Context, body SpeechV1AudioSpeechPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SpeechV1AudioSpeechPostResponse, error)
 
-	// AudioApiV1TranscriptionsPostWithBodyWithResponse Create Transcription
+	// AudioApiV1TranscriptionsPostWithBodyWithResponse Create transcription
+	//
+	// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103442,6 +104807,8 @@ type ClientWithResponsesInterface interface {
 	AudioApiV1TranscriptionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AudioApiV1TranscriptionsPostResponse, error)
 
 	// AudioApiV1TranscriptionsPostStreamWithBodyWithResponse Create Streaming Transcription (SSE)
+	//
+	// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103495,7 +104862,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateVoiceV1AudioVoicesVoiceIdPatchWithBodyWithResponse Update voice metadata
 	//
-	// Update voice metadata (name, gender, languages, age, tags, retention notice).
+	// Update voice metadata (name, gender, languages, tags, description, retention notice).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103504,7 +104871,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateVoiceV1AudioVoicesVoiceIdPatchWithResponse Update voice metadata
 	//
-	// Update voice metadata (name, gender, languages, age, tags, retention notice).
+	// Update voice metadata (name, gender, languages, tags, description, retention notice).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103582,8 +104949,8 @@ type ClientWithResponsesInterface interface {
 	// Return the API and Vibe budgets for the current billing period.
 	//
 	// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
-	// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
-	// seats. A user with no seat, or none to show yet, gets a 403.
+	// with seats, once each member's month applies: each budget is their own month while they hold a seat, as on a plan
+	// without seats. A user with no seat, or none to show yet, gets a 403.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -103669,7 +105036,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClientSessionV1ClientSessionsPostWithBodyWithResponse Create Client Session
 	//
-	// Create a client session. Requires the `create_client_session` permission.
+	// Create a client session. Requires the `client_sessions.create` permission.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103678,7 +105045,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClientSessionV1ClientSessionsPostWithResponse Create Client Session
 	//
-	// Create a client session. Requires the `create_client_session` permission.
+	// Create a client session. Requires the `client_sessions.create` permission.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -105000,6 +106367,61 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/observability/datasets/{dataset_id}/tasks/{task_id} (the `GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGet` operationId).
 	GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetWithResponse(ctx context.Context, datasetId string, taskId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetResponse, error)
 
+	// ListDestinationsV1ObservabilityDestinationsGetWithResponse List destinations
+	//
+	// List destinations, newest first. A user holding the organization-level destinations permission, signed in without an API key, gets the destinations of every workspace of the organization (scope 'organization'); everyone else gets those of the session's workspace (scope 'workspace'). Each destination carries its workspace_id. `q` searches destination names in both scopes.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/observability/destinations (the `ListDestinationsV1ObservabilityDestinationsGet` operationId).
+	ListDestinationsV1ObservabilityDestinationsGetWithResponse(ctx context.Context, params *ListDestinationsV1ObservabilityDestinationsGetParams, reqEditors ...RequestEditorFn) (*ListDestinationsV1ObservabilityDestinationsGetResponse, error)
+
+	// CreateDestinationV1ObservabilityDestinationsPostWithBodyWithResponse Create a destination
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+	CreateDestinationV1ObservabilityDestinationsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDestinationV1ObservabilityDestinationsPostResponse, error)
+
+	// CreateDestinationV1ObservabilityDestinationsPostWithResponse Create a destination
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+	CreateDestinationV1ObservabilityDestinationsPostWithResponse(ctx context.Context, body CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDestinationV1ObservabilityDestinationsPostResponse, error)
+
+	// DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteWithResponse Delete a destination
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/observability/destinations/{destination_id} (the `DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete` operationId).
+	DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteWithResponse(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse, error)
+
+	// GetDestinationV1ObservabilityDestinationsDestinationIdGetWithResponse Get a destination
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/observability/destinations/{destination_id} (the `GetDestinationV1ObservabilityDestinationsDestinationIdGet` operationId).
+	GetDestinationV1ObservabilityDestinationsDestinationIdGetWithResponse(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse, error)
+
+	// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBodyWithResponse Update a destination
+	//
+	// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+	UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBodyWithResponse(ctx context.Context, destinationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse, error)
+
+	// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithResponse Update a destination
+	//
+	// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+	UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithResponse(ctx context.Context, destinationId openapi_types.UUID, body UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse, error)
+
 	// SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostWithBodyWithResponse Search evaluation runs across all evaluations
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -105639,8 +107061,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Retrieve a service account.
 	//
-	// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
-	// Only the former returns the account's `role_ids`.
+	// To see `role_ids`, you need `service_accounts.get_any` on the account's workspace or its parent organization.
+	// Callers with limited read access receive `role_ids: null`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -105778,8 +107200,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 	//
-	// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
-	// including one deactivated after repeated failures.
+	// Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
+	// A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -110510,7 +111932,7 @@ type AgentsCompletionV1AgentsCompletionsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ChatCompletionResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -110519,7 +111941,7 @@ func (r AgentsCompletionV1AgentsCompletionsPostResponse) GetJSON200() *ChatCompl
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r AgentsCompletionV1AgentsCompletionsPostResponse) GetJSON422() *HTTPValidationError {
+func (r AgentsCompletionV1AgentsCompletionsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -112317,7 +113739,7 @@ type ChatClassificationsV1ChatClassificationsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ClassificationResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -112326,7 +113748,7 @@ func (r ChatClassificationsV1ChatClassificationsPostResponse) GetJSON200() *Clas
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ChatClassificationsV1ChatClassificationsPostResponse) GetJSON422() *HTTPValidationError {
+func (r ChatClassificationsV1ChatClassificationsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -112365,7 +113787,7 @@ type ChatCompletionV1ChatCompletionsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ChatCompletionResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -112374,7 +113796,7 @@ func (r ChatCompletionV1ChatCompletionsPostResponse) GetJSON200() *ChatCompletio
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ChatCompletionV1ChatCompletionsPostResponse) GetJSON422() *HTTPValidationError {
+func (r ChatCompletionV1ChatCompletionsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -112413,7 +113835,7 @@ type ChatModerationsV1ChatModerationsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModerationResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -112422,7 +113844,7 @@ func (r ChatModerationsV1ChatModerationsPostResponse) GetJSON200() *ModerationRe
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ChatModerationsV1ChatModerationsPostResponse) GetJSON422() *HTTPValidationError {
+func (r ChatModerationsV1ChatModerationsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -112461,7 +113883,7 @@ type ClassificationsV1ClassificationsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ClassificationResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -112470,7 +113892,7 @@ func (r ClassificationsV1ClassificationsPostResponse) GetJSON200() *Classificati
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ClassificationsV1ClassificationsPostResponse) GetJSON422() *HTTPValidationError {
+func (r ClassificationsV1ClassificationsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -114978,7 +116400,7 @@ type EmbeddingsV1EmbeddingsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *EmbeddingResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -114987,7 +116409,7 @@ func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON200() *EmbeddingResponse {
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON422() *HTTPValidationError {
+func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -115265,7 +116687,7 @@ type FimCompletionV1FimCompletionsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *FIMCompletionResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -115274,7 +116696,7 @@ func (r FimCompletionV1FimCompletionsPostResponse) GetJSON200() *FIMCompletionRe
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r FimCompletionV1FimCompletionsPostResponse) GetJSON422() *HTTPValidationError {
+func (r FimCompletionV1FimCompletionsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -116533,7 +117955,7 @@ type ModerationsV1ModerationsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModerationResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -116542,7 +117964,7 @@ func (r ModerationsV1ModerationsPostResponse) GetJSON200() *ModerationResponse {
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ModerationsV1ModerationsPostResponse) GetJSON422() *HTTPValidationError {
+func (r ModerationsV1ModerationsPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -117978,6 +119400,379 @@ func (r GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetRespon
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDestinationsV1ObservabilityDestinationsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DestinationsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetJSON200() *DestinationsResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDestinationsV1ObservabilityDestinationsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDestinationV1ObservabilityDestinationsPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Destination
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetJSON201() *Destination {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDestinationV1ObservabilityDestinationsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Destination
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetJSON200() *Destination {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Destination
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ObservabilityError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ObservabilityError
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ObservabilityError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ObservabilityError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ObservabilityError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetJSON200() *Destination {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetJSON400() *ObservabilityError {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetJSON404() *ObservabilityError {
+	return r.JSON404
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetJSON408() *ObservabilityError {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetJSON409() *ObservabilityError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetJSON422() *ObservabilityError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -121624,7 +123419,7 @@ type OcrV1OcrPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OCRResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *RequestValidationErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -121633,7 +123428,7 @@ func (r OcrV1OcrPostResponse) GetJSON200() *OCRResponse {
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r OcrV1OcrPostResponse) GetJSON422() *HTTPValidationError {
+func (r OcrV1OcrPostResponse) GetJSON422() *RequestValidationErrorResponse {
 	return r.JSON422
 }
 
@@ -126742,12 +128537,12 @@ func (c *ClientWithResponses) UsersApiAdminAuditLogsGetAuditLogsWithResponse(ctx
 
 // AdminListSeatBudgetsWithResponse List Seat Budgets
 //
-// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
-// cap and when it resets, largest use first.
+// List the organization's members who hold a seat, with each one's month on the API and Vibe budgets: what they
+// used, its cap and when it resets, largest use first.
 //
-// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
-// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
-// enforces each seat's month, the list is empty and the amounts are null.
+// On a plan with seats (Team). Every member who holds a seat is listed, $0 used included; `unassigned_seats` counts
+// the seats no one holds. What users who no longer hold a seat used is in `removed_seats_used`. Before the plan
+// enforces each member's month, the list is empty and the amounts are null.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -127636,34 +129431,17 @@ func (c *ClientWithResponses) UsersAdminUserGroupsUpdateGroupWorkspaceAssignment
 //
 // List Organization members and pending invitations.
 //
-// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-// `include_inactive` on every request.
+// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
 //
-// **Guarantees with a cursor.**
-//   - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-//     unique and never change, so the order is the same on every request.
-//   - Each membership and each pending invitation is returned at most once, even if members are
-//     added, removed or deactivated while you page.
-//   - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-//     is not returned.
-//   - A member removed and added back during the walk gets a new membership, so it can appear again
-//     under the same `uuid`. Key your export on `uuid` and ignore repeats.
-//   - A member or invitation created during the collection is returned if you reach the end of the
-//     list after it was created.
-//   - `total` is not computed (`null`), so it cannot change between pages.
-//   - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-//     exhausted, later pages return it empty while the other continues.
-//   - A page can contain fewer than `page_size` members without being the last one: only a `null`
-//     `next_cursor` marks the end.
+//   - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+//     exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+//     the end.
+//   - Each membership and each invitation is returned at most once. A member removed and added back
+//     during the walk can appear again under the same `uuid`.
+//   - `total` is `null` when paginating with a cursor.
 //
-// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-// returns `total`, but it will be removed in a future version. Page windows shift when the
-// organization changes between requests, so use the cursor to read a complete list. The
-// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-// the cursor at any point.
-//
-// An invalid `cursor` returns a 400.
+// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -128607,7 +130385,9 @@ func (c *ClientWithResponses) SpeechV1AudioSpeechPostWithResponse(ctx context.Co
 	return ParseSpeechV1AudioSpeechPostResponse(rsp)
 }
 
-// AudioApiV1TranscriptionsPostWithBodyWithResponse Create Transcription
+// AudioApiV1TranscriptionsPostWithBodyWithResponse Create transcription
+//
+// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -128621,6 +130401,8 @@ func (c *ClientWithResponses) AudioApiV1TranscriptionsPostWithBodyWithResponse(c
 }
 
 // AudioApiV1TranscriptionsPostStreamWithBodyWithResponse Create Streaming Transcription (SSE)
+//
+// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -128710,7 +130492,7 @@ func (c *ClientWithResponses) GetVoiceV1AudioVoicesVoiceIdGetWithResponse(ctx co
 
 // UpdateVoiceV1AudioVoicesVoiceIdPatchWithBodyWithResponse Update voice metadata
 //
-// Update voice metadata (name, gender, languages, age, tags, retention notice).
+// Update voice metadata (name, gender, languages, tags, description, retention notice).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -128725,7 +130507,7 @@ func (c *ClientWithResponses) UpdateVoiceV1AudioVoicesVoiceIdPatchWithBodyWithRe
 
 // UpdateVoiceV1AudioVoicesVoiceIdPatchWithResponse Update voice metadata
 //
-// Update voice metadata (name, gender, languages, age, tags, retention notice).
+// Update voice metadata (name, gender, languages, tags, description, retention notice).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -128852,8 +130634,8 @@ func (c *ClientWithResponses) JobsApiRoutesBatchCancelBatchJobWithResponse(ctx c
 // Return the API and Vibe budgets for the current billing period.
 //
 // With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
-// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
-// seats. A user with no seat, or none to show yet, gets a 403.
+// with seats, once each member's month applies: each budget is their own month while they hold a seat, as on a plan
+// without seats. A user with no seat, or none to show yet, gets a 403.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -129005,7 +130787,7 @@ func (c *ClientWithResponses) ClassificationsV1ClassificationsPostWithResponse(c
 
 // CreateClientSessionV1ClientSessionsPostWithBodyWithResponse Create Client Session
 //
-// Create a client session. Requires the `create_client_session` permission.
+// Create a client session. Requires the `client_sessions.create` permission.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -129020,7 +130802,7 @@ func (c *ClientWithResponses) CreateClientSessionV1ClientSessionsPostWithBodyWit
 
 // CreateClientSessionV1ClientSessionsPostWithResponse Create Client Session
 //
-// Create a client session. Requires the `create_client_session` permission.
+// Create a client session. Requires the `client_sessions.create` permission.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -131227,6 +133009,103 @@ func (c *ClientWithResponses) GetDatasetImportTaskV1ObservabilityDatasetsDataset
 	return ParseGetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetResponse(rsp)
 }
 
+// ListDestinationsV1ObservabilityDestinationsGetWithResponse List destinations
+//
+// List destinations, newest first. A user holding the organization-level destinations permission, signed in without an API key, gets the destinations of every workspace of the organization (scope 'organization'); everyone else gets those of the session's workspace (scope 'workspace'). Each destination carries its workspace_id. `q` searches destination names in both scopes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/destinations (the `ListDestinationsV1ObservabilityDestinationsGet` operationId).
+func (c *ClientWithResponses) ListDestinationsV1ObservabilityDestinationsGetWithResponse(ctx context.Context, params *ListDestinationsV1ObservabilityDestinationsGetParams, reqEditors ...RequestEditorFn) (*ListDestinationsV1ObservabilityDestinationsGetResponse, error) {
+	rsp, err := c.ListDestinationsV1ObservabilityDestinationsGet(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDestinationsV1ObservabilityDestinationsGetResponse(rsp)
+}
+
+// CreateDestinationV1ObservabilityDestinationsPostWithBodyWithResponse Create a destination
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+func (c *ClientWithResponses) CreateDestinationV1ObservabilityDestinationsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDestinationV1ObservabilityDestinationsPostResponse, error) {
+	rsp, err := c.CreateDestinationV1ObservabilityDestinationsPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDestinationV1ObservabilityDestinationsPostResponse(rsp)
+}
+
+// CreateDestinationV1ObservabilityDestinationsPostWithResponse Create a destination
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/observability/destinations (the `CreateDestinationV1ObservabilityDestinationsPost` operationId).
+func (c *ClientWithResponses) CreateDestinationV1ObservabilityDestinationsPostWithResponse(ctx context.Context, body CreateDestinationV1ObservabilityDestinationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDestinationV1ObservabilityDestinationsPostResponse, error) {
+	rsp, err := c.CreateDestinationV1ObservabilityDestinationsPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDestinationV1ObservabilityDestinationsPostResponse(rsp)
+}
+
+// DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteWithResponse Delete a destination
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/observability/destinations/{destination_id} (the `DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete` operationId).
+func (c *ClientWithResponses) DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteWithResponse(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse, error) {
+	rsp, err := c.DeleteDestinationV1ObservabilityDestinationsDestinationIdDelete(ctx, destinationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse(rsp)
+}
+
+// GetDestinationV1ObservabilityDestinationsDestinationIdGetWithResponse Get a destination
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/destinations/{destination_id} (the `GetDestinationV1ObservabilityDestinationsDestinationIdGet` operationId).
+func (c *ClientWithResponses) GetDestinationV1ObservabilityDestinationsDestinationIdGetWithResponse(ctx context.Context, destinationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse, error) {
+	rsp, err := c.GetDestinationV1ObservabilityDestinationsDestinationIdGet(ctx, destinationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDestinationV1ObservabilityDestinationsDestinationIdGetResponse(rsp)
+}
+
+// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBodyWithResponse Update a destination
+//
+// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+func (c *ClientWithResponses) UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBodyWithResponse(ctx context.Context, destinationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse, error) {
+	rsp, err := c.UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithBody(ctx, destinationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse(rsp)
+}
+
+// UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithResponse Update a destination
+//
+// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/observability/destinations/{destination_id} (the `UpdateDestinationV1ObservabilityDestinationsDestinationIdPut` operationId).
+func (c *ClientWithResponses) UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithResponse(ctx context.Context, destinationId openapi_types.UUID, body UpdateDestinationV1ObservabilityDestinationsDestinationIdPutJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse, error) {
+	rsp, err := c.UpdateDestinationV1ObservabilityDestinationsDestinationIdPut(ctx, destinationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse(rsp)
+}
+
 // SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostWithBodyWithResponse Search evaluation runs across all evaluations
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -132352,8 +134231,8 @@ func (c *ClientWithResponses) DeleteServiceAccountV1ServiceAccountsServiceAccoun
 //
 // Retrieve a service account.
 //
-// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
-// Only the former returns the account's `role_ids`.
+// To see `role_ids`, you need `service_accounts.get_any` on the account's workspace or its parent organization.
+// Callers with limited read access receive `role_ids: null`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -132575,8 +134454,8 @@ func (c *ClientWithResponses) ActivateTriggerV1TriggersTriggerIdActivatePostWith
 //
 // Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 //
-// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
-// including one deactivated after repeated failures.
+// Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
+// A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -137309,7 +139188,7 @@ func ParseAgentsCompletionV1AgentsCompletionsPostResponse(rsp *http.Response) (*
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -138528,7 +140407,7 @@ func ParseChatClassificationsV1ChatClassificationsPostResponse(rsp *http.Respons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -138561,7 +140440,7 @@ func ParseChatCompletionV1ChatCompletionsPostResponse(rsp *http.Response) (*Chat
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -138597,7 +140476,7 @@ func ParseChatModerationsV1ChatModerationsPostResponse(rsp *http.Response) (*Cha
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -138630,7 +140509,7 @@ func ParseClassificationsV1ClassificationsPostResponse(rsp *http.Response) (*Cla
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -140604,7 +142483,7 @@ func ParseEmbeddingsV1EmbeddingsPostResponse(rsp *http.Response) (*EmbeddingsV1E
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -140783,7 +142662,7 @@ func ParseFimCompletionV1FimCompletionsPostResponse(rsp *http.Response) (*FimCom
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -141661,7 +143540,7 @@ func ParseModerationsV1ModerationsPostResponse(rsp *http.Response) (*Moderations
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -142766,6 +144645,307 @@ func ParseGetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetResp
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DatasetImportTask
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDestinationsV1ObservabilityDestinationsGetResponse parses an HTTP response from a ListDestinationsV1ObservabilityDestinationsGetWithResponse call
+func ParseListDestinationsV1ObservabilityDestinationsGetResponse(rsp *http.Response) (*ListDestinationsV1ObservabilityDestinationsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDestinationsV1ObservabilityDestinationsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DestinationsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDestinationV1ObservabilityDestinationsPostResponse parses an HTTP response from a CreateDestinationV1ObservabilityDestinationsPostWithResponse call
+func ParseCreateDestinationV1ObservabilityDestinationsPostResponse(rsp *http.Response) (*CreateDestinationV1ObservabilityDestinationsPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDestinationV1ObservabilityDestinationsPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Destination
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse parses an HTTP response from a DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteWithResponse call
+func ParseDeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse(rsp *http.Response) (*DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDestinationV1ObservabilityDestinationsDestinationIdDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDestinationV1ObservabilityDestinationsDestinationIdGetResponse parses an HTTP response from a GetDestinationV1ObservabilityDestinationsDestinationIdGetWithResponse call
+func ParseGetDestinationV1ObservabilityDestinationsDestinationIdGetResponse(rsp *http.Response) (*GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDestinationV1ObservabilityDestinationsDestinationIdGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Destination
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse parses an HTTP response from a UpdateDestinationV1ObservabilityDestinationsDestinationIdPutWithResponse call
+func ParseUpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse(rsp *http.Response) (*UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDestinationV1ObservabilityDestinationsDestinationIdPutResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Destination
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -145753,7 +147933,7 @@ func ParseOcrV1OcrPostResponse(rsp *http.Response) (*OcrV1OcrPostResponse, error
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest RequestValidationErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
